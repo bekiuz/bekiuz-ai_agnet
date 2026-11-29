@@ -1,6 +1,6 @@
 # BEKIUZ Project Portfolio
 
-**Audit date:** 2026-11-28  
+**Audit date:** 2026-11-29  
 **Purpose:** one verified index for the BEKIUZ project ecosystem and the next practical work item for each active product.
 
 ## Operating rules
@@ -23,12 +23,12 @@
 | 5 | **BEKIUZ COMPANY** — `bekiuz-company` | Latest commit `e49cbbb` (2026-11-15), fixing the Workers AI function-tool schema. It remains a customer-facing platform, separate from the internal AI Manager. | Verify the customer lead/project-brief flow and define a protected handoff into AI Manager. |
 | 6 | **ODIY IELTS** — `odiy-ai` | Latest commit `34293f8` (2026-11-10); GitHub Pages deployment succeeded on that commit. The repository still has an unchecked delivery checklist. | Run a complete learner-flow audit: Reading, Listening, Writing, Speaking, mock timer, feedback, progress and local fallback; update `TODO.md` only after verification. |
 | 7 | **BEKIUZ BUILD** — `BEKIUZ_BUILD` | Latest commit `cf91e47` (2026-10-29); validation and Pages build succeeded. The project has a separate imported mirror repository. | Verify the AI Worker connection and decide which repository is canonical before syncing further changes. |
-| 8 | **BEKIUZ Usta** — `BEKIUZ-Usta` | Code update `b0f67c8` (2026-11-24) subtracts door/window area; material calculator is present. README was refreshed on 2026-11-25. | Add saved house estimates and configurable local material prices; keep engineering limitations visible. |
+| 8 | **BEKIUZ Usta** — `BEKIUZ-Usta` | Draft PR [#1](https://github.com/bekiuz/BEKIUZ-Usta/pull/1) rejects non-finite house dimensions, invalid openings and invalid material inputs; four Node regression tests pass in CI run #3. | Add saved house estimates and configurable local material prices; keep engineering limitations visible. |
 | 9 | **BEKIUZ Market AI** — `BEKIUZ-Market-AI` | Code update `5696aef` (2026-11-24) connects listing generation to Workers AI; local fallback remains. README was refreshed on 2026-11-25. | Test each platform format and add photo-based product detail extraction without inventing product facts. |
 | 10 | **KunAI** — `KunAI` | Code update `b07a258` (2026-11-24) improves sorting, overdue tracking and completed-task cleanup. Draft PR [#1](https://github.com/bekiuz/KunAI/pull/1) adds JSON backup export/import, a 5 MB import cap, version/ID validation and Node regression tests; CI run #2 passed. Real-browser interaction testing is still outstanding. | Finish browser tests for PR #1, then add recurring tasks before considering cloud sync. |
 | 11 | **MiniIsh 2.0** — `MiniIsh-2.0` | Code update `410a597` (2026-11-24) adds search, status and summary to the local task board. README was refreshed on 2026-11-25. | Design buyer/worker roles and a secure backend; the current prototype is not yet a multi-user marketplace. |
-| 12 | **OvozAI** — `OvozAI` | Code update `0e167af` (2026-11-24) improves voice selection, speech controls and browser compatibility. README was refreshed on 2026-11-25. | Verify Uzbek voice availability across browsers and add explicit speech-rate/pause controls. |
-| 13 | **BiznesOS** — `BiznesOS` | Code update `bede077` (2026-11-24) improves stock controls, low-stock alerts and validation. README was refreshed on 2026-11-25. | Add CSV reports, expense tracking and a clear backup path before multi-user accounts. |
+| 12 | **OvozAI** — `OvozAI` | Draft PR [#1](https://github.com/bekiuz/OvozAI/pull/1) adds sentence-aware 220-character speech chunks, sequential playback, pause/resume, and protection against stale cancellation callbacks; four Node regression tests pass in CI run #3. | Verify Uzbek voice availability across browsers and test long-text playback on Android and desktop browsers. |
+| 13 | **BiznesOS** — `BiznesOS` | Draft PR [#1](https://github.com/bekiuz/BiznesOS/pull/1) rejects fractional stock quantities and adds tests for sales, overselling and HTML escaping; four Node regression tests pass in CI run #1. | Add CSV reports, expense tracking and a clear backup path before multi-user accounts. |
 | 14 | **ClipForge** — `ClipForge` | Code update `44164fa` (2026-11-24) connects Workers AI with an offline fallback. README was refreshed on 2026-11-25. | Add multi-variant scripts and a content calendar; keep generated factual claims reviewable. |
 | 15 | **CodeQuest-UZ** — `CodeQuest-UZ` | Code update `e1274dc` (2026-11-24) prevents repeated XP farming and persists quiz progress. README was refreshed on 2026-11-25. | Expand the small quiz bank into lessons and coding exercises with answer explanations. |
 | 16 | **Zuxrash Android** — `zuxrash-android-assistant` | Main remains at `3325ba1` (2026-11-02). Draft PR [#1](https://github.com/bekiuz/zuxrash-android-assistant/pull/1) removes unnecessary `contents: write`, prevents CI from pushing generated files to `main`, and adds PR validation. The push-triggered build passed on PR head `88148a3` and produced `zuxrash-ai-debug-apk` (~30.1 MB); the separate PR-triggered build is still running. | Finish PR validation, then return to Uzbek/Russian voice handling and offline wake-word evaluation. |
@@ -138,7 +138,7 @@ The documentation commits are complete. A successful Pages workflow is evidence 
 
 - The linked GitHub account exposes **48 repositories**.
 - The active portfolio queue remains **28 products**; the other repositories include legacy duplicates, imported mirrors and prototypes.
-- There are now **9 open pull requests** across the active portfolio and related assistant repositories. None was merged or deployed during this audit.
+- There are now **12 open pull requests** across the active portfolio and related assistant repositories. None was merged or deployed during this audit.
 
 ### Changes prepared on review branches
 
@@ -160,3 +160,24 @@ The documentation commits are complete. A successful Pages workflow is evidence 
 - No production deployment, D1 migration, secret rotation, Firebase data change, or user-data change was performed.
 - CI success is not proof of end-to-end device/browser behavior.
 - DubLab still replaces the original audio track; speech/music source separation remains future work.
+
+
+## Latest audit results — 2026-11-29
+
+### Inventory and review status
+
+- The linked GitHub account still exposes **48 repositories**.
+- The active portfolio queue remains **28 products**; the other repositories include legacy duplicates, imported mirrors and prototypes.
+- The account currently has **12 open pull requests**. The three new PRs below are drafts and have not been merged or deployed.
+
+### New code and regression coverage
+
+- **BEKIUZ Usta:** draft PR [#1](https://github.com/bekiuz/BEKIUZ-Usta/pull/1) validates finite house dimensions, wall thickness, door/window area and brick-calculator inputs. Four Node regression tests pass in CI run #3.
+- **BiznesOS:** draft PR [#1](https://github.com/bekiuz/BiznesOS/pull/1) rejects fractional stock quantities and adds regression coverage for product creation, sale accounting, overselling and HTML escaping. Four tests pass in CI run #1.
+- **OvozAI:** draft PR [#1](https://github.com/bekiuz/OvozAI/pull/1) adds sentence-aware speech chunking, queued playback, pause/resume controls and protection against stale callbacks when playback is restarted. Four Node regression tests pass in CI run #3.
+
+### Verification boundary
+
+- These are CI-verified code changes on review branches only.
+- No production Pages deployment, backend migration, account sync, API key or user data change was performed.
+- Browser/device testing is still required for OvozAI speech synthesis, and visual/engineering review remains necessary for BEKIUZ Usta estimates.
