@@ -17,7 +17,7 @@
 | Priority | Project / repository | Verified state | Next practical milestone |
 |---:|---|---|---|
 | 1 | **BEKIUZ AI Manager** — `bekiuz-ai_agnet` | Latest main commit `aee9de9` (2026-11-25); CI run #78 passed. Draft PR [#4](https://github.com/bekiuz/bekiuz-ai_agnet/pull/4) adds 28-project registry sync and batched read-only scans; CI run #93 passed after the November 29 portfolio audit. Production D1 still has 10 records until the migration is approved and applied. | Review PR #4, then apply its registry migration only after owner approval; next add the branch/patch/test/PR executor with approval gates. |
-| 2 | **BEKIUZ UZBEKISTAN** — `BEKIUZ-UZBEKISTAN` | Latest main commits (2026-11-29) add a national terrain/OSM pipeline and a Toshkent Java datapack workflow; no complete playable region has been verified in-game. OSM export idempotency fix is in draft PR #1. | Verify the Toshkent artifact in a backed-up Java test world, then expand the validated placement pipeline to the remaining regions. |
+| 2 | **BEKIUZ UZBEKISTAN** — `BEKIUZ-UZBEKISTAN` | Latest main commits (2026-11-29) add a national terrain/OSM pipeline and a Toshkent Java datapack workflow; no complete playable region has been verified in-game. OSM export idempotency fix is in [draft PR #1](https://github.com/bekiuz/BEKIUZ-UZBEKISTAN/pull/1). | Verify the Toshkent artifact in a backed-up Java test world, then expand the validated placement pipeline to the remaining regions. |
 | 3 | **JJK Cursed Arena** — `jjk-cursed-arena` | Latest commit `c5d035e` (2026-11-24). The prior Pages run passed JS checks and upload but `deploy-pages` returned `Found 0 artifact(s)`. Draft PR [#1](https://github.com/bekiuz/jjk-cursed-arena/pull/1) upgrades Pages actions and adds PR-only validation; run #27 passed and deploy was skipped. | Review PR #1; any production Pages deployment remains owner-approved, then work on rigged animations and additional encounters. |
 | 4 | **Bekiuz DubLab** — `bekiuz-dublab` | Main remains at `aca8ed5` (2026-11-21). Draft PR [#1](https://github.com/bekiuz/bekiuz-dublab/pull/1) cleans failed uploads and preserves the previous active scene until its replacement is saved. Python syntax, import checks and Docker build all passed on the latest PR head. Original music/effects are still lost in the current render. | Add focused tests for cleanup and continue source-separation research; do not claim background audio is preserved yet. |
 | 5 | **BEKIUZ AI Workers** — `bekiuz-ai-workers` | Draft PR [#1](https://github.com/bekiuz/bekiuz-ai-workers/pull/1) restricts CORS to an explicit origin allowlist, rejects malformed repository paths, adds a 10-second GitHub API timeout and endpoint tests; CI run #3 passed. | Review the CORS environment setting and run a Manager-to-Worker integration check before merge. |
@@ -98,10 +98,10 @@ The documentation commits are complete. A successful Pages workflow is evidence 
 
 ### Verified inventory and Manager coverage
 
-- The linked GitHub account exposes **48 repositories**.
-- The active portfolio queue above contains **28 products**; the live AI Manager D1 registry currently contains **10**.
+- The linked GitHub account exposes **49 repositories**.
+- The active portfolio queue above contains **29 products**; the live AI Manager D1 registry currently contains **10**.
 - Two existing registry links were stale: JJK pointed to the empty/private `JJK-Cursed-Game` repository instead of `jjk-cursed-arena`, and MiniIsh pointed to the legacy `miniish-platform` instead of `MiniIsh-2.0`.
-- This branch adds migration `0004_sync_active_portfolio.sql` to register the 28 active products and correct those two repository links. It is a reviewable migration only; it has **not** been applied to production D1.
+- This branch adds migration `0004_sync_active_portfolio.sql` to register the 29 active products and correct those two repository links. It is a reviewable migration only; it has **not** been applied to production D1.
 - GitHub scanning is changed to process at most three repositories per Worker request. The dashboard follows each batch using `nextOffset`; this avoids trying to inspect the entire expanded portfolio in one request.
 
 ### Workflow and review status
@@ -189,3 +189,22 @@ The documentation commits are complete. A successful Pages workflow is evidence 
 - **ClipForge:** draft PR [#1](https://github.com/bekiuz/ClipForge/pull/1) corrects the UI message to match the actual Cloudflare Worker request and local fallback. Three syntax/integration-copy checks passed in CI run #2.
 - **BEKIUZ Market AI:** draft PR [#1](https://github.com/bekiuz/BEKIUZ-Market-AI/pull/1) clarifies that the Worker is used, while image analysis and direct marketplace posting are not yet available. Three syntax/integration-copy checks passed in CI run #2.
 - Both PRs are review-only. No Worker secrets, production settings, marketplace accounts or deployments were changed.
+
+
+## Latest audit results — 2026-11-30
+
+### Repository inventory
+
+- The linked GitHub account exposes **49 repositories**.
+- The active portfolio contains **29 products**, including BEKIUZ UZBEKISTAN.
+- There are **15 open pull requests** across the active portfolio and related assistant repositories.
+
+### Changes prepared
+
+- **BEKIUZ UZBEKISTAN:** draft PR [#1](https://github.com/bekiuz/BEKIUZ-UZBEKISTAN/pull/1) makes repeated OSM tile exports idempotent by preserving existing terrain calls and adding each OSM function only once. A regression test repeats the export and checks that the build entrypoint is unchanged. GitHub reports the PR as mergeable; no combined status checks were returned for its latest commit at audit time, so CI is not marked as passed.
+- **AI Manager:** draft PR [#4](https://github.com/bekiuz/bekiuz-ai_agnet/pull/4) now lists 29 active projects and adds BEKIUZ UZBEKISTAN to migration `0004_sync_active_portfolio.sql`. A static migration test verifies 29 unique project IDs. The PR remains review-only.
+
+### Verification boundary
+
+- The new regression tests are committed to review branches but were not executed in this run; the container could not reach GitHub to clone the repository, and no CI status was returned for the new commits.
+- No production D1 migration, merge, Pages/Workers deployment, secret change or user-data change was performed.
