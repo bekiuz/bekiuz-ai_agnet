@@ -1,4 +1,4 @@
--- Synchronise the 29 active products listed in PROJECT_PORTFOLIO.md.
+-- Synchronise the 30 active products listed in PROJECT_PORTFOLIO.md.
 -- This migration only updates the Manager registry; it does not deploy projects or touch their data.
 INSERT INTO projects (id, name, category, repo_url, deployment_url, status) VALUES
   ('project-ai-manager', 'BEKIUZ AI Manager', 'platform', 'https://github.com/bekiuz/bekiuz-ai_agnet', NULL, 'not_connected'),
@@ -17,7 +17,7 @@ INSERT INTO projects (id, name, category, repo_url, deployment_url, status) VALU
   ('project-clipforge', 'ClipForge', 'content', 'https://github.com/bekiuz/ClipForge', NULL, 'not_connected'),
   ('project-codequest-uz', 'CodeQuest-UZ', 'education', 'https://github.com/bekiuz/CodeQuest-UZ', NULL, 'not_connected'),
   ('project-zuxrash', 'Zuxrash Android Assistant', 'mobile_assistant', 'https://github.com/bekiuz/zuxrash-android-assistant', NULL, 'not_connected'),
-  ('project-nari-ai', 'Nari AI', 'ai_assistant', 'https://github.com/bekiuz/naricham', NULL, 'not_connected'),
+  ('project-nari-ai', 'Nari AI', 'ai_assistant', 'https://github.com/bekiuz/nari_ai', NULL, 'not_connected'),
   ('project-bekiuz-trade-ai', 'BEKIUZ TRADE AI', 'education', 'https://github.com/bekiuz/BEKIUZ-TRADE-AI', NULL, 'not_connected'),
   ('project-bekiuz-dictator', 'BEKIUZ Dictator', 'desktop_assistant', 'https://github.com/bekiuz/BEKIUZ-DICTATOR', NULL, 'not_connected'),
   ('project-heiyin-tv-dublaj-studio', 'Heiyin TV Dublaj Studio', 'media', 'https://github.com/bekiuz/heiyin-tv-dublaj-studio', NULL, 'not_connected'),
@@ -29,7 +29,8 @@ INSERT INTO projects (id, name, category, repo_url, deployment_url, status) VALU
   ('project-music-bot', 'Bekiuz Music Bot', 'media', 'https://github.com/bekiuz/bekiuz-music-bot', NULL, 'not_connected'),
   ('project-forge', 'Bekiuz Forge', 'workspace', 'https://github.com/bekiuz/bekiuz-nexus', NULL, 'not_connected'),
   ('project-bekiuz-ai-core', 'BEKIUZ AI Core Worker', 'backend', 'https://github.com/bekiuz/bekiuz-ai', NULL, 'not_connected'),
-  ('project-uzbekistan-map', 'BEKIUZ UZBEKISTAN', 'game', 'https://github.com/bekiuz/BEKIUZ-UZBEKISTAN', NULL, 'not_connected')
+  ('project-uzbekistan-map', 'BEKIUZ UZBEKISTAN', 'game', 'https://github.com/bekiuz/BEKIUZ-UZBEKISTAN', NULL, 'not_connected'),
+  ('project-zuxrash-ai', 'Zuxrash AI', 'ai_assistant', 'https://github.com/bekiuz/zuxrash_ai', NULL, 'not_connected')
 ON CONFLICT(id) DO UPDATE SET
   name = excluded.name,
   category = excluded.category,
