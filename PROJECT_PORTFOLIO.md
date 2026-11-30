@@ -1,6 +1,6 @@
 # BEKIUZ Project Portfolio
 
-**Audit date:** 2026-11-29  
+**Audit date:** 2026-11-30  
 **Purpose:** one verified index for the BEKIUZ project ecosystem and the next practical work item for each active product.
 
 ## Operating rules
