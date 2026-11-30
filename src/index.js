@@ -770,7 +770,7 @@ async function saveTelegramOwnerCommand(env, command) {
         "INSERT INTO approvals (id, task_id, title, operation, details_json, status) VALUES (?, ?, ?, ?, ?, 'pending')"
       ).bind(
         crypto.randomUUID(), taskId, step.title, step.operation,
-        JSON.stringify({ stepId, agent: step.agent, description: step.description, projectId: plan.projectId }), "pending"
+        JSON.stringify({ stepId, agent: step.agent, description: step.description, projectId: plan.projectId })
       ).run();
     }
   }
@@ -812,7 +812,7 @@ async function handleTelegramWebhook(request, env) {
     return json({ ok: true });
   }
 
-  const command = text.split(/\\s+/, 1)[0].toLowerCase().split("@")[0];
+  const command = text.split(/\s+/, 1)[0].toLowerCase().split("@")[0];
   if (command === "/start" || command === "/help") {
     await telegramSendMessage(env, chatId,
       "BEKIUZ AI Manager ishga tayyor.\\n\\n" +
@@ -829,9 +829,9 @@ async function handleTelegramWebhook(request, env) {
     ).first();
     await telegramSendMessage(env, chatId,
       "BEKIUZ AI Manager holati\\n" +
-      "Loyihalar: " + (stats?.projects ?? 0) + "\\n" +
-      "Jami vazifalar: " + (stats?.tasks ?? 0) + "\\n" +
-      "Faol/rejalashtirilgan: " + (stats?.active ?? 0) + "\\n" +
+      "Loyihalar: " + (stats?.projects ?? 0) + "\n" +
+      "Jami vazifalar: " + (stats?.tasks ?? 0) + "\n" +
+      "Faol/rejalashtirilgan: " + (stats?.active ?? 0) + "\n" +
       "Tasdiq kutilmoqda: " + (stats?.approvals ?? 0)
     );
     return json({ ok: true });
@@ -840,23 +840,23 @@ async function handleTelegramWebhook(request, env) {
   if (command === "/projects") {
     const rows = await env.DB.prepare("SELECT name, repo_url, status FROM projects ORDER BY name LIMIT 35").all();
     const projects = rows.results || [];
-    const lines = projects.map((item, index) => (index + 1) + ". " + item.name + " — " + (item.status || "holat noma’lum") + (item.repo_url ? "\\n" + item.repo_url : ""));
-    await telegramSendMessage(env, chatId, projects.length ? "BEKIUZ loyihalari (" + projects.length + ")\\n\\n" + lines.join("\\n") : "Hozircha loyiha ro‘yxati bo‘sh.");
+    const lines = projects.map((item, index) => (index + 1) + ". " + item.name + " — " + (item.status || "holat noma’lum") + (item.repo_url ? "\n" + item.repo_url : ""));
+    await telegramSendMessage(env, chatId, projects.length ? "BEKIUZ loyihalari (" + projects.length + ")\\n\\n" + lines.join("\n") : "Hozircha loyiha ro‘yxati bo‘sh.");
     return json({ ok: true });
   }
 
-  const ownerCommand = text.replace(/^\\/\\w+(?:@\\w+)?\\s*/, "").trim() || text;
+  const ownerCommand = text.replace(/^\/\w+(?:@\w+)?\s*/, "").trim() || text;
   try {
     await telegramSendMessage(env, chatId, "Buyrug‘ingni tahlil qilyapman…");
     const { taskId, plan } = await saveTelegramOwnerCommand(env, ownerCommand);
     const steps = plan.steps.map((step, index) =>
       (index + 1) + ". " + step.agent.toUpperCase() + ": " + step.title +
       (step.requiresApproval ? " [TASDIQ KERAK]" : "")
-    ).join("\\n");
+    ).join("\n");
     await telegramSendMessage(env, chatId,
-      "Vazifa rejalashtirildi: " + plan.title + "\\n\\n" +
-      plan.summary + "\\n\\n" + steps + "\\n\\n" +
-      "ID: " + taskId.slice(0, 8) + "\\n" +
+      "Vazifa rejalashtirildi: " + plan.title + "\n\n" +
+      plan.summary + "\n\n" + steps + "\n\n" +
+      "ID: " + taskId.slice(0, 8) + "\n" +
       "Holat: rejalashtirilgan. Bu hali kod o‘zgardi yoki deploy bo‘ldi degani emas."
     );
   } catch (error) {
