@@ -192,7 +192,7 @@ test("AI Manager creates structured specialist plan and persists it", async () =
 
 test("active portfolio migration registers 29 unique project IDs including Uzbekistan", () => {
   const migrationSql = readFileSync(new URL("../migrations/0004_sync_active_portfolio.sql", import.meta.url), "utf8");
-  const projectIds = [...migrationSql.matchAll(/^\\s*\\('(project-[^']+)'/gm)].map(match => match[1]);
+  const projectIds = [...migrationSql.matchAll(/^\s*\('(project-[^']+)'/gm)].map(match => match[1]);
   assert.equal(projectIds.length, 29);
   assert.equal(new Set(projectIds).size, 29);
   assert.match(migrationSql, /project-uzbekistan-map/);
