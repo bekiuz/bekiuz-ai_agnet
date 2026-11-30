@@ -27,7 +27,7 @@
 | 9 | **BEKIUZ Usta** — `BEKIUZ-Usta` | Draft PR [#1](https://github.com/bekiuz/BEKIUZ-Usta/pull/1) rejects non-finite house dimensions, invalid openings and invalid material inputs; four Node regression tests pass in CI run #5. | Add saved house estimates and configurable local material prices; keep engineering limitations visible. |
 | 10 | **BEKIUZ Market AI** — `BEKIUZ-Market-AI` | Draft PR [#1](https://github.com/bekiuz/BEKIUZ-Market-AI/pull/1) corrects the UI's stale integration note and adds three syntax/Worker-action/fallback checks; CI run #2 passed. | Test each platform format and add photo-based product detail extraction without inventing product facts. |
 | 11 | **KunAI** — `KunAI` | Code update `b07a258` (2026-11-24) improves sorting, overdue tracking and completed-task cleanup. Draft PR [#1](https://github.com/bekiuz/KunAI/pull/1) adds JSON backup export/import, a 5 MB import cap, version/ID validation and Node regression tests; CI run #2 passed. Real-browser interaction testing is still outstanding. | Finish browser tests for PR #1, then add recurring tasks before considering cloud sync. |
-| 12 | **MiniIsh 2.0** — `MiniIsh-2.0` | Main commit `f6fb025` (2026-11-25). Pages workflow run #45543207121 failed at `configure-pages` because the linked integration cannot create the repository Pages site (`Resource not accessible by integration`); artifact upload was skipped. Draft PR [#1](https://github.com/bekiuz/MiniIsh-2.0/pull/1) adds local-task validation and safe rendering tests; its first test run exposed a CommonJS/ESM mismatch, now corrected and awaiting rerun. | Confirm PR #1 regression tests pass; Pages still needs owner-side enablement/permission before deployment. |
+| 12 | **MiniIsh 2.0** — `MiniIsh-2.0` | Main commit `f6fb025` (2026-11-25). Pages workflow run #45543207121 failed at `configure-pages` because the linked integration cannot create the repository Pages site (`Resource not accessible by integration`); artifact upload was skipped. Draft PR [#1](https://github.com/bekiuz/MiniIsh-2.0/pull/1) adds local-task validation and safe rendering tests; its first two test runs exposed test-module format/path issues; these were corrected in PR head `a2dedc4`, and latest CI run #3 passed. PR #1 is mergeable but remains draft. | Confirm PR #1 regression tests pass; Pages still needs owner-side enablement/permission before deployment. |
 | 13 | **OvozAI** — `OvozAI` | Draft PR [#1](https://github.com/bekiuz/OvozAI/pull/1) adds sentence-aware 220-character speech chunks, sequential playback, pause/resume, and protection against stale cancellation callbacks; four Node regression tests pass in CI run #3. | Verify Uzbek voice availability across browsers and test long-text playback on Android and desktop browsers. |
 | 14 | **BiznesOS** — `BiznesOS` | Draft PR [#1](https://github.com/bekiuz/BiznesOS/pull/1) rejects fractional stock quantities and adds tests for sales, overselling and HTML escaping; four Node regression tests pass in CI run #1. | Add CSV reports, expense tracking and a clear backup path before multi-user accounts. |
 | 15 | **ClipForge** — `ClipForge` | Draft PR [#1](https://github.com/bekiuz/ClipForge/pull/1) corrects the stale UI note about the Cloudflare Worker and verifies the Worker action plus offline fallback; three CI checks passed in run #2. | Add multi-variant scripts and a content calendar; keep generated factual claims reviewable. |
@@ -45,7 +45,7 @@
 | 27 | **Bekiuz Music Bot** — `bekiuz-music-bot` | Latest commit `611152d` (2026-10-29) adds YouTube runtime detection and host diagnostics. A previous download flow still needs source-specific reliability work. | Diagnose permitted source handling and error reporting; do not promise downloads until tested end-to-end. |
 | 28 | **BEKIUZ Nexus** — `bekiuz-nexus` | Latest commit `62ffc9f` (2026-10-14) prevents prompt labels from leaking into generated copy. | Clarify whether Nexus is an agent workspace, prompt library or separate product and keep one clear scope. |
 | 29 | **BEKIUZ AI Core Worker** — `bekiuz-ai` | Latest main commit `316c49c` (2026-11-05); its main-branch Worker deployment workflow succeeded on that commit. It is the shared AI backend dependency for related web apps. | Verify `/api/chat` and the Market AI/ClipForge action routes end-to-end, then add request limits and regression coverage. |
-| 30 | **Zuxrash AI** — canonical Worker repository `zuxrash_ai` | Latest main commit `3d41b70` (2026-10-26); its Worker deployment workflow succeeded on that commit. The separate hyphenated `zuxrash-ai` repository is a static prototype, not this Worker backend. | Add contract tests for `/api/chat`, rate limits, CORS and Workers AI fallback; verify health without changing secrets or deploying. |
+| 30 | **Zuxrash AI** — canonical Worker repository `zuxrash_ai` | Latest main commit `3d41b70` (2026-10-26); its Worker deployment workflow succeeded on that commit. Draft PR [#1](https://github.com/bekiuz/zuxrash_ai/pull/1) adds Worker API contract tests; CI run #11 is still in progress. The separate hyphenated `zuxrash-ai` repository is a static prototype, not this Worker backend. | Add contract tests for `/api/chat`, rate limits, CORS and Workers AI fallback; verify health without changing secrets or deploying. |
 
 ## Maintenance and legacy repositories
 
@@ -198,7 +198,7 @@ The documentation commits are complete. A successful Pages workflow is evidence 
 
 - The linked GitHub account exposes **49 repositories**.
 - The active portfolio contains **30 products**, including BEKIUZ UZBEKISTAN and the separate Zuxrash AI Worker.
-- There are **16 open pull requests** across the active portfolio and related assistant repositories.
+- There are **17 open pull requests** across the active portfolio and related assistant repositories, including MiniIsh #1 and Zuxrash AI #1.
 
 ### Changes prepared
 
@@ -230,14 +230,14 @@ The 49-repository account inventory includes repositories outside the 30-product
 | AI Core Worker | `huggingface-space`, `zuxrash-ai` | `316c49c` · 2026-11-05 | Main success · 2026-11-05 |
 | Nexus / Forge | — | `62ffc9f` · 2026-10-14 | Main success · 2026-10-14 |
 | Nari AI | `apk-ready`, `security/firebase-id-token-verification-2026-11-27`, `verify-nari-apk-build` | `c046a03` · 2026-11-27 | PR branch success · 2026-11-28 |
-| Zuxrash AI | — | `3d41b70` · 2026-10-26 | Worker deploy workflow success · 2026-10-26 |
+| Zuxrash AI | `test/worker-api-contract-2026-11-30` | `3d41b70` · 2026-10-26 | PR #1 API contract tests in progress; main deploy workflow success · 2026-10-26 |
 | Zuxrash Android Assistant | `security/read-only-apk-ci-2026-11-28` | `3325ba1` · 2026-11-02 | PR branch success · 2026-11-28 |
 | BEKIUZ Company | `ai-agent-foundation` | `e49cbbb` · 2026-11-15 | Main success · 2026-11-15 |
 | BEKIUZ Build | — | `cf91e47` · 2026-10-29 | Main success · 2026-10-29 |
 | BEKIUZ Usta | `automation/validation-tests-2026-11-29` | `acc52f4` · 2026-11-25 | PR branch success · 2026-11-29 |
 | Market AI | `automation/ai-status-copy-2026-11-29` | `9e0219e` · 2026-11-25 | PR branch success · 2026-11-29 |
 | BiznesOS | `automation/inventory-tests-2026-11-29` | `830af8e` · 2026-11-25 | PR branch success · 2026-11-29 |
-| MiniIsh 2.0 | `fix/task-validation-and-safe-render-2026-11-30` | `f6fb025` · 2026-11-25 | Pages configure failed · 2026-11-25; PR regression run rerunning |
+| MiniIsh 2.0 | `fix/task-validation-and-safe-render-2026-11-30` | `f6fb025` · 2026-11-25 | PR regression tests passed · 2026-11-30; Pages configure still blocked · 2026-11-25 |
 | Odina Chocolate Universe | — | `e0106f0` · 2026-11-14 | No workflow runs found |
 | ODIY IELTS | — | `34293f8` · 2026-11-10 | Main success · 2026-11-10 |
 | Aqlli Ustoz | — | `4121b48` · 2026-11-18 | No workflow runs found |
