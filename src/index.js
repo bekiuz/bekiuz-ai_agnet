@@ -738,10 +738,140 @@ async function getIntegrationStatuses(env) {
   return providers;
 }
 
+
+async function telegramSendMessage(env, chatId, text) {
+  if (!env.TELEGRAM_BOT_TOKEN) throw new Error("Telegram bot token sozlanmagan.");
+  const response = await fetch("https://api.telegram.org/bot" + env.TELEGRAM_BOT_TOKEN + "/sendMessage", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ chat_id: chatId, text: String(text).slice(0, 3900), disable_web_page_preview: true }),
+    signal: AbortSignal.timeout(10000)
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || data.ok !== true) throw new Error("Telegram xabari yuborilmadi (HTTP " + response.status + ").");
+}
+
+async function saveTelegramOwnerCommand(env, command) {
+  const plan = await planOwnerCommand(env, command, null);
+  const taskId = crypto.randomUUID();
+  await env.DB.prepare(
+    "INSERT INTO tasks (id, title, description, project_id, assigned_agent, priority, status, kind) VALUES (?, ?, ?, ?, 'manager', ?, 'planned', 'telegram_command')"
+  ).bind(taskId, plan.title, command, plan.projectId, plan.priority).run();
+  await env.DB.prepare(
+    "INSERT INTO manager_plans (id, task_id, summary, plan_json, model) VALUES (?, ?, ?, ?, ?)"
+  ).bind(crypto.randomUUID(), taskId, plan.summary, JSON.stringify(plan), env.AI_MODEL || MODEL).run();
+  for (const step of plan.steps) {
+    const stepId = crypto.randomUUID();
+    await env.DB.prepare(
+      "INSERT INTO task_steps (id, task_id, step_order, agent, title, description, operation, requires_approval, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'planned')"
+    ).bind(stepId, taskId, step.order, step.agent, step.title, step.description, step.operation, step.requiresApproval ? 1 : 0).run();
+    if (step.requiresApproval) {
+      await env.DB.prepare(
+        "INSERT INTO approvals (id, task_id, title, operation, details_json, status) VALUES (?, ?, ?, ?, ?, 'pending')"
+      ).bind(
+        crypto.randomUUID(), taskId, step.title, step.operation,
+        JSON.stringify({ stepId, agent: step.agent, description: step.description, projectId: plan.projectId }), "pending"
+      ).run();
+    }
+  }
+  await audit(env, "telegram.command_planned", "task", taskId, {
+    title: plan.title, projectId: plan.projectId, steps: plan.steps.length
+  });
+  return { taskId, plan };
+}
+
+async function handleTelegramWebhook(request, env) {
+  if (request.method !== "POST") return json({ error: "METHOD_NOT_ALLOWED" }, 405);
+  if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_WEBHOOK_SECRET || !env.TELEGRAM_OWNER_CHAT_ID) {
+    return json({ error: "TELEGRAM_NOT_CONFIGURED" }, 503);
+  }
+  const suppliedSecret = request.headers.get("X-Telegram-Bot-Api-Secret-Token") || "";
+  if (!(await constantTimeEqual(suppliedSecret, env.TELEGRAM_WEBHOOK_SECRET))) {
+    return json({ error: "UNAUTHORIZED" }, 401);
+  }
+  if (!env.DB || !env.AI) return json({ error: "SERVICE_NOT_CONFIGURED" }, 503);
+
+  let update;
+  try { update = await readJson(request); } catch { return json({ error: "INVALID_UPDATE" }, 400); }
+  const message = update?.message;
+  const chat = message?.chat;
+  const chatId = chat?.id;
+  if (!message || !chat || chat.type !== "private" || String(chatId) !== String(env.TELEGRAM_OWNER_CHAT_ID)) {
+    return json({ ok: true, ignored: true });
+  }
+  const updateId = Number(update.update_id);
+  if (Number.isSafeInteger(updateId)) {
+    await env.DB.prepare("CREATE TABLE IF NOT EXISTS telegram_updates (update_id INTEGER PRIMARY KEY, received_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)").run();
+    const saved = await env.DB.prepare("INSERT OR IGNORE INTO telegram_updates (update_id) VALUES (?)").bind(updateId).run();
+    if (saved.meta && saved.meta.changes === 0) return json({ ok: true, duplicate: true });
+  }
+
+  const text = typeof message.text === "string" ? message.text.trim() : "";
+  if (!text) {
+    await telegramSendMessage(env, chatId, "Hozircha matnli buyruqlarni qabul qilaman. Buyruqni yozib yubor.");
+    return json({ ok: true });
+  }
+
+  const command = text.split(/\\s+/, 1)[0].toLowerCase().split("@")[0];
+  if (command === "/start" || command === "/help") {
+    await telegramSendMessage(env, chatId,
+      "BEKIUZ AI Manager ishga tayyor.\\n\\n" +
+      "Oddiy tilda vazifa yubor: masalan, ‘Barcha loyihalarimni tekshir va muammolarni ro‘yxatla’.\\n\\n" +
+      "/status — loyihalar va vazifalar holati\\n/projects — loyihalar ro‘yxati\\n/help — yordam\\n\\n" +
+      "Eslatma: hozircha bot vazifalarni rejalashtiradi. Kodni o‘zgartirish, deploy va tashqi amallar alohida tasdiq hamda executor talab qiladi."
+    );
+    return json({ ok: true });
+  }
+
+  if (command === "/status") {
+    const stats = await env.DB.prepare(
+      "SELECT (SELECT COUNT(*) FROM projects) AS projects, (SELECT COUNT(*) FROM tasks) AS tasks, (SELECT COUNT(*) FROM tasks WHERE status IN ('planned','in_progress')) AS active, (SELECT COUNT(*) FROM approvals WHERE status = 'pending') AS approvals"
+    ).first();
+    await telegramSendMessage(env, chatId,
+      "BEKIUZ AI Manager holati\\n" +
+      "Loyihalar: " + (stats?.projects ?? 0) + "\\n" +
+      "Jami vazifalar: " + (stats?.tasks ?? 0) + "\\n" +
+      "Faol/rejalashtirilgan: " + (stats?.active ?? 0) + "\\n" +
+      "Tasdiq kutilmoqda: " + (stats?.approvals ?? 0)
+    );
+    return json({ ok: true });
+  }
+
+  if (command === "/projects") {
+    const rows = await env.DB.prepare("SELECT name, repo_url, status FROM projects ORDER BY name LIMIT 35").all();
+    const projects = rows.results || [];
+    const lines = projects.map((item, index) => (index + 1) + ". " + item.name + " — " + (item.status || "holat noma’lum") + (item.repo_url ? "\\n" + item.repo_url : ""));
+    await telegramSendMessage(env, chatId, projects.length ? "BEKIUZ loyihalari (" + projects.length + ")\\n\\n" + lines.join("\\n") : "Hozircha loyiha ro‘yxati bo‘sh.");
+    return json({ ok: true });
+  }
+
+  const ownerCommand = text.replace(/^\\/\\w+(?:@\\w+)?\\s*/, "").trim() || text;
+  try {
+    await telegramSendMessage(env, chatId, "Buyrug‘ingni tahlil qilyapman…");
+    const { taskId, plan } = await saveTelegramOwnerCommand(env, ownerCommand);
+    const steps = plan.steps.map((step, index) =>
+      (index + 1) + ". " + step.agent.toUpperCase() + ": " + step.title +
+      (step.requiresApproval ? " [TASDIQ KERAK]" : "")
+    ).join("\\n");
+    await telegramSendMessage(env, chatId,
+      "Vazifa rejalashtirildi: " + plan.title + "\\n\\n" +
+      plan.summary + "\\n\\n" + steps + "\\n\\n" +
+      "ID: " + taskId.slice(0, 8) + "\\n" +
+      "Holat: rejalashtirilgan. Bu hali kod o‘zgardi yoki deploy bo‘ldi degani emas."
+    );
+  } catch (error) {
+    console.error("Telegram owner command failed:", error);
+    await telegramSendMessage(env, chatId, "Buyruqni rejalashtirishda xatolik yuz berdi. Keyinroq qayta urinib ko‘r.");
+  }
+  return json({ ok: true });
+}
+
 async function handleApi(request, env) {
   const url = new URL(request.url);
   const path = url.pathname;
   const method = request.method.toUpperCase();
+
+  if (path === "/telegram/webhook") return handleTelegramWebhook(request, env);
 
   if (path === "/api/health" && method === "GET") {
     return json({
