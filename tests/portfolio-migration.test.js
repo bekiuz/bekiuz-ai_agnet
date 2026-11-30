@@ -28,7 +28,10 @@ test("Zuxrash AI is a separate registry product from the Android assistant", () 
 });
 
 test("every registry repository is referenced by the portfolio document", () => {
-  for (const row of rows) assert.ok(portfolio.includes(row.repo), row.repo);
+  for (const row of rows) {
+    const repoName = new URL(row.repo).pathname.split("/").pop();
+    assert.ok(portfolio.includes("`" + repoName + "`"), repoName);
+  }
   const numberedRows = [...portfolio.matchAll(/^\|\s*\d+\s*\|/gm)];
   assert.equal(numberedRows.length, 30);
 });
