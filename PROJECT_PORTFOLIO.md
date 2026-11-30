@@ -16,7 +16,7 @@
 
 | Priority | Project / repository | Verified state | Next practical milestone |
 |---:|---|---|---|
-| 1 | **BEKIUZ AI Manager** — `bekiuz-ai_agnet` | Latest main commit `aee9de9` (2026-11-25); CI run #78 passed. Draft PR [#4](https://github.com/bekiuz/bekiuz-ai_agnet/pull/4) adds 29-project registry sync and batched read-only scans; CI run #93 passed after the November 29 portfolio audit. Production D1 still has 10 records until the migration is approved and applied. | Review PR #4, then apply its registry migration only after owner approval; next add the branch/patch/test/PR executor with approval gates. |
+| 1 | **BEKIUZ AI Manager** — `bekiuz-ai_agnet` | Main commit `aee9de9` (2026-11-25). Draft PR [#4](https://github.com/bekiuz/bekiuz-ai_agnet/pull/4) now contains the 30-product registry sync and batched read-only scans; latest PR workflow run on 2026-11-30 completed successfully. Production D1 still has 10 records; migration remains unapplied. | Review the 30-row migration and registry test, then build the branch/patch/test/PR executor with explicit approval gates. |
 | 2 | **BEKIUZ UZBEKISTAN** — `BEKIUZ-UZBEKISTAN` | Latest main commits (2026-11-29) add a national terrain/OSM pipeline and a Toshkent Java datapack workflow; no complete playable region has been verified in-game. OSM export idempotency fix is in [draft PR #1](https://github.com/bekiuz/BEKIUZ-UZBEKISTAN/pull/1). | Verify the Toshkent artifact in a backed-up Java test world, then expand the validated placement pipeline to the remaining regions. |
 | 3 | **JJK Cursed Arena** — `jjk-cursed-arena` | Latest commit `c5d035e` (2026-11-24). The prior Pages run passed JS checks and upload but `deploy-pages` returned `Found 0 artifact(s)`. Draft PR [#1](https://github.com/bekiuz/jjk-cursed-arena/pull/1) upgrades Pages actions and adds PR-only validation; run #27 passed and deploy was skipped. | Review PR #1; any production Pages deployment remains owner-approved, then work on rigged animations and additional encounters. |
 | 4 | **Bekiuz DubLab** — `bekiuz-dublab` | Main remains at `aca8ed5` (2026-11-21). Draft PR [#1](https://github.com/bekiuz/bekiuz-dublab/pull/1) cleans failed uploads and preserves the previous active scene until its replacement is saved. Python syntax, import checks and Docker build all passed on the latest PR head. Original music/effects are still lost in the current render. | Add focused tests for cleanup and continue source-separation research; do not claim background audio is preserved yet. |
@@ -27,13 +27,13 @@
 | 9 | **BEKIUZ Usta** — `BEKIUZ-Usta` | Draft PR [#1](https://github.com/bekiuz/BEKIUZ-Usta/pull/1) rejects non-finite house dimensions, invalid openings and invalid material inputs; four Node regression tests pass in CI run #5. | Add saved house estimates and configurable local material prices; keep engineering limitations visible. |
 | 10 | **BEKIUZ Market AI** — `BEKIUZ-Market-AI` | Draft PR [#1](https://github.com/bekiuz/BEKIUZ-Market-AI/pull/1) corrects the UI's stale integration note and adds three syntax/Worker-action/fallback checks; CI run #2 passed. | Test each platform format and add photo-based product detail extraction without inventing product facts. |
 | 11 | **KunAI** — `KunAI` | Code update `b07a258` (2026-11-24) improves sorting, overdue tracking and completed-task cleanup. Draft PR [#1](https://github.com/bekiuz/KunAI/pull/1) adds JSON backup export/import, a 5 MB import cap, version/ID validation and Node regression tests; CI run #2 passed. Real-browser interaction testing is still outstanding. | Finish browser tests for PR #1, then add recurring tasks before considering cloud sync. |
-| 12 | **MiniIsh 2.0** — `MiniIsh-2.0` | Code update `410a597` (2026-11-24) adds search, status and summary to the local task board. README was refreshed on 2026-11-25. | Design buyer/worker roles and a secure backend; the current prototype is not yet a multi-user marketplace. |
+| 12 | **MiniIsh 2.0** — `MiniIsh-2.0` | Main commit `f6fb025` (2026-11-25). Pages workflow run #45543207121 failed at `configure-pages` because the linked integration cannot create the repository Pages site (`Resource not accessible by integration`); artifact upload was skipped. Draft PR [#1](https://github.com/bekiuz/MiniIsh-2.0/pull/1) adds local-task validation and safe rendering tests; its first test run exposed a CommonJS/ESM mismatch, now corrected and awaiting rerun. | Confirm PR #1 regression tests pass; Pages still needs owner-side enablement/permission before deployment. |
 | 13 | **OvozAI** — `OvozAI` | Draft PR [#1](https://github.com/bekiuz/OvozAI/pull/1) adds sentence-aware 220-character speech chunks, sequential playback, pause/resume, and protection against stale cancellation callbacks; four Node regression tests pass in CI run #3. | Verify Uzbek voice availability across browsers and test long-text playback on Android and desktop browsers. |
 | 14 | **BiznesOS** — `BiznesOS` | Draft PR [#1](https://github.com/bekiuz/BiznesOS/pull/1) rejects fractional stock quantities and adds tests for sales, overselling and HTML escaping; four Node regression tests pass in CI run #1. | Add CSV reports, expense tracking and a clear backup path before multi-user accounts. |
 | 15 | **ClipForge** — `ClipForge` | Draft PR [#1](https://github.com/bekiuz/ClipForge/pull/1) corrects the stale UI note about the Cloudflare Worker and verifies the Worker action plus offline fallback; three CI checks passed in run #2. | Add multi-variant scripts and a content calendar; keep generated factual claims reviewable. |
 | 16 | **CodeQuest-UZ** — `CodeQuest-UZ` | Code update `e1274dc` (2026-11-24) prevents repeated XP farming and persists quiz progress. README was refreshed on 2026-11-25. | Expand the small quiz bank into lessons and coding exercises with answer explanations. |
 | 17 | **Zuxrash Android** — `zuxrash-android-assistant` | Main remains at `3325ba1` (2026-11-02). Draft PR [#1](https://github.com/bekiuz/zuxrash-android-assistant/pull/1) removes unnecessary `contents: write`, prevents CI from pushing generated files to `main`, and adds PR validation. The push-triggered build passed on PR head `88148a3` and produced `zuxrash-ai-debug-apk` (~30.1 MB); the separate PR-triggered build is still running. | Finish PR validation, then return to Uzbek/Russian voice handling and offline wake-word evaluation. |
-| 18 | **Nari AI** — `naricham`, `nari_ai`, `naricham-backend` | `nari_ai` main still contains the older JWT payload-only verifier. Draft PR [#3](https://github.com/bekiuz/nari_ai/pull/3) adds RSA-SHA256 signature verification, Firebase claim checks, key-rotation refresh and a 10-second certificate-fetch timeout. CI runs #46102200491 and #46102210064 passed after the timeout change; branch is 11 commits ahead / 2 behind main. Older PWA/Android PR [#1](https://github.com/bekiuz/nari_ai/pull/1) is 36 commits ahead / 60 behind and its latest TypeScript check failed (`ValidFirebaseTokenClaims.email`); do not merge it as-is. `naricham` is private and last pushed 2026-08-20. | Review and merge the focused security PR only after final code review; separately decide whether the stale PWA/Android work should be ported onto current main. |
+| 18 | **Nari AI** — canonical app `nari_ai`; related repositories `naricham` and `naricham-backend` | `nari_ai` is the active React/Vite + Firebase app; main commit `c046a03` (2026-11-27). Draft PR [#3](https://github.com/bekiuz/nari_ai/pull/3) verifies Firebase RSA signatures and claims; its latest observed CI workflow completed successfully on 2026-11-28. `naricham` is a private Bolt starter last updated 2026-08-20; `naricham-backend` is a separate Manus API middle layer last updated 2026-08-29, with no Actions runs found. The older PWA/Android PR [#1](https://github.com/bekiuz/nari_ai/pull/1) is stale and non-mergeable. | Keep the Manager registry pointed to `nari_ai`; review PR #3 carefully, and treat the old PWA/Android work as a separate porting task. |
 | 19 | **BEKIUZ TRADE AI** — `BEKIUZ-TRADE-AI` | Latest commit `1273fd3` (2026-11-18) adds Academy, glossary, demo quiz, journal and AI tutor UI. | Verify which learning flows use live data/AI and which remain demo-only; then add progress persistence. |
 | 20 | **BEKIUZ Dictator** — `BEKIUZ-DICTATOR` | Latest commit `a76fbe7` (2026-11-20) adds a desktop voice-assistant prototype. | Audit command permissions and define a small, safe first set of device actions. |
 | 21 | **Heiyin TV Dublaj Studio** — `heiyin-tv-dublaj-studio` | Latest commit `fd809c4` (2026-11-20) polishes poster cards and removes empty hero artwork. | Verify the real media workflow separately from the visual catalog prototype. |
@@ -44,7 +44,8 @@
 | 26 | **Odina Chocolate Universe** — `odina-chocolate-universe` | Latest commit `e0106f0` (2026-11-14) initializes the repository. | Define the product catalog and ordering experience before adding backend work. |
 | 27 | **Bekiuz Music Bot** — `bekiuz-music-bot` | Latest commit `611152d` (2026-10-29) adds YouTube runtime detection and host diagnostics. A previous download flow still needs source-specific reliability work. | Diagnose permitted source handling and error reporting; do not promise downloads until tested end-to-end. |
 | 28 | **BEKIUZ Nexus** — `bekiuz-nexus` | Latest commit `62ffc9f` (2026-10-14) prevents prompt labels from leaking into generated copy. | Clarify whether Nexus is an agent workspace, prompt library or separate product and keep one clear scope. |
-| 29 | **BEKIUZ AI Core Worker** — `bekiuz-ai` | Latest commit `316c49c` (2026-11-05) fixes ODIY prompt syntax; it is a shared AI backend dependency for related web apps. | Verify `/api/chat` and the Market AI/ClipForge action routes end-to-end, then add request limits and regression coverage. |
+| 29 | **BEKIUZ AI Core Worker** — `bekiuz-ai` | Latest main commit `316c49c` (2026-11-05); its main-branch Worker deployment workflow succeeded on that commit. It is the shared AI backend dependency for related web apps. | Verify `/api/chat` and the Market AI/ClipForge action routes end-to-end, then add request limits and regression coverage. |
+| 30 | **Zuxrash AI** — canonical Worker repository `zuxrash_ai` | Latest main commit `3d41b70` (2026-10-26); its Worker deployment workflow succeeded on that commit. The separate hyphenated `zuxrash-ai` repository is a static prototype, not this Worker backend. | Add contract tests for `/api/chat`, rate limits, CORS and Workers AI fallback; verify health without changing secrets or deploying. |
 
 ## Maintenance and legacy repositories
 
@@ -196,8 +197,8 @@ The documentation commits are complete. A successful Pages workflow is evidence 
 ### Repository inventory
 
 - The linked GitHub account exposes **49 repositories**.
-- The active portfolio contains **29 products**, including BEKIUZ UZBEKISTAN.
-- There are **15 open pull requests** across the active portfolio and related assistant repositories.
+- The active portfolio contains **30 products**, including BEKIUZ UZBEKISTAN and the separate Zuxrash AI Worker.
+- There are **16 open pull requests** across the active portfolio and related assistant repositories.
 
 ### Changes prepared
 
@@ -208,3 +209,51 @@ The documentation commits are complete. A successful Pages workflow is evidence 
 
 - The new regression tests are committed to review branches but were not executed in this run; the container could not reach GitHub to clone the repository, and no CI status was returned for the new commits.
 - No production D1 migration, merge, Pages/Workers deployment, secret change or user-data change was performed.
+
+
+### Additional repository classification — 2026-11-30
+
+The 49-repository account inventory includes repositories outside the 30-product active portfolio. They are tracked separately rather than silently counted as active products:
+
+- **Canonical/related repositories:** `zuxrash_ai` is the Zuxrash AI Worker; `zuxrash-ai` is a separate static prototype. Nari AI uses `nari_ai` as its active app; `naricham` is a private Bolt starter and `naricham-backend` is a separate Manus API backend.
+- **Imported/legacy copies:** `bekiuz_build-1098e` mirrors `BEKIUZ_BUILD`; `miniish-platform` is the older MiniIsh prototype; private `JJK-Cursed-Game` is the old game repository, while `jjk-cursed-arena` is canonical.
+- **Empty repositories:** `zuxrash_bot` and `open.jarvis` have no commits/content and are not active implementations.
+- **Other repo candidates outside the current product queue:** `kino` (SKILLMATCH; README describes an HRTech MVP, latest commit 2026-11-14 and Pages workflow passed), `salecon-tv` (latest commit 2026-11-11 and Pages workflow passed), `modern-academy-bot` (private; Python syntax workflow passed 2026-10-10), `oazis-fastfood-bot` and `telegram-course-bot` (both have production-oriented bot READMEs but last commits are 2026-08-31 and no Actions runs were found). These need separate activity/ownership review before being added to the product registry.
+- Other older repositories include `Selecon-tv`, `Selecon-tv2`, `selecon.tv_bot`, `film_bot`, `anime_bot` and `love-story-site`; their current activity is not established by the active product portfolio.
+
+### Current branch and workflow snapshot — 2026-11-30
+
+| Product | Non-main branch(es) | Latest main commit | Latest observed workflow |
+|---|---|---|---|
+| AI Manager | `feat/automatic-telegram-bot-detection`, `feat/manager-approval-center`, `feat/telegram-bot-autodetect-verification`, `feature/portfolio-sync-batched-scan-2026-11-26` | `aee9de9` · 2026-11-25 | PR branch success · 2026-11-30 |
+| AI Workers | `security/strict-cors-tests-2026-11-27` | `fa97560` · 2026-11-22 | PR branch success · 2026-11-27 |
+| AI Core Worker | `huggingface-space`, `zuxrash-ai` | `316c49c` · 2026-11-05 | Main success · 2026-11-05 |
+| Nexus / Forge | — | `62ffc9f` · 2026-10-14 | Main success · 2026-10-14 |
+| Nari AI | `apk-ready`, `security/firebase-id-token-verification-2026-11-27`, `verify-nari-apk-build` | `c046a03` · 2026-11-27 | PR branch success · 2026-11-28 |
+| Zuxrash AI | — | `3d41b70` · 2026-10-26 | Worker deploy workflow success · 2026-10-26 |
+| Zuxrash Android Assistant | `security/read-only-apk-ci-2026-11-28` | `3325ba1` · 2026-11-02 | PR branch success · 2026-11-28 |
+| BEKIUZ Company | `ai-agent-foundation` | `e49cbbb` · 2026-11-15 | Main success · 2026-11-15 |
+| BEKIUZ Build | — | `cf91e47` · 2026-10-29 | Main success · 2026-10-29 |
+| BEKIUZ Usta | `automation/validation-tests-2026-11-29` | `acc52f4` · 2026-11-25 | PR branch success · 2026-11-29 |
+| Market AI | `automation/ai-status-copy-2026-11-29` | `9e0219e` · 2026-11-25 | PR branch success · 2026-11-29 |
+| BiznesOS | `automation/inventory-tests-2026-11-29` | `830af8e` · 2026-11-25 | PR branch success · 2026-11-29 |
+| MiniIsh 2.0 | `fix/task-validation-and-safe-render-2026-11-30` | `f6fb025` · 2026-11-25 | Pages configure failed · 2026-11-25; PR regression run rerunning |
+| Odina Chocolate Universe | — | `e0106f0` · 2026-11-14 | No workflow runs found |
+| ODIY IELTS | — | `34293f8` · 2026-11-10 | Main success · 2026-11-10 |
+| Aqlli Ustoz | — | `4121b48` · 2026-11-18 | No workflow runs found |
+| CodeQuest-UZ | — | `4799bfd` · 2026-11-25 | Main success · 2026-11-25 |
+| BEKIUZ TRADE AI | — | `1273fd3` · 2026-11-18 | No workflow runs found |
+| ClipForge | `automation/ai-status-copy-2026-11-29` | `2cdf6f6` · 2026-11-25 | PR branch success · 2026-11-29 |
+| OvozAI | `automation/long-text-speech-2026-11-29` | `9d815ec` · 2026-11-25 | PR branch success · 2026-11-29 |
+| JJK Cursed Arena | `fix/pages-actions-v5-2026-11-26` | `c5d035e` · 2026-11-24 | PR validation success · 2026-11-26; deploy not run |
+| Bekiuz Driving | — | `668fc6d` · 2026-11-09 | Main success · 2026-11-09 |
+| Uzb Royale | — | `4ad3339` · 2026-10-18 | Main success · 2026-10-18 |
+| AnimeLab | `animelab-drawing-studio-v2` | `0cb75fd` · 2026-10-30 | PR branch success · 2026-10-31 |
+| Bekiuz DubLab | `fix/cleanup-failed-video-uploads-2026-11-28` | `aca8ed5` · 2026-11-21 | PR branch success · 2026-11-28 |
+| Bekiuz Music Bot | — | `611152d` · 2026-10-29 | Main success · 2026-10-29 |
+| Heiyin TV Dublaj Studio | — | `fd809c4` · 2026-11-20 | Main success · 2026-11-20 |
+| BEKIUZ Dictator | — | `a76fbe7` · 2026-11-20 | No workflow runs found |
+| KunAI | `feature/kunai-backup-2026-11-25` | `21101fd` · 2026-11-25 | PR branch success · 2026-11-27 |
+| BEKIUZ UZBEKISTAN | `fix/osm-exporter-idempotent-2026-11-30` | `279de4f` · 2026-11-29 | API returned a transient error; PR #1 has no confirmed combined status |
+
+Notes: the Nari AI group also contains `naricham` (main only; 2026-08-20) and `naricham-backend` (main only; 2026-08-29), both without Actions runs. The BEKIUZ Build mirror `bekiuz_build-1098e` is also main-only (2026-10-29) and its validation workflow passed. The hyphenated `zuxrash-ai` static prototype is main-only (2026-10-16) and its Pages workflow passed.
