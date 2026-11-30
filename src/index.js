@@ -815,9 +815,9 @@ async function handleTelegramWebhook(request, env) {
   const command = text.split(/\s+/, 1)[0].toLowerCase().split("@")[0];
   if (command === "/start" || command === "/help") {
     await telegramSendMessage(env, chatId,
-      "BEKIUZ AI Manager ishga tayyor.\\n\\n" +
-      "Oddiy tilda vazifa yubor: masalan, ‘Barcha loyihalarimni tekshir va muammolarni ro‘yxatla’.\\n\\n" +
-      "/status — loyihalar va vazifalar holati\\n/projects — loyihalar ro‘yxati\\n/help — yordam\\n\\n" +
+      "BEKIUZ AI Manager ishga tayyor.\n\n" +
+      "Oddiy tilda vazifa yubor: masalan, ‘Barcha loyihalarimni tekshir va muammolarni ro‘yxatla’.\n\n" +
+      "/status — loyihalar va vazifalar holati\n/projects — loyihalar ro‘yxati\n/help — yordam\n\n" +
       "Eslatma: hozircha bot vazifalarni rejalashtiradi. Kodni o‘zgartirish, deploy va tashqi amallar alohida tasdiq hamda executor talab qiladi."
     );
     return json({ ok: true });
@@ -828,7 +828,7 @@ async function handleTelegramWebhook(request, env) {
       "SELECT (SELECT COUNT(*) FROM projects) AS projects, (SELECT COUNT(*) FROM tasks) AS tasks, (SELECT COUNT(*) FROM tasks WHERE status IN ('planned','in_progress')) AS active, (SELECT COUNT(*) FROM approvals WHERE status = 'pending') AS approvals"
     ).first();
     await telegramSendMessage(env, chatId,
-      "BEKIUZ AI Manager holati\\n" +
+      "BEKIUZ AI Manager holati\n" +
       "Loyihalar: " + (stats?.projects ?? 0) + "\n" +
       "Jami vazifalar: " + (stats?.tasks ?? 0) + "\n" +
       "Faol/rejalashtirilgan: " + (stats?.active ?? 0) + "\n" +
@@ -841,7 +841,7 @@ async function handleTelegramWebhook(request, env) {
     const rows = await env.DB.prepare("SELECT name, repo_url, status FROM projects ORDER BY name LIMIT 35").all();
     const projects = rows.results || [];
     const lines = projects.map((item, index) => (index + 1) + ". " + item.name + " — " + (item.status || "holat noma’lum") + (item.repo_url ? "\n" + item.repo_url : ""));
-    await telegramSendMessage(env, chatId, projects.length ? "BEKIUZ loyihalari (" + projects.length + ")\\n\\n" + lines.join("\n") : "Hozircha loyiha ro‘yxati bo‘sh.");
+    await telegramSendMessage(env, chatId, projects.length ? "BEKIUZ loyihalari (" + projects.length + ")\n\n" + lines.join("\n") : "Hozircha loyiha ro‘yxati bo‘sh.");
     return json({ ok: true });
   }
 
