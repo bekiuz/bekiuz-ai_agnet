@@ -45,7 +45,7 @@
 | 27 | **Bekiuz Music Bot** — `bekiuz-music-bot` | Latest commit `611152d` (2026-10-29) adds YouTube runtime detection and host diagnostics. A previous download flow still needs source-specific reliability work. | Diagnose permitted source handling and error reporting; do not promise downloads until tested end-to-end. |
 | 28 | **BEKIUZ Nexus** — `bekiuz-nexus` | Latest commit `62ffc9f` (2026-10-14) prevents prompt labels from leaking into generated copy. | Clarify whether Nexus is an agent workspace, prompt library or separate product and keep one clear scope. |
 | 29 | **BEKIUZ AI Core Worker** — `bekiuz-ai` | Latest main commit `316c49c` (2026-11-05); its main-branch Worker deployment workflow succeeded on that commit. It is the shared AI backend dependency for related web apps. | Verify `/api/chat` and the Market AI/ClipForge action routes end-to-end, then add request limits and regression coverage. |
-| 30 | **Zuxrash AI** — canonical Worker repository `zuxrash_ai` | Latest main commit `3d41b70` (2026-10-26); its Worker deployment workflow succeeded on that commit. Draft PR [#1](https://github.com/bekiuz/zuxrash_ai/pull/1) adds Worker API contract tests; CI run #11 is still in progress. The separate hyphenated `zuxrash-ai` repository is a static prototype, not this Worker backend. | Add contract tests for `/api/chat`, rate limits, CORS and Workers AI fallback; verify health without changing secrets or deploying. |
+| 30 | **Zuxrash AI** — canonical Worker repository `zuxrash_ai` | Latest main commit `3d41b70` (2026-10-26); its Worker deployment workflow succeeded on that commit. Draft PR [#1](https://github.com/bekiuz/zuxrash_ai/pull/1) adds Worker API contract tests; CI run #11 passed. The separate hyphenated `zuxrash-ai` repository is a static prototype, not this Worker backend. | Add contract tests for `/api/chat`, rate limits, CORS and Workers AI fallback; verify health without changing secrets or deploying. |
 
 ## Maintenance and legacy repositories
 
@@ -230,7 +230,7 @@ The 49-repository account inventory includes repositories outside the 30-product
 | AI Core Worker | `huggingface-space`, `zuxrash-ai` | `316c49c` · 2026-11-05 | Main success · 2026-11-05 |
 | Nexus / Forge | — | `62ffc9f` · 2026-10-14 | Main success · 2026-10-14 |
 | Nari AI | `apk-ready`, `security/firebase-id-token-verification-2026-11-27`, `verify-nari-apk-build` | `c046a03` · 2026-11-27 | PR branch success · 2026-11-28 |
-| Zuxrash AI | `test/worker-api-contract-2026-11-30` | `3d41b70` · 2026-10-26 | PR #1 API contract tests in progress; main deploy workflow success · 2026-10-26 |
+| Zuxrash AI | `test/worker-api-contract-2026-11-30` | `3d41b70` · 2026-10-26 | PR #1 API contract tests passed · 2026-11-30; main deploy workflow success · 2026-10-26 |
 | Zuxrash Android Assistant | `security/read-only-apk-ci-2026-11-28` | `3325ba1` · 2026-11-02 | PR branch success · 2026-11-28 |
 | BEKIUZ Company | `ai-agent-foundation` | `e49cbbb` · 2026-11-15 | Main success · 2026-11-15 |
 | BEKIUZ Build | — | `cf91e47` · 2026-10-29 | Main success · 2026-10-29 |
