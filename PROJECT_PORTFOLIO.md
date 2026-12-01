@@ -35,7 +35,7 @@
 | 17 | **Zuxrash Android** — `zuxrash-android-assistant` | Main remains at `3325ba1` (2026-11-02). Draft PR [#1](https://github.com/bekiuz/zuxrash-android-assistant/pull/1) removes unnecessary `contents: write`, prevents CI from pushing generated files to `main`, and adds PR validation. The push-triggered build passed on PR head `88148a3` and produced `zuxrash-ai-debug-apk` (~30.1 MB); the separate PR-triggered build is still running. | Finish PR validation, then return to Uzbek/Russian voice handling and offline wake-word evaluation. |
 | 18 | **Nari AI** — canonical app `nari_ai`; related repositories `naricham` and `naricham-backend` | `nari_ai` is the active React/Vite + Firebase app; main commit `c046a03` (2026-11-27). Draft PR [#3](https://github.com/bekiuz/nari_ai/pull/3) verifies Firebase RSA signatures and claims; its latest observed CI workflow completed successfully on 2026-11-28. `naricham` is a private Bolt starter last updated 2026-08-20; `naricham-backend` is a separate Manus API middle layer last updated 2026-08-29, with no Actions runs found. The older PWA/Android PR [#1](https://github.com/bekiuz/nari_ai/pull/1) is stale and non-mergeable. | Keep the Manager registry pointed to `nari_ai`; review PR #3 carefully, and treat the old PWA/Android work as a separate porting task. |
 | 19 | **BEKIUZ TRADE AI** — `BEKIUZ-TRADE-AI` | Latest commit `1273fd3` (2026-11-18) adds Academy, glossary, demo quiz, journal and AI tutor UI. | Verify which learning flows use live data/AI and which remain demo-only; then add progress persistence. |
-| 20 | **BEKIUZ Dictator** — `BEKIUZ-DICTATOR` | Main commit `a76fbe7` (2026-11-20). Draft [PR #1](https://github.com/bekiuz/BEKIUZ-DICTATOR/pull/1) adds exact allowlisted Uzbek/English/Russian command matching, five unit tests and a read-only CI workflow; push run #1 passed and PR run #2 was in progress at the latest check. | Test the command router on the user's Windows PC and microphone before adding more device actions. |
+| 20 | **BEKIUZ Dictator** — `BEKIUZ-DICTATOR` | Main commit `a76fbe7` (2026-11-20). Draft [PR #1](https://github.com/bekiuz/BEKIUZ-DICTATOR/pull/1) adds exact allowlisted Uzbek/English/Russian command matching, five unit tests and a read-only CI workflow; push run #1 and PR run #2 passed. | Test the command router on the user's Windows PC and microphone before adding more device actions. |
 | 21 | **Heiyin TV Dublaj Studio** — `heiyin-tv-dublaj-studio` | Latest commit `fd809c4` (2026-11-20) polishes poster cards and removes empty hero artwork. | Verify the real media workflow separately from the visual catalog prototype. |
 | 22 | **Aqlli Ustoz** — `aqlli-ustoz` | Latest commit `4121b48` (2026-11-18) makes the app speak complete AI replies. | Test speech output on Android and desktop browsers and improve interruption/retry handling. |
 | 23 | **Bekiuz Driving** — `bekiuz.driving` | Latest commit `668fc6d` (2026-11-09) fixes pause, mobile input release and ad reward handling. | Re-test touch controls and game-state transitions before expanding maps and vehicles. |
@@ -265,14 +265,14 @@ Notes: the Nari AI group also contains `naricham` (main only; 2026-08-20) and `n
 
 - The linked GitHub account exposes **49 repositories**; all 49 were listed successfully.
 - The active product registry remains **30 products**. This includes the 29 products named in the owner's active list plus BEKIUZ UZBEKISTAN, already present in the portfolio.
-- A fresh global GitHub search returned **20 open pull requests**: **18 mergeable**, **2 non-mergeable**, **19 draft**, and **1 ready for review**. The non-mergeable PRs are Nari AI #1 (stale Android/PWA branch) and BEKIUZ UZBEKISTAN #1 (2 commits ahead / 53 behind main).
-- 17 existing PR heads have completed successful PR-triggered checks. BEKIUZ Dictator #1 has a successful push-triggered test run and a PR run in progress; BEKIUZ UZBEKISTAN #2 has its PR run in progress. Nari AI #1 has no observed workflow run.
+- A fresh global GitHub search returned **22 open pull requests**: **20 mergeable**, **2 non-mergeable**, **21 draft**, and **1 ready for review**. The non-mergeable PRs are Nari AI #1 (stale Android/PWA branch) and BEKIUZ UZBEKISTAN #1 (2 commits ahead / 53 behind main).
+- 20 PR heads have completed successful PR-triggered checks. BEKIUZ UZBEKISTAN #2 has its PR run in progress. Nari AI #1 has no observed workflow run.
 
 ### Current main commits, branches and latest workflow state
 
 | Active product | Current main commit | Non-main branch(es) | Latest main workflow / PR check |
 |---|---|---|---|
-| BEKIUZ AI Manager | `aee9de9` · 2026-11-25 | `feat/automatic-telegram-bot-detection`, `feat/manager-approval-center`, `feat/telegram-bot-autodetect-verification`, `feature/portfolio-sync-batched-scan-2026-11-26`, `feature/telegram-owner-agent` | Main #78 success; PR #4 #105 and PR #5 #106 success |
+| BEKIUZ AI Manager | `aee9de9` · 2026-11-25 | `feat/automatic-telegram-bot-detection`, `feat/manager-approval-center`, `feat/telegram-bot-autodetect-verification`, `feature/portfolio-sync-batched-scan-2026-11-26`, `feature/telegram-owner-agent` | Main #78 success; PR #4 #107 and PR #5 #106 success |
 | BEKIUZ AI Workers | `fa97560` · 2026-11-22 | `security/strict-cors-tests-2026-11-27` | No main-branch run; PR #1 #3 success |
 | BEKIUZ AI Core Worker | `316c49c` · 2026-11-05 | `huggingface-space`, `zuxrash-ai` | Main #8 success |
 | Nexus / Forge | `62ffc9f` · 2026-10-14 | — | Main #13 success |
@@ -287,9 +287,9 @@ Notes: the Nari AI group also contains `naricham` (main only; 2026-08-20) and `n
 | MiniIsh 2.0 | `f6fb025` · 2026-11-25 | `fix/task-validation-and-safe-render-2026-11-30` | Main Pages #4 failed at configure-pages; PR #1 #3 success |
 | Odina Chocolate Universe | `e0106f0` · 2026-11-14 | — | No workflow runs; repository currently contains README only |
 | ODIY IELTS | `34293f8` · 2026-11-10 | — | Main #45 success |
-| Aqlli Ustoz | `4121b48` · 2026-11-18 | — | No workflow runs found |
+| Aqlli Ustoz | `4121b48` · 2026-11-18 | `ci/history-limits-2026-12-01` | No main run; PR #1 #2 success |
 | CodeQuest-UZ | `4799bff` · 2026-11-25 | — | Main #4 success |
-| BEKIUZ TRADE AI | `1273fd3` · 2026-11-18 | — | No workflow runs found; package declares a Node smoke-test script |
+| BEKIUZ TRADE AI | `1273fd3` · 2026-11-18 | `ci/trade-ai-regression-2026-12-01` | No main run; PR #1 #2 success |
 | ClipForge | `2cdf6f6` · 2026-11-25 | `automation/ai-status-copy-2026-11-29` | Main #5 success; PR #1 #2 success |
 | OvozAI | `9d815ec` · 2026-11-25 | `automation/long-text-speech-2026-11-29` | Main #4 success; PR #1 #5 success |
 | JJK Cursed Arena | `c5d035e` · 2026-11-24 | `fix/pages-actions-v5-2026-11-26` | Main Pages #26 failed; PR #1 validation #27 success |
@@ -299,20 +299,22 @@ Notes: the Nari AI group also contains `naricham` (main only; 2026-08-20) and `n
 | Bekiuz DubLab | `aca8ed5` · 2026-11-21 | `fix/cleanup-failed-video-uploads-2026-11-28` | Main #4 success; PR #1 Python #71, Docker #52 and syntax #6 success |
 | Bekiuz Music Bot | `611152d` · 2026-10-29 | — | Main #31 success |
 | Heiyin TV Dublaj Studio | `fd809c4` · 2026-11-20 | — | Main #72 success |
-| BEKIUZ Dictator | `a76fbe7` · 2026-11-20 | `automation/strict-command-router-2026-12-01` | No main run; PR #1 push run #1 success, PR run #2 in progress |
+| BEKIUZ Dictator | `a76fbe7` · 2026-11-20 | `automation/strict-command-router-2026-12-01` | No main run; PR #1 push run #1 and PR run #2 success |
 | KunAI | `21101fd` · 2026-11-25 | `feature/kunai-backup-2026-11-25` | Main #4 success; PR #1 #2 success |
 | BEKIUZ UZBEKISTAN | `8f27b2e` · 2026-11-30 | `fix/osm-exporter-idempotent-2026-11-30`, `fix/osm-exporter-idempotent-2026-12-01` | Main #27 cancelled; old PR #1 #25 success but stale; new PR #2 #62 in progress |
 
 ### New changes prepared for review
 
-- **BEKIUZ Dictator:** [draft PR #1](https://github.com/bekiuz/BEKIUZ-DICTATOR/pull/1) adds `commands.py`, five unit tests, a read-only Python workflow, and refactors `main.py` to use exact allowlisted command phrases. The router rejects ambiguous requests instead of matching any substring. Push-triggered CI run #1 passed; PR run #2 was still in progress when checked. No local Windows microphone test was possible.
+- **Aqlli Ustoz:** [draft PR #1](https://github.com/bekiuz/aqlli-ustoz/pull/1) extracts the in-memory conversation-history limit into a pure helper, preserves complete user/assistant pairs, and adds five standard-library regression tests. Push run #1 and PR run #2 passed; Python compile and Cloudflare Worker syntax checks passed.
+- **BEKIUZ TRADE AI:** [draft PR #1](https://github.com/bekiuz/BEKIUZ-TRADE-AI/pull/1) adds upload MIME/size checks, mocked AI score normalization and malformed-response tests, plus read-only CI. Push run #1 and PR run #2 passed without live Workers AI calls.
+- **BEKIUZ Dictator:** [draft PR #1](https://github.com/bekiuz/BEKIUZ-DICTATOR/pull/1) adds `commands.py`, five unit tests, a read-only Python workflow, and refactors `main.py` to use exact allowlisted command phrases. The router rejects ambiguous requests instead of matching any substring. Push-triggered CI run #1 and PR run #2 both passed. No local Windows microphone test was possible.
 - **BEKIUZ UZBEKISTAN:** [draft PR #2](https://github.com/bekiuz/BEKIUZ-UZBEKISTAN/pull/2) reapplies the OSM build-entrypoint deduplication and repeated-export regression test on a fresh branch from current main. The older PR #1 branch is 53 commits behind and diverged; it remains open but should not be used as the review branch. PR #2's Python map-pipeline run #62 was in progress at the latest check.
 - **AI Manager:** this audit snapshot is being added to the existing draft PR #4; no production D1 migration is applied.
 
 ### Blockers and verification boundary
 
 - **Odina Chocolate Universe:** repository contains only README; the source transfer from Lovable is not present, so no implementation changes can be safely made yet.
-- **Aqlli Ustoz, BEKIUZ TRADE AI and AI Workers:** no latest main-branch workflow run was found. Add or verify CI on a review branch before claiming main is tested.
+- **Aqlli Ustoz and BEKIUZ TRADE AI:** main still has no workflow run; new PR checks now pass, but main remains untested until an approved merge. **AI Workers:** main has no workflow run; PR #1 checks pass.
 - **MiniIsh 2.0 and BEKIUZ Usta:** main Pages workflows fail at the GitHub Pages setup/configure step; their application/test PR workflows pass. Owner-side Pages permission/setup is still required.
 - **JJK Cursed Arena:** main Pages run #26 failed, while PR validation run #27 passed. Production deployment remains unattempted.
 - **BEKIUZ UZBEKISTAN:** main datapack workflow #27 was cancelled; PR #2's Python suite was still running. A real Minecraft Java test-world check remains outstanding.
