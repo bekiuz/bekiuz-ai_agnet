@@ -272,7 +272,7 @@ Notes: the Nari AI group also contains `naricham` (main only; 2026-08-20) and `n
 
 | Active product | Current main commit | Non-main branch(es) | Latest main workflow / PR check |
 |---|---|---|---|
-| BEKIUZ AI Manager | `aee9de9` · 2026-11-25 | `feat/automatic-telegram-bot-detection`, `feat/manager-approval-center`, `feat/telegram-bot-autodetect-verification`, `feature/portfolio-sync-batched-scan-2026-11-26`, `feature/telegram-owner-agent` | Main #78 success; PR #4 #113 and PR #5 #106 success |
+| BEKIUZ AI Manager | `aee9de9` · 2026-11-25 | `feat/automatic-telegram-bot-detection`, `feat/manager-approval-center`, `feat/telegram-bot-autodetect-verification`, `feature/portfolio-sync-batched-scan-2026-11-26`, `feature/telegram-owner-agent` | Main #78 success; PR #4 #114 and PR #5 #106 success |
 | BEKIUZ AI Workers | `fa97560` · 2026-11-22 | `security/strict-cors-tests-2026-11-27` | No main-branch run; PR #1 #3 success |
 | BEKIUZ AI Core Worker | `316c49c` · 2026-11-05 | `huggingface-space`, `zuxrash-ai` | Main #8 success |
 | Nexus / Forge | `62ffc9f` · 2026-10-14 | — | Main #13 success |
