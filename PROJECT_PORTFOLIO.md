@@ -17,7 +17,7 @@
 | Priority | Project / repository | Verified state | Next practical milestone |
 |---:|---|---|---|
 | 1 | **BEKIUZ AI Manager** — `bekiuz-ai_agnet` | Main commit `aee9de9` (2026-11-25). Draft PR [#4](https://github.com/bekiuz/bekiuz-ai_agnet/pull/4) contains the 30-product registry sync and batched read-only scans (CI #105 passed); draft PR [#5](https://github.com/bekiuz/bekiuz-ai_agnet/pull/5) adds an owner-only Telegram planning webhook (CI #106 passed). Production D1 still has 10 records; migration remains unapplied. | Review the 30-row migration and registry test, then build the branch/patch/test/PR executor with explicit approval gates. |
-| 2 | **BEKIUZ UZBEKISTAN** — `BEKIUZ-UZBEKISTAN` | Main commit `8f27b2e` (2026-11-30). Fresh draft [PR #2](https://github.com/bekiuz/BEKIUZ-UZBEKISTAN/pull/2) reapplies the OSM idempotency fix from current main; its CI run #62 is in progress. Older PR #1 is 2 commits ahead / 53 behind and non-mergeable. No complete region has been verified in-game. | Validate the current PR, then test the Toshkent datapack in a backed-up Minecraft Java world before expanding regions. |
+| 2 | **BEKIUZ UZBEKISTAN** — `BEKIUZ-UZBEKISTAN` | Main commit `8f27b2e` (2026-11-30). Fresh draft [PR #2](https://github.com/bekiuz/BEKIUZ-UZBEKISTAN/pull/2) reapplies the OSM idempotency fix from current main; its Python map-pipeline CI run #62 passed. Older PR #1 is 2 commits ahead / 53 behind and non-mergeable. No complete region has been verified in-game. | Validate the current PR, then test the Toshkent datapack in a backed-up Minecraft Java world before expanding regions. |
 | 3 | **JJK Cursed Arena** — `jjk-cursed-arena` | Latest commit `c5d035e` (2026-11-24). The prior Pages run passed JS checks and upload but `deploy-pages` returned `Found 0 artifact(s)`. Draft PR [#1](https://github.com/bekiuz/jjk-cursed-arena/pull/1) upgrades Pages actions and adds PR-only validation; run #27 passed and deploy was skipped. | Review PR #1; any production Pages deployment remains owner-approved, then work on rigged animations and additional encounters. |
 | 4 | **Bekiuz DubLab** — `bekiuz-dublab` | Main remains at `aca8ed5` (2026-11-21). Draft PR [#1](https://github.com/bekiuz/bekiuz-dublab/pull/1) cleans failed uploads and preserves the previous active scene until its replacement is saved. Python syntax, import checks and Docker build all passed on the latest PR head. Original music/effects are still lost in the current render. | Add focused tests for cleanup and continue source-separation research; do not claim background audio is preserved yet. |
 | 5 | **BEKIUZ AI Workers** — `bekiuz-ai-workers` | Draft PR [#1](https://github.com/bekiuz/bekiuz-ai-workers/pull/1) restricts CORS to an explicit origin allowlist, rejects malformed repository paths, adds a 10-second GitHub API timeout and endpoint tests; CI run #3 passed. | Review the CORS environment setting and run a Manager-to-Worker integration check before merge. |
@@ -266,7 +266,7 @@ Notes: the Nari AI group also contains `naricham` (main only; 2026-08-20) and `n
 - The linked GitHub account exposes **49 repositories**; all 49 were listed successfully.
 - The active product registry remains **30 products**. This includes the 29 products named in the owner's active list plus BEKIUZ UZBEKISTAN, already present in the portfolio.
 - A fresh global GitHub search returned **22 open pull requests**: **20 mergeable**, **2 non-mergeable**, **21 draft**, and **1 ready for review**. The non-mergeable PRs are Nari AI #1 (stale Android/PWA branch) and BEKIUZ UZBEKISTAN #1 (2 commits ahead / 53 behind main).
-- 20 PR heads have completed successful PR-triggered checks. BEKIUZ UZBEKISTAN #2 has its PR run in progress. Nari AI #1 has no observed workflow run.
+- 21 PR heads have completed successful PR-triggered checks. Nari AI #1 has no observed workflow run.
 
 ### Current main commits, branches and latest workflow state
 
@@ -301,14 +301,14 @@ Notes: the Nari AI group also contains `naricham` (main only; 2026-08-20) and `n
 | Heiyin TV Dublaj Studio | `fd809c4` · 2026-11-20 | — | Main #72 success |
 | BEKIUZ Dictator | `a76fbe7` · 2026-11-20 | `automation/strict-command-router-2026-12-01` | No main run; PR #1 push run #1 and PR run #2 success |
 | KunAI | `21101fd` · 2026-11-25 | `feature/kunai-backup-2026-11-25` | Main #4 success; PR #1 #2 success |
-| BEKIUZ UZBEKISTAN | `8f27b2e` · 2026-11-30 | `fix/osm-exporter-idempotent-2026-11-30`, `fix/osm-exporter-idempotent-2026-12-01` | Main #27 cancelled; old PR #1 #25 success but stale; new PR #2 #62 in progress |
+| BEKIUZ UZBEKISTAN | `8f27b2e` · 2026-11-30 | `fix/osm-exporter-idempotent-2026-11-30`, `fix/osm-exporter-idempotent-2026-12-01` | Main #27 cancelled; old PR #1 #25 success but stale; new PR #2 #62 success |
 
 ### New changes prepared for review
 
 - **Aqlli Ustoz:** [draft PR #1](https://github.com/bekiuz/aqlli-ustoz/pull/1) extracts the in-memory conversation-history limit into a pure helper, preserves complete user/assistant pairs, and adds five standard-library regression tests. Push run #1 and PR run #2 passed; Python compile and Cloudflare Worker syntax checks passed.
 - **BEKIUZ TRADE AI:** [draft PR #1](https://github.com/bekiuz/BEKIUZ-TRADE-AI/pull/1) adds upload MIME/size checks, mocked AI score normalization and malformed-response tests, plus read-only CI. Push run #1 and PR run #2 passed without live Workers AI calls.
 - **BEKIUZ Dictator:** [draft PR #1](https://github.com/bekiuz/BEKIUZ-DICTATOR/pull/1) adds `commands.py`, five unit tests, a read-only Python workflow, and refactors `main.py` to use exact allowlisted command phrases. The router rejects ambiguous requests instead of matching any substring. Push-triggered CI run #1 and PR run #2 both passed. No local Windows microphone test was possible.
-- **BEKIUZ UZBEKISTAN:** [draft PR #2](https://github.com/bekiuz/BEKIUZ-UZBEKISTAN/pull/2) reapplies the OSM build-entrypoint deduplication and repeated-export regression test on a fresh branch from current main. The older PR #1 branch is 53 commits behind and diverged; it remains open but should not be used as the review branch. PR #2's Python map-pipeline run #62 was in progress at the latest check.
+- **BEKIUZ UZBEKISTAN:** [draft PR #2](https://github.com/bekiuz/BEKIUZ-UZBEKISTAN/pull/2) reapplies the OSM build-entrypoint deduplication and repeated-export regression test on a fresh branch from current main. The older PR #1 branch is 53 commits behind and diverged; it remains open but should not be used as the review branch. PR #2's Python map-pipeline run #62 passed.
 - **AI Manager:** this audit snapshot is being added to the existing draft PR #4; no production D1 migration is applied.
 
 ### Blockers and verification boundary
