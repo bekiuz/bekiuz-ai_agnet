@@ -288,7 +288,7 @@ Notes: the Nari AI group also contains `naricham` (main only; 2026-08-20) and `n
 | Odina Chocolate Universe | `e0106f0` · 2026-11-14 | — | No workflow runs; repository currently contains README only |
 | ODIY IELTS | `34293f8` · 2026-11-10 | — | Main #45 success |
 | Aqlli Ustoz | `4121b48` · 2026-11-18 | `ci/history-limits-2026-12-01` | No main run; PR #1 #2 success |
-| CodeQuest-UZ | `4799bff` · 2026-11-25 | — | Main #4 success |
+| CodeQuest-UZ | `4799bff` · 2026-11-25 | `feat/progress-storage-validation-2026-12-01` | Main #4 success; PR #1 #1 success · 2026-12-01 |
 | BEKIUZ TRADE AI | `1273fd3` · 2026-11-18 | `ci/trade-ai-regression-2026-12-01` | No main run; PR #1 #2 success |
 | ClipForge | `2cdf6f6` · 2026-11-25 | `automation/ai-status-copy-2026-11-29` | Main #5 success; PR #1 #2 success |
 | OvozAI | `9d815ec` · 2026-11-25 | `automation/long-text-speech-2026-11-29` | Main #4 success; PR #1 #5 success |
@@ -321,3 +321,26 @@ Notes: the Nari AI group also contains `naricham` (main only; 2026-08-20) and `n
 - **Additional account repositories** remain classified separately from the 30 active products until their ownership/canonical status is confirmed; see the maintenance section above.
 
 No PR was merged. No production deployment, D1 migration, secret change, paid service activation, external message or production data mutation was performed.
+
+
+## Follow-up audit — 2026-12-01 08:45 Asia/Tashkent
+
+### Current verified account and review state
+
+- A fresh GitHub repository search returned **49 repositories** for the `bekiuz` account. The 30 active products in this registry remain the canonical portfolio; other repositories remain separately classified as legacy, mirrors, prototypes, bots or unconfirmed candidates.
+- A fresh global open-PR search returned **23 open PRs**: **21 mergeable**, **2 non-mergeable**, **22 draft**, and **1 ready for review**. The non-mergeable PRs remain Nari AI #1 (stale Android/PWA work) and BEKIUZ UZBEKISTAN #1 (superseded branch); neither was closed or merged.
+- The CodeQuest-UZ PR #1 adds one new open, mergeable draft. Its PR-triggered workflow run #1 completed successfully, bringing the observed successful PR-head count to **22**; Nari AI #1 still has no observed workflow run.
+- The active project main-branch SHAs and branch lists were queried again. They match the current-main snapshot above; no main branch was changed by this follow-up.
+
+### New CodeQuest-UZ work
+
+- **CodeQuest-UZ:** draft [PR #1](https://github.com/bekiuz/CodeQuest-UZ/pull/1) adds `progress.js` to validate browser-local XP and earned-question indexes, deduplicate completed indexes, cap XP to the current question bank, and tolerate malformed JSON or blocked `localStorage`.
+- The app now loads and saves progress through the helper. Six Node built-in regression tests cover malformed data, duplicate/out-of-range indexes, unsafe/fractional/negative XP, storage restrictions and normalized persistence.
+- A read-only `.github/workflows/tests.yml` runs on pull requests and main pushes. GitHub Actions run #1 completed successfully: all six test steps/job checks, module syntax validation and static-entrypoint verification passed.
+- Main remains at `4799bff`; the new branch is `feat/progress-storage-validation-2026-12-01`. PR #1 is open, draft and mergeable. It has not been merged and no Pages deployment was triggered.
+
+### Verification boundary
+
+- Repository/branch/commit inventory and the open-PR list were refreshed through the linked GitHub connection.
+- Some main-commit combined-status queries returned no legacy status contexts; those empty responses are not interpreted as proof that no Actions workflow exists. Workflow conclusions above are based on explicit Actions run records.
+- No PR was merged, no production deploy or database migration was performed, no secret/API key or paid service was changed, and no external user message was sent.
