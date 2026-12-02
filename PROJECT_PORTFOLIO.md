@@ -355,7 +355,7 @@ No PR was merged. No production deployment, D1 migration, secret change, paid se
 - Linked GitHub account inventory: **49 repositories** (all 49 returned by the account repository listing; no archived repositories were found in this listing).
 - Canonical active portfolio: **31 products**; the branch inventory below contains **59 branches** across those 31 repositories.
 - Global open pull-request search: **24 open PRs**. The open list includes AI Manager #4 and #5, CodeQuest-UZ #1, Aqlli Ustoz #1, TRADE AI #1, Dictator #1, Uzbekistan #1/#2 and the existing project review PRs. PRs remain review-only; no merge was performed.
-- The other **18 repositories** were also checked. They remain outside the 30-product registry because several are legacy copies, prototypes, empty repositories, or separate customer/bot projects. Recent candidates to classify in a future portfolio review include `salecon-tv` (2026-11-11) and `miniish-platform` (2026-11-14); repository activity alone is not enough to treat them as separate active products.
+- The other **18 repositories** were also checked. They remain outside the 31-product registry because several are legacy copies, prototypes, empty repositories, or separate customer/bot projects. Recent candidates to classify in a future portfolio review include `salecon-tv` (2026-11-11) and `miniish-platform` (2026-11-14); repository activity alone is not enough to treat them as separate active products.
 
 ### Active repository snapshot
 
@@ -395,7 +395,7 @@ The SHA/date column is the latest commit on each repository's `main` branch. The
 | BEKIUZ UZBEKISTAN | `BEKIUZ-UZBEKISTAN` | `fix/osm-exporter-idempotent-2026-11-30`, `fix/osm-exporter-idempotent-2026-12-01`, `main` | `8f27b2e` · 2026-11-30 | Success · current idempotency PR branch · 2026-12-01 |
 | SKILLMATCH | `kino` | `main` | `7743c1a` · 2026-11-14 | Success · main · 2026-11-14 |
 
-### Additional repositories outside the active 30-product registry
+### Additional repositories outside the active 31-product registry
 
 These repositories were checked for branch presence and latest commit. They are not counted as active products until their product ownership/scope is clear.
 
