@@ -561,3 +561,9 @@ These repositories were checked for branch presence and latest commit. They are 
 - CSV export is generated in the browser. No product or sales data is uploaded; existing localStorage and JSON backup formats remain unchanged.
 - The CSV files are convenience reports, not official fiscal or accounting documents.
 - No PR was merged, no production deployment or database migration was run, no secrets or paid services were changed, and no external user message was sent.
+
+### Deployment blockers reconfirmed from workflow logs
+
+- **BEKIUZ Usta** and **MiniIsh 2.0** main workflow run #6 both stop at `Configure Pages`. Their logs explicitly report `Create Pages site failed: Resource not accessible by integration`; the site artifact upload and deploy jobs are skipped. This is an owner-side Pages enablement/integration-permission blocker, not an application build failure.
+- **JJK Cursed Arena** main workflow run #26 passes the game JavaScript check, Pages configuration and artifact upload, but `deploy-pages@v4` reports `Found 0 artifact(s)` and cannot find the `github-pages` artifact. The action-upgrade PR #1 remains the review path; no deployment retry was triggered.
+- **BEKIUZ UZBEKISTAN** main workflow run #27 remains cancelled. Draft PR #2's idempotent OSM export change is documented as passing its Python pipeline CI, but an actual Minecraft Java test still requires a backed-up test world.
