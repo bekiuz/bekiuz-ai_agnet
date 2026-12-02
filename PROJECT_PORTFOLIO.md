@@ -530,10 +530,11 @@ These repositories were checked for branch presence and latest commit. They are 
 
 ### New review work — AI Manager Telegram webhook
 
-- Updated existing draft PR [#5](https://github.com/bekiuz/bekiuz-ai_agnet/pull/5), adding `tests/telegram.test.js` at commit `7b9774f`.
-- The seven tests cover method/configuration handling, invalid webhook secret, group/non-owner rejection, duplicate update IDs, owner-only help reply with mocked Telegram HTTP, and malformed JSON.
-- Local `node --check tests/telegram.test.js` passed. The latest observed Actions run #106 belongs to the earlier commit `e6a6a3c`; no run for `7b9774f` was returned. The new tests are therefore **not yet CI-verified**.
-- The PR body was corrected to distinguish the earlier CI result from the new unverified test file. No live Telegram message was sent.
+- Updated existing draft PR [#5](https://github.com/bekiuz/bekiuz-ai_agnet/pull/5), adding eight focused webhook tests and fixing the top-level Worker route so `/telegram/webhook` reaches the handler.
+- Help/status/projects commands remain available without the Workers AI binding; free-text planning returns `AI_NOT_CONFIGURED` before the Telegram update ID is stored when AI is unavailable.
+- The first CI run #125 exposed the missing route and failed 7 of 18 tests. After the fix, GitHub Actions **run #127 passed** on head `aa182a4`: syntax check passed and **19/19 tests passed**.
+- Telegram's HTTP endpoint is mocked in tests. No live bot or external message was used.
+- PR #5 remains Draft and open for review.
 
 ### Current review cautions
 
