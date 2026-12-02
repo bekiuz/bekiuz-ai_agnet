@@ -352,7 +352,7 @@ No PR was merged. No production deployment, D1 migration, secret change, paid se
 
 - Linked GitHub account inventory: **49 repositories** (all 49 returned by the account repository listing; no archived repositories were found in this listing).
 - Canonical active portfolio: **30 products**; the branch inventory below contains **58 branches** across those 30 repositories.
-- Global open pull-request search: **23 open PRs**. The open list includes AI Manager #4 and #5, CodeQuest-UZ #1, Aqlli Ustoz #1, TRADE AI #1, Dictator #1, Uzbekistan #1/#2 and the existing project review PRs. PRs remain review-only; no merge was performed.
+- Global open pull-request search: **24 open PRs**. The open list includes AI Manager #4 and #5, CodeQuest-UZ #1, Aqlli Ustoz #1, TRADE AI #1, Dictator #1, Uzbekistan #1/#2 and the existing project review PRs. PRs remain review-only; no merge was performed.
 - The other **19 repositories** were also checked. They remain outside the 30-product registry because several are legacy copies, prototypes, empty repositories, or separate customer/bot projects. Recent candidates to classify in a future portfolio review include `kino` (2026-11-14), `salecon-tv` (2026-11-11), and `miniish-platform` (2026-11-14); repository activity alone is not enough to treat them as separate active products.
 
 ### Active repository snapshot
@@ -382,7 +382,7 @@ The SHA/date column is the latest commit on each repository's `main` branch. The
 | ClipForge | `ClipForge` | `automation/ai-status-copy-2026-11-29`, `main` | `f0bcde9` · 2026-12-01 | Success · main · 2026-12-01 |
 | OvozAI | `OvozAI` | `automation/long-text-speech-2026-11-29`, `main` | `21c2843` · 2026-12-01 | Success · main · 2026-12-01 |
 | JJK Cursed Arena | `jjk-cursed-arena` | `fix/pages-actions-v5-2026-11-26`, `main` | `c5d035e` · 2026-11-24 | Main failure · 2026-11-24; PR validation passed · 2026-11-26 |
-| Bekiuz Driving | `bekiuz.driving` | `main` | `668fc6d` · 2026-11-09 | Success · main · 2026-11-09 |
+| Bekiuz Driving | `bekiuz.driving` | `fix/local-save-validation-2026-12-02`, `main` | `668fc6d` · 2026-11-09 | PR #1: six regression tests passed; initial TypeScript error fixed in head `ae532b4`; CI run #35 queued for re-check |
 | Uzb Royale | `uzb-royale` | `main` | `4ad3339` · 2026-10-18 | Success · main · 2026-10-18 |
 | AnimeLab | `animelab` | `animelab-drawing-studio-v2`, `main` | `0cb75fd` · 2026-10-30 | Success · drawing-studio branch · 2026-10-31 |
 | Bekiuz DubLab | `bekiuz-dublab` | `fix/cleanup-failed-video-uploads-2026-11-28`, `main` | `aca8ed5` · 2026-11-21 | Success · upload-cleanup branch · 2026-11-28 |
@@ -434,3 +434,12 @@ These repositories were checked for branch presence and latest commit. They are 
 4. Validate the Uzbekistan datapack in a backed-up Minecraft Java test world.
 5. Review the Nari AI security PR and stale Android/PWA PR separately; do not merge either automatically.
 6. Classify the additional repositories `kino`, `salecon-tv`, and `miniish-platform` before adding them as separate active products.
+
+
+### Follow-up after the 2026-12-02 audit
+
+- The open-PR inventory increased from 23 to **24** after creating Bekiuz Driving draft PR [#1](https://github.com/bekiuz/bekiuz.driving/pull/1).
+- **Bekiuz Driving:** branch `fix/local-save-validation-2026-12-02`; changes are limited to `src/services/storage.ts`, `package.json`, `.github/workflows/ci.yml`, and `tests/storage.test.ts`.
+- The first PR CI run #34 passed all **6** storage regression tests but failed TypeScript checking because the inferred upgrade-map type needed an explicit cast. This was corrected in commit `ae532b4`.
+- A new PR workflow run #35 was queued for the corrected head `ae532b4`; its final result must be checked before describing lint/build as passing.
+- The PR remains Draft and mergeable. No gameplay data, backend, production deployment or external service was changed.
