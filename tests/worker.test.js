@@ -190,12 +190,13 @@ test("AI Manager creates structured specialist plan and persists it", async () =
 });
 
 
-test("active portfolio migration registers 30 unique project IDs including Uzbekistan and Zuxrash AI", () => {
+test("active portfolio migration registers 31 unique project IDs including Uzbekistan, Zuxrash AI and SKILLMATCH", () => {
   const migrationSql = readFileSync(new URL("../migrations/0004_sync_active_portfolio.sql", import.meta.url), "utf8");
   const projectIds = [...migrationSql.matchAll(/^\s*\('(project-[^']+)'/gm)].map(match => match[1]);
-  assert.equal(projectIds.length, 30);
-  assert.equal(new Set(projectIds).size, 30);
+  assert.equal(projectIds.length, 31);
+  assert.equal(new Set(projectIds).size, 31);
   assert.match(migrationSql, /project-uzbekistan-map/);
   assert.match(migrationSql, /BEKIUZ-UZBEKISTAN/);
   assert.match(migrationSql, /project-zuxrash-ai/);
+  assert.match(migrationSql, /project-skillmatch/);
 });
