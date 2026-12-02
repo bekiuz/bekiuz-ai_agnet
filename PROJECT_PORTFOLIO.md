@@ -16,7 +16,7 @@
 
 | Priority | Project / repository | Verified state | Next practical milestone |
 |---:|---|---|---|
-| 1 | **BEKIUZ AI Manager** — `bekiuz-ai_agnet` | Main commit `aee9de9` (2026-11-25). Draft PR [#4](https://github.com/bekiuz/bekiuz-ai_agnet/pull/4) contains the 30-product registry sync and batched read-only scans (latest CI #111 passed); draft PR [#5](https://github.com/bekiuz/bekiuz-ai_agnet/pull/5) adds an owner-only Telegram planning webhook (CI #106 passed). Production D1 still has 10 records; migration remains unapplied. | Review the 30-row migration and registry test, then build the branch/patch/test/PR executor with explicit approval gates. |
+| 1 | **BEKIUZ AI Manager** — `bekiuz-ai_agnet` | Main commit `aee9de9` (2026-11-25). Draft PR [#4](https://github.com/bekiuz/bekiuz-ai_agnet/pull/4) contains the 31-product registry sync and batched read-only scans (latest CI #111 passed); draft PR [#5](https://github.com/bekiuz/bekiuz-ai_agnet/pull/5) adds an owner-only Telegram planning webhook (CI #106 passed). Production D1 still has 10 records; migration remains unapplied. | Review the 31-row migration and registry test, then build the branch/patch/test/PR executor with explicit approval gates. |
 | 2 | **BEKIUZ UZBEKISTAN** — `BEKIUZ-UZBEKISTAN` | Main commit `8f27b2e` (2026-11-30). Fresh draft [PR #2](https://github.com/bekiuz/BEKIUZ-UZBEKISTAN/pull/2) reapplies the OSM idempotency fix from current main; its Python map-pipeline CI run #62 passed. Older PR #1 is 2 commits ahead / 53 behind and non-mergeable. No complete region has been verified in-game. | Validate the current PR, then test the Toshkent datapack in a backed-up Minecraft Java world before expanding regions. |
 | 3 | **JJK Cursed Arena** — `jjk-cursed-arena` | Latest commit `c5d035e` (2026-11-24). The prior Pages run passed JS checks and upload but `deploy-pages` returned `Found 0 artifact(s)`. Draft PR [#1](https://github.com/bekiuz/jjk-cursed-arena/pull/1) upgrades Pages actions and adds PR-only validation; run #27 passed and deploy was skipped. | Review PR #1; any production Pages deployment remains owner-approved, then work on rigged animations and additional encounters. |
 | 4 | **Bekiuz DubLab** — `bekiuz-dublab` | Main remains at `aca8ed5` (2026-11-21). Draft PR [#1](https://github.com/bekiuz/bekiuz-dublab/pull/1) cleans failed uploads and preserves the previous active scene until its replacement is saved. Python syntax, import checks and Docker build all passed on the latest PR head. Original music/effects are still lost in the current render. | Add focused tests for cleanup and continue source-separation research; do not claim background audio is preserved yet. |
@@ -47,11 +47,13 @@
 | 29 | **BEKIUZ AI Core Worker** — `bekiuz-ai` | Latest main commit `316c49c` (2026-11-05); its main-branch Worker deployment workflow succeeded on that commit. It is the shared AI backend dependency for related web apps. | Verify `/api/chat` and the Market AI/ClipForge action routes end-to-end, then add request limits and regression coverage. |
 | 30 | **Zuxrash AI** — canonical Worker repository `zuxrash_ai` | Latest main commit `3d41b70` (2026-10-26); its Worker deployment workflow succeeded on that commit. Draft PR [#1](https://github.com/bekiuz/zuxrash_ai/pull/1) adds Worker API contract tests; CI run #11 passed. The separate hyphenated `zuxrash-ai` repository is a static prototype, not this Worker backend. | Add contract tests for `/api/chat`, rate limits, CORS and Workers AI fallback; verify health without changing secrets or deploying. |
 
+| 31 | **SKILLMATCH** — `kino` | Main commit `7743c1a` (2026-11-14); README identifies it as a Bekiuz Team HRTech MVP. Latest main Pages workflow run #43565006451 succeeded. It is a frontend prototype: authentication, real vacancies, AI assessment and employer search are not connected. | Define the skill taxonomy and candidate/employer data model before adding backend or AI scoring; keep demo profiles clearly labelled. |
+
 ## Maintenance and legacy repositories
 
 These repositories remain in the account but are not ahead of the current priority queue. Audit before investing in new features:
 
-- **Selecon TV family:** `kino` (2026-11-14), `salecon-tv` (2026-11-11), `Selecon-tv2` (2026-08-03), `Selecon-tv` (2026-08-03), `selecon.tv_bot` (2026-07-29). Decide the canonical app and bot before duplicating fixes.
+- **Selecon TV family:** `salecon-tv` (2026-11-11), `Selecon-tv2` (2026-08-03), `Selecon-tv` (2026-08-03), `selecon.tv_bot` (2026-07-29). Decide the canonical app and bot before duplicating fixes.
 - **Media bots:** `film_bot` (2026-08-29), `anime_bot` (2026-10-04). Check compatibility and hosting before feature work.
 - **Business/education bots:** `oazis-fastfood-bot` (2026-08-31), `telegram-course-bot` (2026-08-31), `modern-academy-bot` (2026-10-10).
 - **Other prototypes:** `love-story-site` (2026-10-08), `miniish-platform` (2026-11-14), `JJK-Cursed-Game` (2026-11-14; the newer `jjk-cursed-arena` is the active game repository), `bekiuz_build-1098e` (imported BEKIUZ BUILD mirror), and `zuxrash-ai` (2026-10-16; static prototype). The underscore-named `zuxrash_ai` is the canonical active Worker and is not a legacy copy.
@@ -351,9 +353,9 @@ No PR was merged. No production deployment, D1 migration, secret change, paid se
 ### Account and portfolio inventory
 
 - Linked GitHub account inventory: **49 repositories** (all 49 returned by the account repository listing; no archived repositories were found in this listing).
-- Canonical active portfolio: **30 products**; the branch inventory below contains **58 branches** across those 30 repositories.
+- Canonical active portfolio: **31 products**; the branch inventory below contains **59 branches** across those 31 repositories.
 - Global open pull-request search: **24 open PRs**. The open list includes AI Manager #4 and #5, CodeQuest-UZ #1, Aqlli Ustoz #1, TRADE AI #1, Dictator #1, Uzbekistan #1/#2 and the existing project review PRs. PRs remain review-only; no merge was performed.
-- The other **19 repositories** were also checked. They remain outside the 30-product registry because several are legacy copies, prototypes, empty repositories, or separate customer/bot projects. Recent candidates to classify in a future portfolio review include `kino` (2026-11-14), `salecon-tv` (2026-11-11), and `miniish-platform` (2026-11-14); repository activity alone is not enough to treat them as separate active products.
+- The other **18 repositories** were also checked. They remain outside the 30-product registry because several are legacy copies, prototypes, empty repositories, or separate customer/bot projects. Recent candidates to classify in a future portfolio review include `salecon-tv` (2026-11-11) and `miniish-platform` (2026-11-14); repository activity alone is not enough to treat them as separate active products.
 
 ### Active repository snapshot
 
@@ -391,6 +393,7 @@ The SHA/date column is the latest commit on each repository's `main` branch. The
 | BEKIUZ Dictator | `BEKIUZ-DICTATOR` | `automation/strict-command-router-2026-12-01`, `main` | `a76fbe7` · 2026-11-20 | Success · command-router branch · 2026-12-01 |
 | KunAI | `KunAI` | `feature/kunai-backup-2026-11-25`, `main` | `7c0e50a` · 2026-12-01 | Success · main · 2026-12-01 |
 | BEKIUZ UZBEKISTAN | `BEKIUZ-UZBEKISTAN` | `fix/osm-exporter-idempotent-2026-11-30`, `fix/osm-exporter-idempotent-2026-12-01`, `main` | `8f27b2e` · 2026-11-30 | Success · current idempotency PR branch · 2026-12-01 |
+| SKILLMATCH | `kino` | `main` | `7743c1a` · 2026-11-14 | Success · main · 2026-11-14 |
 
 ### Additional repositories outside the active 30-product registry
 
@@ -403,7 +406,6 @@ These repositories were checked for branch presence and latest commit. They are 
 | `Selecon-tv2` | `main` | `42f7522` · 2026-08-03 |
 | `salecon-tv` | `main` | `f114950` · 2026-11-11 |
 | `modern-academy-bot` (private) | `main` | `f89a4e0` · 2026-10-10 |
-| `kino` | `main` | `7743c1a` · 2026-11-14 |
 | `film_bot` (private) | `main` | `ff8d1af` · 2026-08-29 |
 | `anime_bot` | `main` | `4cb2835` · 2026-10-04 |
 | `naricham` (private) | `main` | `caf2658` · 2026-08-20 |
