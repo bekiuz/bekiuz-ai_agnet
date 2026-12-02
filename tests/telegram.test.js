@@ -142,6 +142,17 @@ test("owner help command sends a reply only to the configured private chat", asy
   }
 });
 
+test("free-text planning fails before consuming the update when AI is unavailable", async () => {
+  const DB = createDatabase();
+  const response = await worker.fetch(request(JSON.stringify({
+    update_id: 405,
+    message: { chat: { id: Number(OWNER_CHAT_ID), type: "private" }, text: "Loyihani tahlil qil" }
+  })), configuredEnv(DB));
+  assert.equal(response.status, 503);
+  assert.equal((await response.json()).error, "AI_NOT_CONFIGURED");
+  assert.equal(DB.calls.length, 0);
+});
+
 test("Telegram webhook rejects malformed JSON without storing an update", async () => {
   const DB = createDatabase();
   const response = await worker.fetch(request("{not-json"), configuredEnv(DB));
