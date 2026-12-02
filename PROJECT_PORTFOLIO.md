@@ -472,3 +472,74 @@ These repositories were checked for branch presence and latest commit. They are 
 
 - `salecon-tv` has a metadata file describing an anime platform, but the current `src/App.tsx` is a personal birthday-note microsite for Xushnud. It is therefore not counted as a separate active Selecon TV product until the repository's intended purpose is clarified.
 - `miniish-platform` is the older MiniIsh prototype; `bekiuz_build-1098e` is a BEKIUZ BUILD mirror; `zuxrash-ai` is a static prototype while `zuxrash_ai` is the canonical Worker; and `JJK-Cursed-Game` is the older prototype behind `jjk-cursed-arena`.
+
+
+## Fresh GitHub audit — 2026-12-02 08:54 Asia/Tashkent
+
+### Account and portfolio snapshot
+
+- Authenticated GitHub account: `bekiuz`; repository inventory: **49** non-archived repositories.
+- Active product registry: **31** products; the remaining **18** repositories are tracked separately as legacy, mirrors, prototypes, empty repositories, or unrelated projects.
+- Branch inventory across the 31 active repositories: **62** branches.
+- Current global open-PR search: **24** open pull requests. Mergeability is evaluated per PR; this snapshot does not infer that all open PRs are ready to merge.
+- The branch and main-commit details below were fetched directly from GitHub API. Workflow status is the latest observed run on each repository's `main` branch, not a PR-head check.
+
+### Active repository branches, latest main commits, and main Actions
+
+| Faol mahsulot | Repository | Branchlar | Main commit / sana | Main Actions |
+|---|---|---|---|---|
+| BEKIUZ AI Manager | `bekiuz-ai_agnet` | `feat/automatic-telegram-bot-detection`, `feat/manager-approval-center`, `feat/telegram-bot-autodetect-verification`, `feature/portfolio-sync-batched-scan-2026-11-26`, `feature/telegram-owner-agent`, `main` | `aee9de9` · 2026-11-25 | success #78 · 2026-11-25 |
+| AI Workers | `bekiuz-ai-workers` | `main`, `security/strict-cors-tests-2026-11-27` | `fa97560` · 2026-11-22 | main run topilmadi |
+| AI Core Worker | `bekiuz-ai` | `huggingface-space`, `main`, `zuxrash-ai` | `316c49c` · 2026-11-05 | success #8 · 2026-11-05 |
+| Nexus / Forge | `bekiuz-nexus` | `main` | `62ffc9f` · 2026-10-14 | success #13 · 2026-10-14 |
+| Nari AI | `nari_ai` | `apk-ready`, `main`, `security/firebase-id-token-verification-2026-11-27`, `verify-nari-apk-build` | `c046a03` · 2026-11-27 | success #94 · 2026-11-27 |
+| Zuxrash AI | `zuxrash_ai` | `main`, `test/worker-api-contract-2026-11-30` | `3d41b70` · 2026-10-26 | success #2 · 2026-10-26 |
+| Android Assistant | `zuxrash-android-assistant` | `main`, `security/read-only-apk-ci-2026-11-28` | `7d1a789` · 2026-12-01 | success #59 · 2026-12-01 |
+| BEKIUZ Company | `bekiuz-company` | `ai-agent-foundation`, `main` | `e49cbbb` · 2026-11-15 | success #14 · 2026-11-15 |
+| BEKIUZ Build | `BEKIUZ_BUILD` | `main` | `cf91e47` · 2026-10-29 | success #81 · 2026-10-29 |
+| BEKIUZ Usta | `BEKIUZ-Usta` | `automation/validation-tests-2026-11-29`, `main` | `e206ffe` · 2026-12-01 | failure #6 · 2026-12-01 |
+| Market AI | `BEKIUZ-Market-AI` | `automation/ai-status-copy-2026-11-29`, `main` | `bca0153` · 2026-12-01 | success #9 · 2026-12-01 |
+| BiznesOS | `BiznesOS` | `automation/inventory-tests-2026-11-29`, `main` | `a59cad8` · 2026-12-01 | success #6 · 2026-12-01 |
+| MiniIsh 2.0 | `MiniIsh-2.0` | `fix/task-validation-and-safe-render-2026-11-30`, `main` | `bb4cfa6` · 2026-12-01 | failure #6 · 2026-12-01 |
+| Odina Chocolate Universe | `odina-chocolate-universe` | `main` | `e0106f0` · 2026-11-14 | workflow topilmadi |
+| ODIY IELTS | `odiy-ai` | `main` | `34293f8` · 2026-11-10 | success #45 · 2026-11-10 |
+| Aqlli Ustoz | `aqlli-ustoz` | `ci/history-limits-2026-12-01`, `main` | `4121b48` · 2026-11-18 | main run topilmadi |
+| CodeQuest-UZ | `CodeQuest-UZ` | `feat/progress-storage-validation-2026-12-01`, `main` | `b183c14` · 2026-12-01 | success #6 · 2026-12-01 |
+| BEKIUZ TRADE AI | `BEKIUZ-TRADE-AI` | `ci/trade-ai-regression-2026-12-01`, `main` | `1273fd3` · 2026-11-18 | main run topilmadi |
+| ClipForge | `ClipForge` | `automation/ai-status-copy-2026-11-29`, `main` | `f0bcde9` · 2026-12-01 | success #7 · 2026-12-01 |
+| OvozAI | `OvozAI` | `automation/long-text-speech-2026-11-29`, `main` | `21c2843` · 2026-12-01 | success #6 · 2026-12-01 |
+| JJK Cursed Arena | `jjk-cursed-arena` | `fix/pages-actions-v5-2026-11-26`, `main` | `c5d035e` · 2026-11-24 | failure #26 · 2026-11-24 |
+| Bekiuz Driving | `bekiuz.driving` | `fix/local-save-validation-2026-12-02`, `main` | `668fc6d` · 2026-11-09 | success #31 · 2026-11-09 |
+| Uzb Royale | `uzb-royale` | `main` | `4ad3339` · 2026-10-18 | success #12 · 2026-10-18 |
+| AnimeLab | `animelab` | `animelab-drawing-studio-v2`, `main` | `0cb75fd` · 2026-10-30 | main run topilmadi |
+| Bekiuz DubLab | `bekiuz-dublab` | `fix/cleanup-failed-video-uploads-2026-11-28`, `main` | `aca8ed5` · 2026-11-21 | success #4 · 2026-11-21 |
+| Bekiuz Music Bot | `bekiuz-music-bot` | `main` | `611152d` · 2026-10-29 | success #31 · 2026-10-29 |
+| Heiyin TV Dublaj Studio | `heiyin-tv-dublaj-studio` | `main` | `fd809c4` · 2026-11-20 | success #72 · 2026-11-20 |
+| BEKIUZ Dictator | `BEKIUZ-DICTATOR` | `automation/strict-command-router-2026-12-01`, `main` | `a76fbe7` · 2026-11-20 | main run topilmadi |
+| KunAI | `KunAI` | `feature/kunai-backup-2026-11-25`, `main` | `7c0e50a` · 2026-12-01 | success #6 · 2026-12-01 |
+| BEKIUZ UZBEKISTAN | `BEKIUZ-UZBEKISTAN` | `fix/osm-exporter-idempotent-2026-11-30`, `fix/osm-exporter-idempotent-2026-12-01`, `main` | `8f27b2e` · 2026-11-30 | cancelled #27 · 2026-11-30 |
+| SKILLMATCH | `kino` | `main` | `7743c1a` · 2026-11-14 | success #2 · 2026-11-14 |
+
+### Main-branch workflow summary
+
+- **21** repositories have a latest observed main workflow conclusion of `success`.
+- **3** latest main workflows failed: BEKIUZ Usta (#6), MiniIsh 2.0 (#6), and JJK Cursed Arena (#26).
+- **1** latest main workflow was cancelled: BEKIUZ UZBEKISTAN (#27).
+- **6** repositories had no main-branch workflow run returned: AI Workers, Odina Chocolate Universe, Aqlli Ustoz, BEKIUZ TRADE AI, AnimeLab, and BEKIUZ Dictator.
+- A successful workflow is not a substitute for browser, Android, Windows, Minecraft, or real-service end-to-end testing.
+
+### New review work — AI Manager Telegram webhook
+
+- Updated existing draft PR [#5](https://github.com/bekiuz/bekiuz-ai_agnet/pull/5), adding `tests/telegram.test.js` at commit `7b9774f`.
+- The seven tests cover method/configuration handling, invalid webhook secret, group/non-owner rejection, duplicate update IDs, owner-only help reply with mocked Telegram HTTP, and malformed JSON.
+- Local `node --check tests/telegram.test.js` passed. The latest observed Actions run #106 belongs to the earlier commit `e6a6a3c`; no run for `7b9774f` was returned. The new tests are therefore **not yet CI-verified**.
+- The PR body was corrected to distinguish the earlier CI result from the new unverified test file. No live Telegram message was sent.
+
+### Current review cautions
+
+- AI Manager PR #4 remains Draft and mergeable; its portfolio/migration tests have been passing in the earlier PR CI runs. Production D1 was not queried or changed in this run.
+- AI Manager PR #5 remains Draft and mergeable; latest test file awaits a CI run on its current head.
+- Bekiuz Driving PR #1 remains Draft and mergeable at `ae532b4`; its prior PR CI run #35 was reported successful in the PR history, while main's latest workflow is older (#31).
+- CodeQuest-UZ PR #1 is currently reported by GitHub as non-mergeable; do not merge until the reason and latest checks are reviewed.
+- BEKIUZ Usta and MiniIsh Pages failures are still distinct from their application regression-test PRs. The latest main workflow failures need owner-side Pages permission/configuration review.
+- No PR was merged, no production deploy or database migration was run, no secrets or paid services were changed, and no external user message was sent.
