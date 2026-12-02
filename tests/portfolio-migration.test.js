@@ -8,10 +8,10 @@ const portfolio = readFileSync(new URL("../PROJECT_PORTFOLIO.md", import.meta.ur
 const rows = [...migration.matchAll(/\('([^']+)',\s*'([^']+)',\s*'([^']+)',\s*'([^']+)',\s*NULL,\s*'not_connected'\)/g)]
   .map(match => ({ id: match[1], name: match[2], category: match[3], repo: match[4] }));
 
-test("active portfolio migration contains 30 unique project IDs and repositories", () => {
-  assert.equal(rows.length, 30);
-  assert.equal(new Set(rows.map(row => row.id)).size, 30);
-  assert.equal(new Set(rows.map(row => row.repo)).size, 30);
+test("active portfolio migration contains 31 unique project IDs and repositories", () => {
+  assert.equal(rows.length, 31);
+  assert.equal(new Set(rows.map(row => row.id)).size, 31);
+  assert.equal(new Set(rows.map(row => row.repo)).size, 31);
 });
 
 test("Nari AI registry points to the active Nari app, not the starter repository", () => {
@@ -27,11 +27,18 @@ test("Zuxrash AI is a separate registry product from the Android assistant", () 
   assert.notEqual(zuxrash?.id, android?.id);
 });
 
+
+test("SKILLMATCH registry points to the Bekiuz HRTech MVP repository", () => {
+  const skillmatch = rows.find(row => row.id === "project-skillmatch");
+  assert.equal(skillmatch?.name, "SKILLMATCH");
+  assert.equal(skillmatch?.repo, "https://github.com/bekiuz/kino");
+});
+
 test("every registry repository is referenced by the portfolio document", () => {
   for (const row of rows) {
     const repoName = new URL(row.repo).pathname.split("/").pop();
     assert.ok(portfolio.includes("`" + repoName + "`"), repoName);
   }
   const numberedRows = [...portfolio.matchAll(/^\|\s*\d+\s*\|/gm)];
-  assert.equal(numberedRows.length, 30);
+  assert.equal(numberedRows.length, 31);
 });
