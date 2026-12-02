@@ -344,3 +344,93 @@ No PR was merged. No production deployment, D1 migration, secret change, paid se
 - Repository/branch/commit inventory and the open-PR list were refreshed through the linked GitHub connection.
 - Some main-commit combined-status queries returned no legacy status contexts; those empty responses are not interpreted as proof that no Actions workflow exists. Workflow conclusions above are based on explicit Actions run records.
 - No PR was merged, no production deploy or database migration was performed, no secret/API key or paid service was changed, and no external user message was sent.
+
+
+## Daily audit — 2026-12-02 08:37 Asia/Tashkent
+
+### Account and portfolio inventory
+
+- Linked GitHub account inventory: **49 repositories** (all 49 returned by the account repository listing; no archived repositories were found in this listing).
+- Canonical active portfolio: **30 products**; the branch inventory below contains **58 branches** across those 30 repositories.
+- Global open pull-request search: **23 open PRs**. The open list includes AI Manager #4 and #5, CodeQuest-UZ #1, Aqlli Ustoz #1, TRADE AI #1, Dictator #1, Uzbekistan #1/#2 and the existing project review PRs. PRs remain review-only; no merge was performed.
+- The other **19 repositories** were also checked. They remain outside the 30-product registry because several are legacy copies, prototypes, empty repositories, or separate customer/bot projects. Recent candidates to classify in a future portfolio review include `kino` (2026-11-14), `salecon-tv` (2026-11-11), and `miniish-platform` (2026-11-14); repository activity alone is not enough to treat them as separate active products.
+
+### Active repository snapshot
+
+The SHA/date column is the latest commit on each repository's `main` branch. The Actions column records the latest observed workflow result, including its branch where the latest run was not on `main`.
+
+| Product | Repository | Branches found | Latest main commit | Latest observed Actions |
+|---|---|---|---|---|
+| BEKIUZ AI Manager | `bekiuz-ai_agnet` | `feat/automatic-telegram-bot-detection`, `feat/manager-approval-center`, `feat/telegram-bot-autodetect-verification`, `feature/portfolio-sync-batched-scan-2026-11-26`, `feature/telegram-owner-agent`, `main` | `aee9de9` · 2026-11-25 | Success · PR #4 · 2026-12-01 |
+| BEKIUZ AI Workers | `bekiuz-ai-workers` | `main`, `security/strict-cors-tests-2026-11-27` | `fa97560` · 2026-11-22 | Success · security branch · 2026-11-27 |
+| BEKIUZ AI Core Worker | `bekiuz-ai` | `huggingface-space`, `main`, `zuxrash-ai` | `316c49c` · 2026-11-05 | Success · main · 2026-11-05 |
+| Nexus / Forge | `bekiuz-nexus` | `main` | `62ffc9f` · 2026-10-14 | Success · main · 2026-10-14 |
+| Nari AI | `nari_ai` | `apk-ready`, `main`, `security/firebase-id-token-verification-2026-11-27`, `verify-nari-apk-build` | `c046a03` · 2026-11-27 | Success · security branch · 2026-11-28 |
+| Zuxrash AI Worker | `zuxrash_ai` | `main`, `test/worker-api-contract-2026-11-30` | `3d41b70` · 2026-10-26 | Success · API-test branch · 2026-11-30 |
+| Zuxrash Android Assistant | `zuxrash-android-assistant` | `main`, `security/read-only-apk-ci-2026-11-28` | `7d1a789` · 2026-12-01 | Success · main · 2026-12-01 |
+| BEKIUZ Company | `bekiuz-company` | `ai-agent-foundation`, `main` | `e49cbbb` · 2026-11-15 | Success · main · 2026-11-15 |
+| BEKIUZ Build | `BEKIUZ_BUILD` | `main` | `cf91e47` · 2026-10-29 | Success · main · 2026-10-29 |
+| BEKIUZ Usta | `BEKIUZ-Usta` | `automation/validation-tests-2026-11-29`, `main` | `e206ffe` · 2026-12-01 | **Failure** · main · 2026-12-01; `configure-pages` could not create the Pages site because the GitHub integration lacks permission |
+| BEKIUZ Market AI | `BEKIUZ-Market-AI` | `automation/ai-status-copy-2026-11-29`, `main` | `bca0153` · 2026-12-01 | Success · main · 2026-12-01 |
+| BiznesOS | `BiznesOS` | `automation/inventory-tests-2026-11-29`, `main` | `a59cad8` · 2026-12-01 | Success · main · 2026-12-01 |
+| MiniIsh 2.0 | `MiniIsh-2.0` | `fix/task-validation-and-safe-render-2026-11-30`, `main` | `bb4cfa6` · 2026-12-01 | **Failure** · main · 2026-12-01; `configure-pages` could not create the Pages site because the GitHub integration lacks permission |
+| Odina Chocolate Universe | `odina-chocolate-universe` | `main` | `e0106f0` · 2026-11-14 | No Actions runs found; repository currently contains only its initial README |
+| ODIY IELTS | `odiy-ai` | `main` | `34293f8` · 2026-11-10 | Success · main · 2026-11-10 |
+| Aqlli Ustoz | `aqlli-ustoz` | `ci/history-limits-2026-12-01`, `main` | `4121b48` · 2026-11-18 | Success · history-test branch · 2026-12-01 |
+| CodeQuest-UZ | `CodeQuest-UZ` | `feat/progress-storage-validation-2026-12-01`, `main` | `b183c14` · 2026-12-01 | Success · main · 2026-12-01 |
+| BEKIUZ TRADE AI | `BEKIUZ-TRADE-AI` | `ci/trade-ai-regression-2026-12-01`, `main` | `1273fd3` · 2026-11-18 | Success · regression-test branch · 2026-12-01 |
+| ClipForge | `ClipForge` | `automation/ai-status-copy-2026-11-29`, `main` | `f0bcde9` · 2026-12-01 | Success · main · 2026-12-01 |
+| OvozAI | `OvozAI` | `automation/long-text-speech-2026-11-29`, `main` | `21c2843` · 2026-12-01 | Success · main · 2026-12-01 |
+| JJK Cursed Arena | `jjk-cursed-arena` | `fix/pages-actions-v5-2026-11-26`, `main` | `c5d035e` · 2026-11-24 | Main failure · 2026-11-24; PR validation passed · 2026-11-26 |
+| Bekiuz Driving | `bekiuz.driving` | `main` | `668fc6d` · 2026-11-09 | Success · main · 2026-11-09 |
+| Uzb Royale | `uzb-royale` | `main` | `4ad3339` · 2026-10-18 | Success · main · 2026-10-18 |
+| AnimeLab | `animelab` | `animelab-drawing-studio-v2`, `main` | `0cb75fd` · 2026-10-30 | Success · drawing-studio branch · 2026-10-31 |
+| Bekiuz DubLab | `bekiuz-dublab` | `fix/cleanup-failed-video-uploads-2026-11-28`, `main` | `aca8ed5` · 2026-11-21 | Success · upload-cleanup branch · 2026-11-28 |
+| Bekiuz Music Bot | `bekiuz-music-bot` | `main` | `611152d` · 2026-10-29 | Success · main · 2026-10-29 |
+| Heiyin TV Dublaj Studio | `heiyin-tv-dublaj-studio` | `main` | `fd809c4` · 2026-11-20 | Success · main · 2026-11-20 |
+| BEKIUZ Dictator | `BEKIUZ-DICTATOR` | `automation/strict-command-router-2026-12-01`, `main` | `a76fbe7` · 2026-11-20 | Success · command-router branch · 2026-12-01 |
+| KunAI | `KunAI` | `feature/kunai-backup-2026-11-25`, `main` | `7c0e50a` · 2026-12-01 | Success · main · 2026-12-01 |
+| BEKIUZ UZBEKISTAN | `BEKIUZ-UZBEKISTAN` | `fix/osm-exporter-idempotent-2026-11-30`, `fix/osm-exporter-idempotent-2026-12-01`, `main` | `8f27b2e` · 2026-11-30 | Success · current idempotency PR branch · 2026-12-01 |
+
+### Additional repositories outside the active 30-product registry
+
+These repositories were checked for branch presence and latest commit. They are not counted as active products until their product ownership/scope is clear.
+
+| Repository | Branches | Latest commit |
+|---|---|---|
+| `selecon.tv_bot` | `main` | `1707fa6` · 2026-07-29 |
+| `Selecon-tv` (private) | `main` | `41b5285` · 2026-08-03 |
+| `Selecon-tv2` | `main` | `42f7522` · 2026-08-03 |
+| `salecon-tv` | `main` | `f114950` · 2026-11-11 |
+| `modern-academy-bot` (private) | `main` | `f89a4e0` · 2026-10-10 |
+| `kino` | `main` | `7743c1a` · 2026-11-14 |
+| `film_bot` (private) | `main` | `ff8d1af` · 2026-08-29 |
+| `anime_bot` | `main` | `4cb2835` · 2026-10-04 |
+| `naricham` (private) | `main` | `caf2658` · 2026-08-20 |
+| `naricham-backend` | `main` | `30bbf31` · 2026-08-29 |
+| `oazis-fastfood-bot` | `main` | `aff771a` · 2026-08-31 |
+| `telegram-course-bot` | `main` | `5bf05f2` · 2026-08-31 |
+| `love-story-site` | `main` | `9641003` · 2026-10-08 |
+| `zuxrash-ai` | `main` | `8f15b24` · 2026-10-16 |
+| `miniish-platform` | `main` | `fb9ef88` · 2026-11-14 |
+| `bekiuz_build-1098e` | `main` | `53c9db0` · 2026-10-29 |
+| `zuxrash_bot` | No branch; empty repository | No commits |
+| `open.jarvis` | No branch; empty repository | No commits |
+| `JJK-Cursed-Game` (private) | `main` | `c11b079` · 2026-11-14 |
+
+### CI blockers and verification boundaries
+
+- The latest BEKIUZ Usta and MiniIsh main-branch failures are not TypeScript/build failures. Their logs show `actions/configure-pages@v5` cannot create the GitHub Pages site because the linked GitHub integration returns `Resource not accessible by integration`. Owner-side Pages enablement or a suitable repository permission is required; no permission workaround was attempted.
+- JJK Cursed Arena main's latest observed Pages run failed; the PR branch validation run passed. No deploy was triggered.
+- Odina has no source application files or Actions workflow yet; only the initial README exists.
+- A successful workflow on a PR branch is not a production verification. Android voice behavior, browser interaction, Telegram bot behavior, Minecraft in-game generation and real media rendering still require their respective test environments.
+- No PR was merged, no production deployment or database migration was performed, no secrets/API keys were changed, no paid service was enabled, and no external user message was sent.
+
+### Next practical queue
+
+1. Bekiuz Driving — validate and normalize browser-local player profile/settings data; add regression tests before changing gameplay.
+2. BEKIUZ AI Manager — finish reviewing the portfolio migration and continue the branch/patch/test/PR executor behind explicit approval gates.
+3. Resolve Pages permissions for BEKIUZ Usta and MiniIsh with owner-side GitHub settings.
+4. Validate the Uzbekistan datapack in a backed-up Minecraft Java test world.
+5. Review the Nari AI security PR and stale Android/PWA PR separately; do not merge either automatically.
+6. Classify the additional repositories `kino`, `salecon-tv`, and `miniish-platform` before adding them as separate active products.
