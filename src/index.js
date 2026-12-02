@@ -789,7 +789,7 @@ async function handleTelegramWebhook(request, env) {
   if (!(await constantTimeEqual(suppliedSecret, env.TELEGRAM_WEBHOOK_SECRET))) {
     return json({ error: "UNAUTHORIZED" }, 401);
   }
-  if (!env.DB || !env.AI) return json({ error: "SERVICE_NOT_CONFIGURED" }, 503);
+  if (!env.DB) return json({ error: "DATABASE_NOT_CONFIGURED" }, 503);
 
   let update;
   try { update = await readJson(request); } catch { return json({ error: "INVALID_UPDATE" }, 400); }
@@ -799,6 +799,10 @@ async function handleTelegramWebhook(request, env) {
   if (!message || !chat || chat.type !== "private" || String(chatId) !== String(env.TELEGRAM_OWNER_CHAT_ID)) {
     return json({ ok: true, ignored: true });
   }
+  const text = typeof message.text === "string" ? message.text.trim() : "";
+  const command = text.split(/\s+/, 1)[0].toLowerCase().split("@")[0];
+  const requiresAI = Boolean(text) && !["/start", "/help", "/status", "/projects"].includes(command);
+  if (requiresAI && !env.AI) return json({ error: "AI_NOT_CONFIGURED" }, 503);
   const updateId = Number(update.update_id);
   if (Number.isSafeInteger(updateId)) {
     await env.DB.prepare("CREATE TABLE IF NOT EXISTS telegram_updates (update_id INTEGER PRIMARY KEY, received_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)").run();
@@ -806,13 +810,11 @@ async function handleTelegramWebhook(request, env) {
     if (saved.meta && saved.meta.changes === 0) return json({ ok: true, duplicate: true });
   }
 
-  const text = typeof message.text === "string" ? message.text.trim() : "";
   if (!text) {
     await telegramSendMessage(env, chatId, "Hozircha matnli buyruqlarni qabul qilaman. Buyruqni yozib yubor.");
     return json({ ok: true });
   }
 
-  const command = text.split(/\s+/, 1)[0].toLowerCase().split("@")[0];
   if (command === "/start" || command === "/help") {
     await telegramSendMessage(env, chatId,
       "BEKIUZ AI Manager ishga tayyor.\n\n" +
@@ -1230,7 +1232,7 @@ async function handleApi(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname.startsWith("/api/")) {
+    if (url.pathname === "/telegram/webhook" || url.pathname.startsWith("/api/")) {
       try {
         return await handleApi(request, env);
       } catch (error) {
