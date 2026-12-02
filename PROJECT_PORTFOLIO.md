@@ -270,11 +270,11 @@ Notes: the Nari AI group also contains `naricham` (main only; 2026-08-20) and `n
 - A fresh global GitHub search returned **22 open pull requests**: **20 mergeable**, **2 non-mergeable**, **21 draft**, and **1 ready for review**. The non-mergeable PRs are Nari AI #1 (stale Android/PWA branch) and BEKIUZ UZBEKISTAN #1 (2 commits ahead / 53 behind main).
 - 21 PR heads have completed successful PR-triggered checks. Nari AI #1 has no observed workflow run.
 
-### Current main commits, branches and latest workflow state
+### Previous audit snapshot — 2026-12-01 (superseded by the fresh 2026-12-02 snapshot below)
 
 | Active product | Current main commit | Non-main branch(es) | Latest main workflow / PR check |
 |---|---|---|---|
-| BEKIUZ AI Manager | `aee9de9` · 2026-11-25 | `feat/automatic-telegram-bot-detection`, `feat/manager-approval-center`, `feat/telegram-bot-autodetect-verification`, `feature/portfolio-sync-batched-scan-2026-11-26`, `feature/telegram-owner-agent` | Main #78 success; PR #4 #114 and PR #5 #106 success |
+| BEKIUZ AI Manager | `aee9de9` · 2026-11-25 | `feat/automatic-telegram-bot-detection`, `feat/manager-approval-center`, `feat/telegram-bot-autodetect-verification`, `feature/portfolio-sync-batched-scan-2026-11-26`, `feature/telegram-owner-agent` | Main #78 success; PR #4 #126 success on `e00bb56` (latest docs-only `bff2357` has no run); PR #5 #127 success, 19/19 tests on `aa182a4` |
 | BEKIUZ AI Workers | `fa97560` · 2026-11-22 | `security/strict-cors-tests-2026-11-27` | No main-branch run; PR #1 #3 success |
 | BEKIUZ AI Core Worker | `316c49c` · 2026-11-05 | `huggingface-space`, `zuxrash-ai` | Main #8 success |
 | Nexus / Forge | `62ffc9f` · 2026-10-14 | — | Main #13 success |
