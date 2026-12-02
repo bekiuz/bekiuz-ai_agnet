@@ -112,3 +112,45 @@ Deploydan oldin Cloudflare Worker secrets (`ADMIN_PASSWORD`, `SESSION_SECRET`) v
 - Kod o‘zgarishlari alohida branch va review orqali.
 - Deploy, delete, secret rotation va tashqi xabar yuborish alohida tasdiq talab qiladi.
 - Har bir amal audit log'ga yoziladi.
+
+## Telegram Owner Agent
+
+The Telegram webhook lets the owner manage BEKIUZ AI Manager from a private Telegram chat. It accepts only the configured owner chat ID and requires Telegram's webhook secret header.
+
+### Supported commands
+
+- `/start` or `/help` — instructions.
+- `/status` — project/task/approval counts.
+- `/projects` — registered projects and repository links.
+- Send a natural-language task — Workers AI creates a plan, stores it in D1, and assigns specialist steps.
+
+**Safety boundary:** this Telegram integration plans work only. It does not edit repositories, deploy services, change secrets, or send messages to third parties. Those actions need a separate executor and explicit approval.
+
+### Configure
+
+After deploying the Worker, add these Worker secrets (never commit them):
+
+```powershell
+npx wrangler secret put TELEGRAM_BOT_TOKEN
+npx wrangler secret put TELEGRAM_WEBHOOK_SECRET
+npx wrangler secret put TELEGRAM_OWNER_CHAT_ID
+```
+
+Use the bot token from `@BotFather`. The webhook secret should be a random 32–256 character value using only letters, numbers, underscores, or hyphens. Set the owner chat ID to the numeric ID of the owner's private Telegram chat.
+
+Set the webhook after the secrets are configured:
+
+```powershell
+$token = Read-Host "Telegram bot token"
+$secret = Read-Host "Telegram webhook secret"
+$body = @{
+  url = "https://bekiuz-ai-manager.bekiuz67.workers.dev/telegram/webhook"
+  secret_token = $secret
+} | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri "https://api.telegram.org/bot$token/setWebhook" -ContentType "application/json" -Body $body
+Remove-Variable token, secret, body
+```
+
+To identify the private chat ID before enabling the webhook, send the bot a message and call Telegram's `getUpdates` API from your own terminal; read `message.chat.id`, then remove the webhook polling data. Never share the bot token in chat or commit it to GitHub.
+
+Webhook endpoint: `POST /telegram/webhook`.
