@@ -30,7 +30,7 @@ INSERT INTO projects (id, name, category, repo_url, deployment_url, status) VALU
   ('project-forge', 'Bekiuz Forge', 'workspace', 'https://github.com/bekiuz/bekiuz-nexus', NULL, 'not_connected'),
   ('project-bekiuz-ai-core', 'BEKIUZ AI Core Worker', 'backend', 'https://github.com/bekiuz/bekiuz-ai', NULL, 'not_connected'),
   ('project-uzbekistan-map', 'BEKIUZ UZBEKISTAN', 'game', 'https://github.com/bekiuz/BEKIUZ-UZBEKISTAN', NULL, 'not_connected'),
-  ('project-zuxrash-ai', 'Zuxrash AI', 'ai_assistant', 'https://github.com/bekiuz/zuxrash_ai', NULL, 'not_connected')
+  ('project-zuxrash-ai', 'Zuxrash AI', 'ai_assistant', 'https://github.com/bekiuz/zuxrash_ai', NULL, 'not_connected'),
   ('project-skillmatch', 'SKILLMATCH', 'hrtech', 'https://github.com/bekiuz/kino', NULL, 'not_connected')
 ON CONFLICT(id) DO UPDATE SET
   name = excluded.name,
