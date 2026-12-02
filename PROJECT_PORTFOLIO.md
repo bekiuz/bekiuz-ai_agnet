@@ -445,3 +445,30 @@ These repositories were checked for branch presence and latest commit. They are 
 - The first PR CI run #34 passed all **6** storage regression tests but failed TypeScript checking because the inferred upgrade-map type needed an explicit cast. This was corrected in commit `ae532b4`.
 - A new PR workflow run #35 was queued for the corrected head `ae532b4`; its final result must be checked before describing lint/build as passing.
 - The PR remains Draft and mergeable. No gameplay data, backend, production deployment or external service was changed.
+
+
+### Actions status for the 18 repositories outside the active 31-product portfolio
+
+| Repository | Latest observed Actions |
+|---|---|
+| `selecon.tv_bot` | No workflow runs found |
+| `Selecon-tv` (private) | No workflow runs found |
+| `Selecon-tv2` | No workflow runs found |
+| `salecon-tv` | Success · main · 2026-11-11 |
+| `modern-academy-bot` (private) | Success · main · 2026-10-10 |
+| `film_bot` (private) | No workflow runs found |
+| `anime_bot` | No workflow runs found |
+| `naricham` (private) | No workflow runs found |
+| `naricham-backend` | No workflow runs found |
+| `oazis-fastfood-bot` | No workflow runs found |
+| `telegram-course-bot` | No workflow runs found |
+| `love-story-site` | Success · main · 2026-10-08 |
+| `zuxrash-ai` | Success · main · 2026-10-16 |
+| `miniish-platform` | Success · main · 2026-11-14 |
+| `bekiuz_build-1098e` | Success · main · 2026-10-29 |
+| `zuxrash_bot` | Empty repository; no workflow runs |
+| `open.jarvis` | Empty repository; no workflow runs |
+| `JJK-Cursed-Game` (private) | No workflow runs found |
+
+- `salecon-tv` has a metadata file describing an anime platform, but the current `src/App.tsx` is a personal birthday-note microsite for Xushnud. It is therefore not counted as a separate active Selecon TV product until the repository's intended purpose is clarified.
+- `miniish-platform` is the older MiniIsh prototype; `bekiuz_build-1098e` is a BEKIUZ BUILD mirror; `zuxrash-ai` is a static prototype while `zuxrash_ai` is the canonical Worker; and `JJK-Cursed-Game` is the older prototype behind `jjk-cursed-arena`.
