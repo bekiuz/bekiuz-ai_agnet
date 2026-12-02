@@ -1,6 +1,6 @@
 # BEKIUZ Project Portfolio
 
-**Audit date:** 2026-12-01  
+**Audit date:** 2026-12-02  
 **Purpose:** one verified index for the BEKIUZ project ecosystem and the next practical work item for each active product.
 
 ## Operating rules
@@ -16,7 +16,7 @@
 
 | Priority | Project / repository | Verified state | Next practical milestone |
 |---:|---|---|---|
-| 1 | **BEKIUZ AI Manager** — `bekiuz-ai_agnet` | Main commit `aee9de9` (2026-11-25). Draft PR [#4](https://github.com/bekiuz/bekiuz-ai_agnet/pull/4) contains the 31-product registry sync and batched read-only scans (latest CI #111 passed); draft PR [#5](https://github.com/bekiuz/bekiuz-ai_agnet/pull/5) adds an owner-only Telegram planning webhook (CI #106 passed). Production D1 still has 10 records; migration remains unapplied. | Review the 31-row migration and registry test, then build the branch/patch/test/PR executor with explicit approval gates. |
+| 1 | **BEKIUZ AI Manager** — `bekiuz-ai_agnet` | Main commit `aee9de9` (2026-11-25). Draft PR [#4](https://github.com/bekiuz/bekiuz-ai_agnet/pull/4) contains the 31-product registry sync and batched read-only scans (latest portfolio/migration CI #122 passed); draft PR [#5](https://github.com/bekiuz/bekiuz-ai_agnet/pull/5) adds an owner-only Telegram planning webhook (CI #106 passed). Production D1 still has 10 records; migration remains unapplied. | Review the 31-row migration and registry test, then build the branch/patch/test/PR executor with explicit approval gates. |
 | 2 | **BEKIUZ UZBEKISTAN** — `BEKIUZ-UZBEKISTAN` | Main commit `8f27b2e` (2026-11-30). Fresh draft [PR #2](https://github.com/bekiuz/BEKIUZ-UZBEKISTAN/pull/2) reapplies the OSM idempotency fix from current main; its Python map-pipeline CI run #62 passed. Older PR #1 is 2 commits ahead / 53 behind and non-mergeable. No complete region has been verified in-game. | Validate the current PR, then test the Toshkent datapack in a backed-up Minecraft Java world before expanding regions. |
 | 3 | **JJK Cursed Arena** — `jjk-cursed-arena` | Latest commit `c5d035e` (2026-11-24). The prior Pages run passed JS checks and upload but `deploy-pages` returned `Found 0 artifact(s)`. Draft PR [#1](https://github.com/bekiuz/jjk-cursed-arena/pull/1) upgrades Pages actions and adds PR-only validation; run #27 passed and deploy was skipped. | Review PR #1; any production Pages deployment remains owner-approved, then work on rigged animations and additional encounters. |
 | 4 | **Bekiuz DubLab** — `bekiuz-dublab` | Main remains at `aca8ed5` (2026-11-21). Draft PR [#1](https://github.com/bekiuz/bekiuz-dublab/pull/1) cleans failed uploads and preserves the previous active scene until its replacement is saved. Python syntax, import checks and Docker build all passed on the latest PR head. Original music/effects are still lost in the current render. | Add focused tests for cleanup and continue source-separation research; do not claim background audio is preserved yet. |
