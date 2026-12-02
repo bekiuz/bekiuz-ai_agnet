@@ -1,4 +1,4 @@
--- Synchronise the 30 active products listed in PROJECT_PORTFOLIO.md.
+-- Synchronise the 31 active products listed in PROJECT_PORTFOLIO.md.
 -- This migration only updates the Manager registry; it does not deploy projects or touch their data.
 INSERT INTO projects (id, name, category, repo_url, deployment_url, status) VALUES
   ('project-ai-manager', 'BEKIUZ AI Manager', 'platform', 'https://github.com/bekiuz/bekiuz-ai_agnet', NULL, 'not_connected'),
@@ -31,6 +31,7 @@ INSERT INTO projects (id, name, category, repo_url, deployment_url, status) VALU
   ('project-bekiuz-ai-core', 'BEKIUZ AI Core Worker', 'backend', 'https://github.com/bekiuz/bekiuz-ai', NULL, 'not_connected'),
   ('project-uzbekistan-map', 'BEKIUZ UZBEKISTAN', 'game', 'https://github.com/bekiuz/BEKIUZ-UZBEKISTAN', NULL, 'not_connected'),
   ('project-zuxrash-ai', 'Zuxrash AI', 'ai_assistant', 'https://github.com/bekiuz/zuxrash_ai', NULL, 'not_connected')
+  ('project-skillmatch', 'SKILLMATCH', 'hrtech', 'https://github.com/bekiuz/kino', NULL, 'not_connected')
 ON CONFLICT(id) DO UPDATE SET
   name = excluded.name,
   category = excluded.category,
