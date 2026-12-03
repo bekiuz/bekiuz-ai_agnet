@@ -567,3 +567,16 @@ These repositories were checked for branch presence and latest commit. They are 
 - **BEKIUZ Usta** and **MiniIsh 2.0** main workflow run #6 both stop at `Configure Pages`. Their logs explicitly report `Create Pages site failed: Resource not accessible by integration`; the site artifact upload and deploy jobs are skipped. This is an owner-side Pages enablement/integration-permission blocker, not an application build failure.
 - **JJK Cursed Arena** main workflow run #26 passes the game JavaScript check, Pages configuration and artifact upload, but `deploy-pages@v4` reports `Found 0 artifact(s)` and cannot find the `github-pages` artifact. The action-upgrade PR #1 remains the review path; no deployment retry was triggered.
 - **BEKIUZ UZBEKISTAN** main workflow run #27 remains cancelled. Draft PR #2's idempotent OSM export change is documented as passing its Python pipeline CI, but an actual Minecraft Java test still requires a backed-up test world.
+
+
+## Follow-up audit — 2026-12-03 08:13 Asia/Tashkent
+
+- Fresh linked-account inventory returned **49 repositories** for owner `bekiuz` (all listed repositories use `main` as their default branch).
+- Global open-PR search returned **25 open pull requests**. This is one more than the previous 24-PR snapshot; counts are based on the current GitHub search response, not inferred from earlier reports.
+- The 31-product active portfolio remains the current working registry. This run did not independently re-verify every product's latest workflow run or branch count, so those fields are not represented as newly refreshed facts.
+- Newly visible open PRs in this snapshot include BiznesOS #2 (CSV reports), Nari AI #3 (Firebase ID-token verification), MiniIsh 2.0 #1 (safe task rendering), Zuxrash AI #1 (Worker API contract tests), and OvozAI #1 (long-text speech queue). Existing open PRs were retained; no PR was merged.
+- AI Manager PR #4 and owner-agent PR #5 were fetched directly. Both remain open and Draft; PR #4 is reported mergeable. The Telegram owner-agent implementation remains planning-only and explicitly states that it does not edit repositories or deploy.
+- The AI Manager repository currently exposes six branches: `main`, `feature/portfolio-sync-batched-scan-2026-11-26`, `feature/telegram-owner-agent`, `feat/automatic-telegram-bot-detection`, `feat/manager-approval-center`, and `feat/telegram-bot-autodetect-verification`.
+- SKILLMATCH's `bekiuz/kino` README was re-read. It confirms a frontend-only MVP; real authentication, server database, AI assessment, verified skills, and live vacancies are not connected. Its package.json was not found at repository root, consistent with the documented no-build static prototype.
+- No repository code was changed in this audit. This entry records the inventory facts above only; no CI result is claimed for this documentation update.
+- No PR merge, production deployment, production database migration/data change, secret/API-key change, paid-service activation, or external user message was performed.
