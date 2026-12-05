@@ -164,3 +164,31 @@ A separate regression remains: the PR version of `index.html` removes the JSON p
 - CodeQuest-UZ PR #1 metadata and full patch were inspected.
 - No application code was changed and no new CI run was initiated in this audit.
 - Branch/commit/CI verification for all 49 repositories is still incomplete; the prior 16-repository sample must not be presented as a complete audit.
+
+
+## Automation follow-up — 2026-12-05 08:52 Asia/Tashkent
+
+### Fresh checks
+- Owner-filtered repository listing succeeded for `bekiuz`; the latest verified inventory remains 49 repositories.
+- The PR search query `user:bekiuz is:pr is:open` succeeded and returned existing review work including AI Manager #4/#5/#6, CodeQuest-UZ #1, BiznesOS #2, Company #2, Driving #1, JJK Arena #1, KunAI #1 and Nari AI #1.
+- The global query `org:bekiuz` is invalid for this personal account; use `user:bekiuz` for future PR searches.
+- Read CodeQuest-UZ `README.md`, `main/index.html`, and `feat/progress-storage-validation-2026-12-01/index.html`.
+
+### CodeQuest-UZ PR #1 — confirmed integration regression
+- The PR branch loads `progress.js` and calls `CodeQuestProgress.loadProgress()` / `saveProgress()`; the earlier claim that the helper was not wired is incorrect.
+- The PR branch's quiz markup does not include the JSON backup panel or its import/export handlers.
+- The current `main/index.html` contains the backup panel, but its inline quiz still uses the older direct `localStorage` implementation. Simply copying the old panel onto the PR branch would not complete a safe integration; backup must be adapted to the validated helper and storage fallback.
+- The README describes JSON backup/restore as an existing feature, so this is a user-visible regression to resolve before merge.
+- `progress.js` was not found at the repository root through the contents API; do not assume its path until the actual tree/path is confirmed.
+
+### Work completed
+- Created isolated branch `audit/automation-followup-2026-12-05` from the verified inventory branch.
+- This follow-up is documentation-only; no application source, tests, secrets, production data, or deployment settings were changed.
+- No CI result is claimed until a workflow run for this new commit is returned.
+- No PR was merged and no production deployment or migration was performed.
+
+### Next practical steps
+1. Fetch CodeQuest-UZ PR #1's complete changed-file list and identify the actual progress helper path.
+2. Add backup export/import using the validated progress schema and gracefully handle unavailable browser storage.
+3. Add regression tests for invalid backup data, oversized files, wrong app/version, duplicate question IDs, and cancelled restore.
+4. Fetch Actions runs and branch/commit details for the remaining active repositories; the prior 16-repository sample is not a complete audit.
