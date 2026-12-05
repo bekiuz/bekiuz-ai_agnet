@@ -141,3 +141,26 @@ The 26 open PR search results include work in Company, AI Manager, BiznesOS, Dri
 
 ### Daily audit safety
 This audit was read-only across the product repositories. The only planned write from this run is this portfolio documentation update on a separate branch; no application code, production data, secrets, or deployment settings are changed.
+
+
+## Audit correction — 2026-12-05
+
+The earlier 2026-12-04 inventory figures were corrected after a fresh owner-filtered GitHub listing and global open-PR search:
+
+- Repository listing returned **49 repositories** (owner `bekiuz`, page size 100, offset 0). The earlier 48 count was a reporting error.
+- Open-PR search returned **27 open pull requests** (query `org:bekiuz is:open is:pr`, top 100).
+- All 49 repository entries report `main` as the default branch.
+- This does not mean all 49 are active products; the existing canonical/legacy classification still requires review.
+
+### CodeQuest-UZ PR #1 review correction
+
+The current PR head is `e8129eb2fcdaafd9571f747f3c4fdc6372392f92` on `feat/progress-storage-validation-2026-12-01`. Its `index.html` does load `progress.js`, initialize through `CodeQuestProgress.loadProgress()`, and save through `CodeQuestProgress.saveProgress()`. A previous review comment claiming the helper was not wired is stale and has been corrected.
+
+A separate regression remains: the PR version of `index.html` removes the JSON progress backup/import-export panel present on `main`. The PR remains open and non-mergeable; backup compatibility and browser-level integration checks are still needed. No merge or deployment was performed.
+
+### Verification boundary for 2026-12-05
+
+- Repository inventory and open-PR search were refreshed.
+- CodeQuest-UZ PR #1 metadata and full patch were inspected.
+- No application code was changed and no new CI run was initiated in this audit.
+- Branch/commit/CI verification for all 49 repositories is still incomplete; the prior 16-repository sample must not be presented as a complete audit.
