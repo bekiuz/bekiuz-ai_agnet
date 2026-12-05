@@ -91,3 +91,76 @@ Feature/status documentation was updated in these repositories without changing 
 ### Verification boundary
 
 The documentation commits are complete. A successful Pages workflow is evidence that the workflow completed, not a full browser QA of every feature. The two blocked Pages workflows and the JJK deployment issue remain open; no production secrets, data or deployment settings were changed during this audit.
+
+
+## Verified GitHub inventory — 2026-12-04
+
+### Repository and PR snapshot
+- The linked account's owner-filtered repository listing returned **48 repositories** (page size 100, offset 0). This is the current accessible inventory, not the previously reported 49.
+- Global open-PR search scoped to `org:bekiuz` returned **26 open pull requests**. This includes the existing AI Manager PRs #4 and #5; no PR was created during this audit.
+- All 48 returned repositories use `main` as their default branch.
+- The list contains several separately named legacy/prototype repositories (including the Selecon family, `JJK-Cursed-Game`, `miniish-platform`, `zuxrash-ai`, and `bekiuz_build-1098e`). Do not count these as distinct active products without confirming their canonical role.
+
+### Sampled branch and commit verification
+Branch search and latest-commit search were completed for these 16 active repositories:
+| Repository | Branches found | Latest commit |
+|---|---|---|
+| `nari_ai` | `main`, `apk-ready`, `security/firebase-id-token-verification-2026-11-27`, `verify-nari-apk-build` | `c046a03` — remove misplaced test file from main |
+| `zuxrash_ai` | `main`, `test/worker-api-contract-2026-11-30` | `3d41b70` — fix deploy workflow secret expressions |
+| `zuxrash-android-assistant` | `main`, `security/read-only-apk-ci-2026-11-28` | `7d1a789` — clarify offline Vosk wake-word documentation |
+| `bekiuz-company` | `main`, `ai-agent-foundation`, `audit/accessibility-skip-link-2026-12-03` | `e49cbbb` — Workers AI tool schema |
+| `BEKIUZ_BUILD` | `main` | `cf91e47` — site cache/assets |
+| `BEKIUZ-Usta` | `main`, `automation/validation-tests-2026-11-29` | `e206ffe` — app documentation |
+| `BEKIUZ-Market-AI` | `main`, `automation/ai-status-copy-2026-11-29` | `bca0153` — app documentation |
+| `BiznesOS` | `main`, `automation/inventory-tests-2026-11-29`, `feature/csv-reports-2026-12-02` | `a59cad8` — app documentation |
+| `MiniIsh-2.0` | `main`, `fix/task-validation-and-safe-render-2026-11-30` | `bb4cfa6` |
+| `odina-chocolate-universe` | `main` | `e0106f0` |
+| `odiy-ai` | `main` | `34293f8` |
+| `aqlli-ustoz` | `main`, `ci/history-limits-2026-12-01` | `4121b48` |
+| `CodeQuest-UZ` | `main`, `feat/progress-storage-validation-2026-12-01` | `b183c14` |
+| `BEKIUZ-TRADE-AI` | `main`, `ci/trade-ai-regression-2026-12-01` | `1273fd3` |
+| `ClipForge` | `main`, `automation/ai-status-copy-2026-11-29` | `f0bcde9` |
+| `OvozAI` | `main`, `automation/long-text-speech-2026-11-29` | `21c2843` |
+
+Branch and latest-commit sampling for the other 32 repositories remains outstanding; the table above is not a complete branch audit.
+
+### Pull requests found
+The 26 open PR search results include work in Company, AI Manager, BiznesOS, Driving, CodeQuest, Aqlli Ustoz, TRADE AI, Uzbekistan, Dictator, MiniIsh, Zuxrash AI, Market AI, ClipForge, Usta, OvozAI, Nari AI, DubLab, Android Assistant, AI Workers, KunAI, JJK Arena, and AnimeLab. Search results were used as an inventory; individual PR diffs and check suites were not all reviewed.
+
+### CI verification boundary
+- AI Manager PR #4 workflow run **#135** completed successfully on 2026-12-03 for head commit `ec411a51365760e79ff195910d5b1b74c0416c38`.
+- Run #134 also completed successfully.
+- The latest sampled Actions run is a PR-triggered workflow; it is not evidence of a production deployment.
+- CI runs and detailed job results for every active repository were not all fetched in this run.
+
+### Next work
+1. Complete branch, latest commit, and Actions run sampling for the remaining active repositories.
+2. Review each open PR's diff and check suite before deciding whether to update it.
+3. Prioritize the AI Manager's repository executor only after reviewing its existing implementation and approval boundaries.
+4. Keep all changes in isolated branches and Draft PRs. Do not merge, deploy, migrate production data, or alter secrets without explicit owner approval.
+
+### Daily audit safety
+This audit was read-only across the product repositories. The only planned write from this run is this portfolio documentation update on a separate branch; no application code, production data, secrets, or deployment settings are changed.
+
+
+## Audit correction — 2026-12-05
+
+The earlier 2026-12-04 inventory figures were corrected after a fresh owner-filtered GitHub listing and global open-PR search:
+
+- Repository listing returned **49 repositories** (owner `bekiuz`, page size 100, offset 0). The earlier 48 count was a reporting error.
+- Open-PR search returned **27 open pull requests** (query `org:bekiuz is:open is:pr`, top 100).
+- All 49 repository entries report `main` as the default branch.
+- This does not mean all 49 are active products; the existing canonical/legacy classification still requires review.
+
+### CodeQuest-UZ PR #1 review correction
+
+The current PR head is `e8129eb2fcdaafd9571f747f3c4fdc6372392f92` on `feat/progress-storage-validation-2026-12-01`. Its `index.html` does load `progress.js`, initialize through `CodeQuestProgress.loadProgress()`, and save through `CodeQuestProgress.saveProgress()`. A previous review comment claiming the helper was not wired is stale and has been corrected.
+
+A separate regression remains: the PR version of `index.html` removes the JSON progress backup/import-export panel present on `main`. The PR remains open and non-mergeable; backup compatibility and browser-level integration checks are still needed. No merge or deployment was performed.
+
+### Verification boundary for 2026-12-05
+
+- Repository inventory and open-PR search were refreshed.
+- CodeQuest-UZ PR #1 metadata and full patch were inspected.
+- No application code was changed and no new CI run was initiated in this audit.
+- Branch/commit/CI verification for all 49 repositories is still incomplete; the prior 16-repository sample must not be presented as a complete audit.
