@@ -192,3 +192,11 @@ A separate regression remains: the PR version of `index.html` removes the JSON p
 2. Add backup export/import using the validated progress schema and gracefully handle unavailable browser storage.
 3. Add regression tests for invalid backup data, oversized files, wrong app/version, duplicate question IDs, and cancelled restore.
 4. Fetch Actions runs and branch/commit details for the remaining active repositories; the prior 16-repository sample is not a complete audit.
+
+## 2026-12-06 verified follow-up
+
+- GitHub account inventory returned 49 accessible repositories; all 49 report `main` as the default branch.
+- Open-PR search returned 28 results. A separately fetched CodeQuest-UZ PR #2 was not yet present in search results, so the verified minimum is 29 open PRs; search indexing may lag.
+- CodeQuest-UZ PR #2 (`fix/progress-json-backup-2026-12-06`) adds versioned JSON backup validation, UI export/import controls, and five regression tests. PR is open, draft, and reported mergeable; CI has not started/returned at audit time.
+- Repository-wide branch, latest-commit and Actions-log verification for all 49 repositories is not complete. Do not infer CI health from the repository inventory.
+- No PR was merged and no production deployment, database mutation, secret change, paid service activation, or external user notification was performed.
