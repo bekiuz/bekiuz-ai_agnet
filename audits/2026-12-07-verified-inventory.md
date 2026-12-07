@@ -6,7 +6,7 @@
 - All 49 returned repositories report default branch `main`.
 - All 49 returned repositories report `archived: false`. This does not prove every repository is an active product.
 - Open pull requests returned by organization-scoped GitHub search: 29.
-- The search result includes 28 distinct PR records in the response payload; GitHub search count and returned records should be reconciled before treating this as a complete PR inventory.
+- The search response returned 29 PR records. This is the result count from the current organization-scoped query, not a guarantee that every possible PR outside the installation/search scope is included.
 - This audit did not enumerate every branch, latest commit, or CI run for all 49 repositories.
 
 ## Selected project evidence
