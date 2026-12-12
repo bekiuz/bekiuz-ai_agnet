@@ -139,3 +139,32 @@ This is a verified subset, **not** the total open-PR count across all 53 reposit
 - The active/legacy classification still needs to be confirmed product by product.
 - Continue by checking each remaining priority repository's branches, latest commit, open PRs, and head-specific Actions runs. Update the product row only when the evidence has been read.
 - Never infer a successful build from an empty status response, and never infer a live deployment from a successful CI run.
+
+
+### Additional repository-scoped open-PR checks — 2026-12-12
+
+A second batch of owner-repository PR endpoints was checked:
+
+| Repository | Open PRs verified |
+|---|---|
+| `BEKIUZ_BUILD` | none |
+| `BEKIUZ-Usta` | #1 — estimate validation and regression tests |
+| `BEKIUZ-Market-AI` | #1 — Worker integration and facts-only fallback |
+| `MiniIsh-2.0` | #1 — task validation and safe rendering |
+| `odina-chocolate-universe` | none |
+| `odiy-ai` | none |
+| `aqlli-ustoz` | #1 — chat history tests |
+| `BEKIUZ-TRADE-AI` | #1 — chart upload safety and read-only CI |
+| `ClipForge` | #1 — AI status and offline fallback |
+| `OvozAI` | #1 — long-text speech queue and pause controls |
+| `jjk-cursed-arena` | #1 — Pages workflow |
+| `bekiuz.driving` | #1 — saved-game data validation |
+| `uzb-royale` | none |
+| `animelab` | #1 — drawing studio and Android build |
+| `bekiuz-dublab` | #1 — failed-upload cleanup |
+| `bekiuz-music-bot` | none |
+| `heiyin-tv-dublaj-studio` | none |
+| `BEKIUZ-DICTATOR` | #1 — explicit safe voice-command routing |
+| `KunAI` | #1 — local task backup |
+
+Together with the first batch, repository-scoped open-PR state has now been checked for 29 named priority repositories. The owner account contains additional repositories not included in this priority set; their PR/branch/commit state remains unverified.
