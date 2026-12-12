@@ -91,3 +91,51 @@ Feature/status documentation was updated in these repositories without changing 
 ### Verification boundary
 
 The documentation commits are complete. A successful Pages workflow is evidence that the workflow completed, not a full browser QA of every feature. The two blocked Pages workflows and the JJK deployment issue remain open; no production secrets, data or deployment settings were changed during this audit.
+
+
+## Verified GitHub inventory update — 2026-12-12
+
+This section records a fresh owner-scoped GitHub read. It supplements, and does not silently rewrite, the older per-product implementation notes above. Repository existence is not evidence that a product is active or production-ready.
+
+- Owner-scoped repository listing returned **53 repositories** (page size 100; one page), all with default branch `main` and `archived=false`.
+- The list includes both canonical candidates and legacy/duplicate-looking repositories. Keep these distinctions until product ownership confirms canonical status:
+  - Nari family: `nari_ai`, `naricham`, `naricham-backend`.
+  - Zuxrash family: `zuxrash_ai`, `zuxrash-ai`, `zuxrash-android-assistant`, `zuxrash_bot`.
+  - JJK: `jjk-cursed-arena` and `JJK-Cursed-Game`.
+  - Build: `BEKIUZ_BUILD` and `bekiuz_build-1098e`.
+  - MiniIsh: `MiniIsh-2.0` and `miniish-platform`.
+  - Selecon family: `selecon.tv_bot`, `Selecon-tv`, `Selecon-tv2`, `salecon-tv`.
+- Other repositories in the same owner listing include `BEKIUZ-AI-Media-Manager`, `BEKIUZ-LoveStory`, `BEKIUZ-UZBEKISTAN`, `bekiuz-penguin-love-museum`, `oqila-love-story`, `love-story-site`, `kino`, `film_bot`, `anime_bot`, `oazis-fastfood-bot`, `telegram-course-bot`, `modern-academy-bot`, and `open.jarvis`. Their activity and canonical status require individual review.
+
+### Open pull requests verified on 2026-12-12
+
+Repository-scoped GitHub `GET /repos/{owner}/{repo}/pulls?state=open` results were checked for these ten priority repositories:
+
+| Repository | Open PRs verified | Notes |
+|---|---|---|
+| `bekiuz-ai_agnet` | #4, #5, #6, #7, #8, #9, #10 | Several audit PRs overlap; review before consolidating. |
+| `bekiuz-ai-workers` | #1 | Draft; CORS and endpoint regression tests. |
+| `bekiuz-ai` | none returned | No open PR in this response. |
+| `bekiuz-nexus` | none returned | No open PR in this response. |
+| `nari_ai` | #1, #3 | Firebase token verification PR #3 is Draft. |
+| `zuxrash_ai` | #1 | Draft; Worker API contract tests. |
+| `zuxrash-android-assistant` | #1 | Draft; read-only APK workflow permissions. |
+| `bekiuz-company` | #2, #3 | Both Draft; accessibility and contact fallback. |
+| `CodeQuest-UZ` | #1, #2 | Both Draft; PR #2 is based on PR #1's feature branch, not main. |
+| `BiznesOS` | #1, #2 | Both Draft; inventory validation and CSV reports. |
+
+This is a verified subset, **not** the total open-PR count across all 53 repositories. Do not reuse earlier global PR-count estimates as current facts.
+
+### CI verification
+
+- AI Manager PR #10 head `a01f1cc16ea164eeb2386a21dc48ffdcb7a43d42`: workflow run #144 completed successfully.
+- Combined commit-status endpoint returned no separate status records; the successful Actions run above is the evidence for this head.
+- No fresh CI conclusion is recorded here for the other listed PR heads.
+
+### Audit limitations and next steps
+
+- Full branch lists and latest commit SHAs have not yet been collected for all 53 repositories.
+- Open PRs have only been checked for the ten repositories listed above.
+- The active/legacy classification still needs to be confirmed product by product.
+- Continue by checking each remaining priority repository's branches, latest commit, open PRs, and head-specific Actions runs. Update the product row only when the evidence has been read.
+- Never infer a successful build from an empty status response, and never infer a live deployment from a successful CI run.
