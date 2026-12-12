@@ -91,3 +91,96 @@ Feature/status documentation was updated in these repositories without changing 
 ### Verification boundary
 
 The documentation commits are complete. A successful Pages workflow is evidence that the workflow completed, not a full browser QA of every feature. The two blocked Pages workflows and the JJK deployment issue remain open; no production secrets, data or deployment settings were changed during this audit.
+
+
+## Verified GitHub inventory update — 2026-12-12
+
+This section records a fresh owner-scoped GitHub read. It supplements, and does not silently rewrite, the older per-product implementation notes above. Repository existence is not evidence that a product is active or production-ready.
+
+- Owner-scoped repository listing returned **53 repositories** (page size 100; one page), all with default branch `main` and `archived=false`.
+- The list includes both canonical candidates and legacy/duplicate-looking repositories. Keep these distinctions until product ownership confirms canonical status:
+  - Nari family: `nari_ai`, `naricham`, `naricham-backend`.
+  - Zuxrash family: `zuxrash_ai`, `zuxrash-ai`, `zuxrash-android-assistant`, `zuxrash_bot`.
+  - JJK: `jjk-cursed-arena` and `JJK-Cursed-Game`.
+  - Build: `BEKIUZ_BUILD` and `bekiuz_build-1098e`.
+  - MiniIsh: `MiniIsh-2.0` and `miniish-platform`.
+  - Selecon family: `selecon.tv_bot`, `Selecon-tv`, `Selecon-tv2`, `salecon-tv`.
+- Other repositories in the same owner listing include `BEKIUZ-AI-Media-Manager`, `BEKIUZ-LoveStory`, `BEKIUZ-UZBEKISTAN`, `bekiuz-penguin-love-museum`, `oqila-love-story`, `love-story-site`, `kino`, `film_bot`, `anime_bot`, `oazis-fastfood-bot`, `telegram-course-bot`, `modern-academy-bot`, and `open.jarvis`. Their activity and canonical status require individual review.
+
+### Open pull requests verified on 2026-12-12
+
+Repository-scoped GitHub `GET /repos/{owner}/{repo}/pulls?state=open` results were checked for these ten priority repositories:
+
+| Repository | Open PRs verified | Notes |
+|---|---|---|
+| `bekiuz-ai_agnet` | #4, #5, #6, #7, #8, #9, #10 | Several audit PRs overlap; review before consolidating. |
+| `bekiuz-ai-workers` | #1 | Draft; CORS and endpoint regression tests. |
+| `bekiuz-ai` | none returned | No open PR in this response. |
+| `bekiuz-nexus` | none returned | No open PR in this response. |
+| `nari_ai` | #1, #3 | Firebase token verification PR #3 is Draft. |
+| `zuxrash_ai` | #1 | Draft; Worker API contract tests. |
+| `zuxrash-android-assistant` | #1 | Draft; read-only APK workflow permissions. |
+| `bekiuz-company` | #2, #3 | Both Draft; accessibility and contact fallback. |
+| `CodeQuest-UZ` | #1, #2 | Both Draft; PR #2 is based on PR #1's feature branch, not main. |
+| `BiznesOS` | #1, #2 | Both Draft; inventory validation and CSV reports. |
+
+This is a verified subset, **not** the total open-PR count across all 53 repositories. Do not reuse earlier global PR-count estimates as current facts.
+
+### CI verification
+
+- AI Manager PR #10 head `a01f1cc16ea164eeb2386a21dc48ffdcb7a43d42`: workflow run #144 completed successfully.
+- Combined commit-status endpoint returned no separate status records; the successful Actions run above is the evidence for this head.
+- No fresh CI conclusion is recorded here for the other listed PR heads.
+
+### Audit limitations and next steps
+
+- Full branch lists and latest commit SHAs have not yet been collected for all 53 repositories.
+- Open PRs have only been checked for the ten repositories listed above.
+- The active/legacy classification still needs to be confirmed product by product.
+- Continue by checking each remaining priority repository's branches, latest commit, open PRs, and head-specific Actions runs. Update the product row only when the evidence has been read.
+- Never infer a successful build from an empty status response, and never infer a live deployment from a successful CI run.
+
+
+### Additional repository-scoped open-PR checks — 2026-12-12
+
+A second batch of owner-repository PR endpoints was checked:
+
+| Repository | Open PRs verified |
+|---|---|
+| `BEKIUZ_BUILD` | none |
+| `BEKIUZ-Usta` | #1 — estimate validation and regression tests |
+| `BEKIUZ-Market-AI` | #1 — Worker integration and facts-only fallback |
+| `MiniIsh-2.0` | #1 — task validation and safe rendering |
+| `odina-chocolate-universe` | none |
+| `odiy-ai` | none |
+| `aqlli-ustoz` | #1 — chat history tests |
+| `BEKIUZ-TRADE-AI` | #1 — chart upload safety and read-only CI |
+| `ClipForge` | #1 — AI status and offline fallback |
+| `OvozAI` | #1 — long-text speech queue and pause controls |
+| `jjk-cursed-arena` | #1 — Pages workflow |
+| `bekiuz.driving` | #1 — saved-game data validation |
+| `uzb-royale` | none |
+| `animelab` | #1 — drawing studio and Android build |
+| `bekiuz-dublab` | #1 — failed-upload cleanup |
+| `bekiuz-music-bot` | none |
+| `heiyin-tv-dublaj-studio` | none |
+| `BEKIUZ-DICTATOR` | #1 — explicit safe voice-command routing |
+| `KunAI` | #1 — local task backup |
+
+Together with the first batch, repository-scoped open-PR state has now been checked for 29 named priority repositories. The owner account contains additional repositories not included in this priority set; their PR/branch/commit state remains unverified.
+
+## Verified daily snapshot — 2026-12-12
+
+- Authenticated GitHub owner: `bekiuz`.
+- Owner-filtered repository listing: **53 repositories**; all 53 currently report default branch `main` and `archived: false`.
+- Organization-scoped open pull-request search returned **33 open PRs** at this audit time. This is a search result for the account's BEKIUZ scope, not a count of active products.
+- BEKIUZ AI Manager branch search returned 11 branches; the follow-up page was empty, so this branch list is complete for that repository.
+- PR #10 remains open, Draft, and mergeable. Its current head is `ab14d4ab8b2d15d3fd0ae2dcb2b40801443846dd`.
+- GitHub Actions for PR #10 head `ab14d4a`: run #146 completed successfully. This validates the audit branch workflow, not all portfolio projects.
+- AI Workers PR #1 is open and Draft; its current head is `6377140128c6b87443d738f9dffa57ffc10b6bbb`. Its patch adds strict CORS allowlisting, bounded GitHub requests, input validation, and Node regression tests. Current-run status was not confirmed in this snapshot.
+- AI Core Worker repository `bekiuz-ai` README identifies `/api/health`, `/api/chat`, and `/api/plan`; it explicitly documents that the planner is conceptual and that material prices are not backed by a regional catalog.
+- No production changes, merges, deployments, secret changes, paid services, or end-user messages were performed.
+
+### Remaining audit limits
+
+The 53 repository inventory is complete for the authenticated owner listing. Full branch/last-commit/CI inspection for every repository and full diff review of all 33 open PRs remain incomplete. Do not infer a project's active status solely from repository existence or a non-archived flag.
