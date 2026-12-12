@@ -168,3 +168,19 @@ A second batch of owner-repository PR endpoints was checked:
 | `KunAI` | #1 — local task backup |
 
 Together with the first batch, repository-scoped open-PR state has now been checked for 29 named priority repositories. The owner account contains additional repositories not included in this priority set; their PR/branch/commit state remains unverified.
+
+## Verified daily snapshot — 2026-12-12
+
+- Authenticated GitHub owner: `bekiuz`.
+- Owner-filtered repository listing: **53 repositories**; all 53 currently report default branch `main` and `archived: false`.
+- Organization-scoped open pull-request search returned **33 open PRs** at this audit time. This is a search result for the account's BEKIUZ scope, not a count of active products.
+- BEKIUZ AI Manager branch search returned 11 branches; the follow-up page was empty, so this branch list is complete for that repository.
+- PR #10 remains open, Draft, and mergeable. Its current head is `ab14d4ab8b2d15d3fd0ae2dcb2b40801443846dd`.
+- GitHub Actions for PR #10 head `ab14d4a`: run #146 completed successfully. This validates the audit branch workflow, not all portfolio projects.
+- AI Workers PR #1 is open and Draft; its current head is `6377140128c6b87443d738f9dffa57ffc10b6bbb`. Its patch adds strict CORS allowlisting, bounded GitHub requests, input validation, and Node regression tests. Current-run status was not confirmed in this snapshot.
+- AI Core Worker repository `bekiuz-ai` README identifies `/api/health`, `/api/chat`, and `/api/plan`; it explicitly documents that the planner is conceptual and that material prices are not backed by a regional catalog.
+- No production changes, merges, deployments, secret changes, paid services, or end-user messages were performed.
+
+### Remaining audit limits
+
+The 53 repository inventory is complete for the authenticated owner listing. Full branch/last-commit/CI inspection for every repository and full diff review of all 33 open PRs remain incomplete. Do not infer a project's active status solely from repository existence or a non-archived flag.
