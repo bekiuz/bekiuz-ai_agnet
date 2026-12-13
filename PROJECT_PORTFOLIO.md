@@ -184,3 +184,16 @@ Together with the first batch, repository-scoped open-PR state has now been chec
 ### Remaining audit limits
 
 The 53 repository inventory is complete for the authenticated owner listing. Full branch/last-commit/CI inspection for every repository and full diff review of all 33 open PRs remain incomplete. Do not infer a project's active status solely from repository existence or a non-archived flag.
+
+
+## Verified daily snapshot — 2026-12-13
+
+- Authenticated GitHub login: `bekiuz`.
+- Owner-filtered repository listing returned **53 repositories** in one page. All 53 report default branch `main` and `archived=false`.
+- Repository-scoped open-PR endpoints were checked for the 29 requested portfolio repositories. This is not a global open-PR count.
+- Open PRs returned: AI Manager #4–#10; AI Workers #1; Nari AI #1 and #3; Zuxrash AI #1; Android Assistant #1; Company #2 and #3; Usta #1; Market AI #1; BiznesOS #1 and #2; MiniIsh #1; Aqlli Ustoz #1; CodeQuest #1 and #2; TRADE AI #1; ClipForge #1; OvozAI #1; JJK Arena #1; Driving #1; AnimeLab #1; DubLab #1; Dictator #1; KunAI #1.
+- No open PR was returned for AI Core Worker, Nexus, BEKIUZ_BUILD, Odina, ODIY IELTS, Uzb Royale, Music Bot, and Heiyin TV.
+- PR #10 remains open, Draft, and mergeable. Its head is `84ad1bcd192a200cc9351598e1fbab03e8949099`. The prior successful Actions run #146 was for earlier head `ab14d4a`, not this head; no current-head success is claimed.
+- The main-branch `PROJECT_PORTFOLIO.md` remains dated 2026-11-25. This update is on the existing audit branch. Repository presence and `archived=false` do not prove an active product.
+- Branch lists, latest commit SHAs and head-specific CI conclusions remain incomplete for most projects. Application source changes and regression tests were not performed in this run.
+- No merge, production deployment, production data mutation, secret change, paid service activation, or end-user message was performed.
