@@ -222,3 +222,23 @@ The 53 repository inventory is complete for the authenticated owner listing. Ful
 - The following remain incomplete: all-repository branch and latest-commit inspection; head-specific CI for every repository; full diff review of all 33 open PRs; source-level review and regression tests across every requested active product.
 - No application source code was changed in this run. The central portfolio update is documentation-only.
 - No merge, production deployment, production data mutation, secret change, paid-service activation, or end-user message was performed.
+
+
+## Verified GitHub snapshot — 2026-12-15
+
+This dated snapshot was collected from the authenticated GitHub account on 2026-12-15. It is an inventory snapshot, not proof that every repository is an active product.
+
+- Owner-scoped repository listing returned 53 repositories; every listed repository reported default branch `main` and `archived=false`.
+- Owner-scoped open-PR search returned 33 matching open pull requests. This is a search result count, not a count of unique active products.
+- Current open KunAI pull requests are #1 and #2. PR #2 head is `c477caecae29abd7a49e09a170fa749b591a95ed`; KunAI smoke-test workflow run #7 completed successfully for that head.
+- KunAI branch search returned `main`, `feature/kunai-backup-2026-11-25`, and `fix/kunai-smoke-schema-check-2026-12-13`, with a pagination cursor still present. Branch enumeration is not claimed complete.
+- The `bekiuz-ai` README documents `/api/health`, `/api/chat`, and `/api/plan`. The planner is conceptual, not an approved architectural drawing or verified cost estimate. Its README says Cloudflare deployment secrets are required and deployment steps were skipped when credentials were unavailable.
+- The `bekiuz-ai_agnet` portfolio file on `main` still carried audit date 2026-11-25 when read. This entry records the current observation; it does not imply a merge to `main`.
+- A GitHub code-search attempt for test files returned HTTP 422 due to an invalid query. No test-coverage conclusion is drawn from that failed search.
+
+### Next verified actions
+
+1. Reconcile dated audit snapshots on the active portfolio branch before proposing any change to canonical `main`.
+2. Finish paginated branch enumeration and per-repository PR/CI checks; do not extrapolate from the owner-wide PR search.
+3. For `bekiuz-ai`, inspect `src/index.js` and existing package/test setup before adding tests for malformed JSON, missing prompts, and invalid planner dimensions.
+4. Keep deployment, production data changes, secret changes, merges, paid services, and external user messages behind explicit owner approval.
