@@ -242,3 +242,26 @@ This dated snapshot was collected from the authenticated GitHub account on 2026-
 2. Finish paginated branch enumeration and per-repository PR/CI checks; do not extrapolate from the owner-wide PR search.
 3. For `bekiuz-ai`, inspect `src/index.js` and existing package/test setup before adding tests for malformed JSON, missing prompts, and invalid planner dimensions.
 4. Keep deployment, production data changes, secret changes, merges, paid services, and external user messages behind explicit owner approval.
+
+## Verified snapshot — 2026-12-16
+
+### GitHub inventory
+
+- Authenticated owner listing returned **53 repositories** for `bekiuz` (page size 100, offset 0); all 53 reported `archived: false`.
+- A separate organization-scoped open-PR search returned **36 results** on 2026-12-16. Treat this as the search result count, not a guarantee that every result belongs to a distinct active product.
+- All repositories seen in the listing report `main` as their default branch. This does not mean all non-default branches have been enumerated.
+- The branch search for the AI Manager audit prefix returned `audit/verified-owner-inventory-2026-12-11` and a non-empty pagination cursor; branch enumeration is therefore incomplete.
+
+### Confirmed current PR and CI facts
+
+- **KunAI PR #2** (`c477caecae29abd7a49e09a170fa749b591a95ed`) is open, draft, and unmerged. Its workflow run #7 completed successfully: [run #7](https://github.com/bekiuz/KunAI/actions/runs/49064070454).
+- **Nari AI PR #3** (`f2bc00d1ac518a7228b2adac72c3cb66341093bd`) is open, draft, and reported mergeable. Workflow run #98 completed successfully: [run #98](https://github.com/bekiuz/nari_ai/actions/runs/46103012704). The PR adds Firebase ID-token signature and claim verification; no production Firebase data was changed.
+- **BiznesOS PR #1** contains four Node regression tests for whole-number stock, sale accounting, overselling, and HTML escaping. Its PR description records a successful workflow run #1; a fresh head-SHA workflow check was not completed in this snapshot.
+- **AI Workers PR #1** proposes an explicit CORS allowlist, request timeouts, input validation, and read-only scan tests. The Worker remains read-only; no repository-write capability is introduced by that PR.
+
+### Scope and next work
+
+- The 53-repository inventory is complete for the authenticated owner's first listing page because fewer than 100 repositories were returned.
+- A full branch/last-commit/CI audit of all 53 repositories is **not** complete. Do not infer that from the inventory.
+- Next priorities: inspect current PR diffs and head-SHA checks for AI Workers, BiznesOS, Aqlli Ustoz and Zuxrash Android Assistant; then continue the per-repository branch and latest-commit audit.
+- No PR was merged, no production deployment or database change was performed, and no secret or paid service was changed.
