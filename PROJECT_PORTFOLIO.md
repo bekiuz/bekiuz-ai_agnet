@@ -265,3 +265,26 @@ This dated snapshot was collected from the authenticated GitHub account on 2026-
 - A full branch/last-commit/CI audit of all 53 repositories is **not** complete. Do not infer that from the inventory.
 - Next priorities: inspect current PR diffs and head-SHA checks for AI Workers, BiznesOS, Aqlli Ustoz and Zuxrash Android Assistant; then continue the per-repository branch and latest-commit audit.
 - No PR was merged, no production deployment or database change was performed, and no secret or paid service was changed.
+
+
+## Verified snapshot — 2026-12-16 (fresh connector read)
+
+### Owner inventory and PR search
+- Authenticated owner-filtered listing returned 53 repositories in one page (page size 100, offset 0). All returned repositories report `archived=false`; all listed default branches in the inventory are `main`. This is repository metadata, not proof that every repository is an active product.
+- Owner-scoped open-PR search returned 36 matching open pull requests. Treat this as a search-result count, not a count of distinct active products.
+- The AI Manager repository's current `main` tip is `aee9de923b36842921122c9f229d823b707959ca`, authored 2026-11-25, message: “Automatically detect and group Telegram bot projects”. The 2026-12-16 push activity belongs to the existing audit PR branch, not to `main`.
+- AI Manager PR #10 remains open and Draft, with head branch `audit/verified-owner-inventory-2026-12-11`, head SHA `7ef6d9526f678d43f80368f9350403db0c1245f1`, 10 commits, 3 changed files, and GitHub's current mergeability value `true`. It has not been merged.
+- AI Manager branch enumeration returned 11 branch records. KunAI returned 3 branch records and a non-empty pagination cursor, so KunAI branch enumeration is not considered complete. AI Workers repository metadata was confirmed; a complete branch audit for it was not performed.
+
+### Functional code and test work
+- **BiznesOS PR #1** was extended on its existing feature branch `automation/inventory-tests-2026-11-29`. File: `tests/inventory.test.mjs`.
+- Added a regression case covering zero, negative, and non-finite product prices. The test checks that invalid prices do not enter local inventory and that validation alerts are emitted.
+- New commit: `7baf607355f6a49084a07c7816315260c3a29fe2`.
+- PR #1 remains open and Draft. A head-specific GitHub Actions run was not yet returned for this new commit; do not claim the new test has passed until CI reports it.
+- Existing PR #1 CI run #1 for its previous head completed successfully, but that result does not validate the new commit.
+
+### Verified limits and next actions
+- This run did not complete branch enumeration, latest-commit retrieval, and head-specific CI inspection for all 53 repositories. It did not review every diff across all 36 open PR search results.
+- Continue with per-repository branch pagination, latest commit SHAs, open PRs, and Actions runs for exact PR heads. Prioritize AI Workers, Nari AI, Zuxrash Android, Aqlli Ustoz, BiznesOS and AI Core Worker.
+- Do not infer CI success from an empty workflow-run response. Do not infer deployment health from a successful CI run.
+- No PR was merged, no production deployment or production data mutation was performed, no secret was changed, no paid service was activated, and no end-user message was sent.
