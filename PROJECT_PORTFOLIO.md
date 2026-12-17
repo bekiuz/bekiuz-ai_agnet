@@ -288,3 +288,60 @@ This dated snapshot was collected from the authenticated GitHub account on 2026-
 - Continue with per-repository branch pagination, latest commit SHAs, open PRs, and Actions runs for exact PR heads. Prioritize AI Workers, Nari AI, Zuxrash Android, Aqlli Ustoz, BiznesOS and AI Core Worker.
 - Do not infer CI success from an empty workflow-run response. Do not infer deployment health from a successful CI run.
 - No PR was merged, no production deployment or production data mutation was performed, no secret was changed, no paid service was activated, and no end-user message was sent.
+
+
+## Verified snapshot — 2026-12-17 (authenticated GitHub read)
+
+- Authenticated GitHub login: `bekiuz`.
+- Owner-filtered repository listing returned **53 repositories** (page size 100, offset 0). All listed repositories report default branch `main` and `archived=false`. This is repository metadata only; it does not prove all are active or canonical products.
+- Organization-scoped open-PR search returned **37 matching open PR results**. Search result count is not a count of active products; results include product and audit PRs.
+- Current search results (titles and URLs as returned):
+- [Improve Company responsive UI and visual polish](https://github.com/bekiuz/bekiuz-company/pull/6)
+- [Require whole-number stock quantities and add tests](https://github.com/bekiuz/BiznesOS/pull/1)
+- [Record verified 53-repository BEKIUZ inventory — 2026-12-11](https://github.com/bekiuz/bekiuz-ai_agnet/pull/10)
+- [Fix Telegram contact popup fallback](https://github.com/bekiuz/bekiuz-company/pull/5)
+- [Fix KunAI smoke test for arrow-function validator](https://github.com/bekiuz/KunAI/pull/2)
+- [Fix contact form popup-blocker fallback](https://github.com/bekiuz/bekiuz-company/pull/4)
+- [Restore validated JSON progress backup controls](https://github.com/bekiuz/CodeQuest-UZ/pull/2)
+- [Improve contact fallback and social metadata](https://github.com/bekiuz/bekiuz-company/pull/3)
+- [Record verified December 8 GitHub inventory and remaining audit scope](https://github.com/bekiuz/bekiuz-ai_agnet/pull/9)
+- [Record verified December 7 GitHub inventory and audit boundaries](https://github.com/bekiuz/bekiuz-ai_agnet/pull/8)
+- [Document CodeQuest backup regression and daily audit follow-up](https://github.com/bekiuz/bekiuz-ai_agnet/pull/7)
+- [Record verified December 4 GitHub inventory](https://github.com/bekiuz/bekiuz-ai_agnet/pull/6)
+- [Validate quiz progress storage and add regression CI](https://github.com/bekiuz/CodeQuest-UZ/pull/1)
+- [Add keyboard skip link for accessibility](https://github.com/bekiuz/bekiuz-company/pull/2)
+- [Sync active portfolio and batch GitHub scans](https://github.com/bekiuz/bekiuz-ai_agnet/pull/4)
+- [Add safe CSV exports for stock and sales reports](https://github.com/bekiuz/BiznesOS/pull/2)
+- [Add secure Telegram owner agent](https://github.com/bekiuz/bekiuz-ai_agnet/pull/5)
+- [Validate and normalize saved driving-game data](https://github.com/bekiuz/bekiuz.driving/pull/1)
+- [Test and preserve complete Aqlli Ustoz chat history](https://github.com/bekiuz/aqlli-ustoz/pull/1)
+- [Add chart upload safety tests and read-only CI](https://github.com/bekiuz/BEKIUZ-TRADE-AI/pull/1)
+- [Make OSM datapack exports idempotent on current main](https://github.com/bekiuz/BEKIUZ-UZBEKISTAN/pull/2)
+- [Restrict Dictator to explicit safe voice commands](https://github.com/bekiuz/BEKIUZ-DICTATOR/pull/1)
+- [Validate MiniIsh tasks and harden safe rendering](https://github.com/bekiuz/MiniIsh-2.0/pull/1)
+- [Add Worker API contract tests for Zuxrash AI](https://github.com/bekiuz/zuxrash_ai/pull/1)
+- [Prevent duplicate OSM build calls on repeated exports](https://github.com/bekiuz/BEKIUZ-UZBEKISTAN/pull/1)
+- [Clarify Worker integration and test facts-only fallback](https://github.com/bekiuz/BEKIUZ-Market-AI/pull/1)
+- [Clarify AI connection and test offline fallback](https://github.com/bekiuz/ClipForge/pull/1)
+- [Validate construction estimates and add regression tests](https://github.com/bekiuz/BEKIUZ-Usta/pull/1)
+- [Queue long speech text and add pause controls](https://github.com/bekiuz/OvozAI/pull/1)
+- [Verify Firebase ID token signatures before authorizing API access](https://github.com/bekiuz/nari_ai/pull/3)
+- [Clean up failed video uploads after analysis errors](https://github.com/bekiuz/bekiuz-dublab/pull/1)
+- [Harden Android APK workflow with read-only permissions](https://github.com/bekiuz/zuxrash-android-assistant/pull/1)
+- [Restrict Developer AI CORS and add endpoint regression tests](https://github.com/bekiuz/bekiuz-ai-workers/pull/1)
+- [Add local task backup export and import](https://github.com/bekiuz/KunAI/pull/1)
+- [Prepare Zuxrash AI for Android packaging](https://github.com/bekiuz/nari_ai/pull/1)
+- [Upgrade JJK Arena Pages deployment workflow](https://github.com/bekiuz/jjk-cursed-arena/pull/1)
+- [Improve AnimeLab drawing studio and prepare Android build](https://github.com/bekiuz/animelab/pull/1)
+- AI Manager portfolio branch file was read from `audit/verified-owner-inventory-2026-12-11`; it already contained dated snapshots through 2026-12-16. This new entry records today's read without claiming a merge to `main`.
+- KunAI PR #2 head `c477caecae29abd7a49e09a170fa749b591a95ed` has workflow run #7 completed with conclusion `success`: https://github.com/bekiuz/KunAI/actions/runs/49064070454.
+- BiznesOS PR #1 proposed head commit `7baf607355f6a49084a07c7816315260c3a29fe2` returned no pull_request workflow runs in the queried endpoint. No CI success is claimed for that commit.
+- Full branch enumeration, latest commit retrieval, PR diff review, and head-specific CI inspection are still incomplete across the 53 repositories. No source-level audit is claimed for projects not directly inspected today.
+- A GitHub PR search using a repository-qualified query first returned HTTP 422; the successful organization-scoped query above was used instead.
+- No merge, production deployment, production data mutation, secret change, paid-service activation, or end-user message was performed.
+
+### Next verification steps
+1. Enumerate branches with pagination and fetch latest commits for each requested canonical repository.
+2. Review open PR diffs and exact head-SHA Actions runs, prioritizing Company, BiznesOS, AI Workers, Nari AI, CodeQuest-UZ, Android Assistant and AI Manager.
+3. Select a source-backed, non-duplicated improvement per repository; run repository-local tests before opening or updating PRs.
+4. Resolve duplicate/canonical repository families before feature work: Nari, Zuxrash, Build, MiniIsh and JJK.
