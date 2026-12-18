@@ -345,3 +345,36 @@ This dated snapshot was collected from the authenticated GitHub account on 2026-
 2. Review open PR diffs and exact head-SHA Actions runs, prioritizing Company, BiznesOS, AI Workers, Nari AI, CodeQuest-UZ, Android Assistant and AI Manager.
 3. Select a source-backed, non-duplicated improvement per repository; run repository-local tests before opening or updating PRs.
 4. Resolve duplicate/canonical repository families before feature work: Nari, Zuxrash, Build, MiniIsh and JJK.
+
+
+## Verified snapshot — 2026-12-18 (authenticated GitHub read)
+
+- Authenticated owner-filtered repository listing returned **53 repositories** (page size 100, offset 0). Every returned repository reports default branch `main` and `archived=false`. This is metadata, not proof that every repository is an active product.
+- Organization-scoped open-PR search returned **37 matching open PR results**. Search results include audit and product PRs; this is not a project count.
+- AI Manager branch search returned 11 branches and no next cursor:
+  `audit/automation-followup-2026-12-05`,
+  `audit/github-inventory-2026-12-04`,
+  `audit/verified-github-2026-12-08`,
+  `audit/verified-inventory-2026-12-07`,
+  `audit/verified-owner-inventory-2026-12-11`,
+  `feat/automatic-telegram-bot-detection`,
+  `feat/manager-approval-center`,
+  `feat/telegram-bot-autodetect-verification`,
+  `feature/portfolio-sync-batched-scan-2026-11-26`,
+  `feature/telegram-owner-agent`,
+  `main`.
+- The portfolio branch file was read at blob `e1068c7a3d2aa13b320f21387790900492134a2a`; this entry is appended on the existing audit branch, not merged to `main`.
+- Exact head-SHA workflow checks:
+  - KunAI PR #2 head `c477caecae29abd7a49e09a170fa749b591a95ed`: run #7 completed `success`: https://github.com/bekiuz/KunAI/actions/runs/49064070454.
+  - Nari AI PR #3 head `f2bc00d1ac518a7228b2adac72c3cb66341093bd`: run #98 completed `success`: https://github.com/bekiuz/nari_ai/actions/runs/46103012704.
+  - AI Manager audit commit `cd08011a6d856ad9387c942cc2b80cfb3b1dc819`: no workflow runs returned for the queried `push` event. No CI success is claimed.
+- KunAI `main` smoke test file was read at blob `bd482188ada72d1f01986b3f3b0fad4c74a68ded`. Its current test suite checks Uzbek/mobile metadata, task controls, local persistence and backup UI, escaping, and backup size/schema validation. The previous PR #2 success is recorded against its own head SHA; this does not prove the current `main` branch has run the same workflow.
+- BEKIUZ Company README confirms a static single-file site with no backend/CRM persistence for its contact form. It warns not to put secret API keys in `index.html`; contact message preparation/copying is client-side. README blob: `19d083f627d7d55632340fbb6bd5133daa5b8009`.
+- Still incomplete: all 53 repositories' branch enumeration and latest commits, full diff review for all 37 PRs, head-specific CI for every PR, and local lint/build/regression execution across the portfolio. Do not claim all projects were code-modified today.
+- No merge, production deployment, production data mutation, secret change, paid-service activation, or end-user message was performed.
+
+### Next actions
+1. Enumerate branch pages and fetch latest commits for each canonical project repository.
+2. Review PR diffs and head-specific CI, prioritizing AI Manager, Company, BiznesOS, AI Workers, Nari AI, CodeQuest-UZ and Android Assistant.
+3. Resolve duplicate/canonical repository families before adding features.
+4. For each selected project, make one non-duplicated source-backed code improvement on an isolated branch, run its available tests, then open/update a Draft PR.
