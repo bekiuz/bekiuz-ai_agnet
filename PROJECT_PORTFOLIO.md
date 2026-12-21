@@ -91,3 +91,23 @@ Feature/status documentation was updated in these repositories without changing 
 ### Verification boundary
 
 The documentation commits are complete. A successful Pages workflow is evidence that the workflow completed, not a full browser QA of every feature. The two blocked Pages workflows and the JJK deployment issue remain open; no production secrets, data or deployment settings were changed during this audit.
+
+
+## Verified daily audit — 2026-12-21
+
+### GitHub inventory
+- Authenticated owner: `bekiuz`.
+- Repositories visible under the owner filter: **53**; all 53 returned `archived=false` and default branch `main`.
+- Open pull requests returned by the owner-scoped GitHub search: **41**. This is a search result count, not a complete code review of every PR.
+- Additional repositories visible beyond the named active-product list include the Selecon TV family, `modern-academy-bot`, `naricham`, `naricham-backend`, `zuxrash_bot`, `open.jarvis`, `BEKIUZ-UZBEKISTAN`, `BEKIUZ-LoveStory`, `bekiuz-penguin-love-museum`, `oqila-love-story`, and `BEKIUZ-AI-Media-Manager`. Their product/maintenance status must be confirmed before treating them as active.
+
+### Verified changes and current review items
+- **BEKIUZ Company**: PR [#9](https://github.com/bekiuz/bekiuz-company/pull/9), branch `daily/company-mobile-contact-polish-20261221`, head `c1bcd32904fab02b7ef7b624188d6ca22dba48d1`. It changes `index.html` with mobile layout refinements, focus/touch improvements, reduced-motion handling, and a truthful Telegram popup-blocked fallback. PR is open, draft, and GitHub reports mergeable. No workflow run was returned for the short SHA query; use the full head SHA for a definitive CI lookup. Browser/device testing remains outstanding.
+- **BEKIUZ Company**: PR [#8](https://github.com/bekiuz/bekiuz-company/pull/8) adds contact-form accessibility/autofill improvements. PR [#9] is a newer mobile/contact polish change; compare overlap before further edits.
+- **BEKIUZ AI Manager**: PR [#11](https://github.com/bekiuz/bekiuz-ai_agnet/pull/11) remains an open portfolio-audit PR. The portfolio file on `main` had audit date 2026-11-25 when fetched on 2026-12-21; this section records the newer verified inventory without changing `main`.
+- **Other open PRs**: 41 results were returned in the owner-scoped search. They include existing work in BiznesOS, KunAI, CodeQuest-UZ, Nari AI, AI Workers, Android Assistant, JJK Cursed Arena, AnimeLab, Usta, Market AI, ClipForge, OvozAI, DubLab, Dictator, and other repositories. Do not assume these PRs are passing or ready to merge without checking each head commit and workflow.
+
+### Audit boundaries
+- The repository inventory and open-PR search were refreshed. Branch lists were fully retrieved for `bekiuz-company` (17 branches including `main`) and `bekiuz-ai_agnet` (12 branches including `main`); the other 51 repositories still require branch-by-branch verification.
+- The latest Company main commit returned by commit search is `a41a9f1419829fd8c3ea79194bc58ce44f184331` (2026-12-20).
+- No production deploy, PR merge, database change, secret change, paid service activation, or user-facing message was performed.
