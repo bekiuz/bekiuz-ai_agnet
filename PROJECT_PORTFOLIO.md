@@ -156,3 +156,91 @@ The documentation commits are complete. A successful Pages workflow is evidence 
 - Complete branch enumeration was performed for `aqlli-ustoz` in this run; the full branch lists for all 53 repositories have not been collected.
 - No new application-code commit, regression test, lint, build, or local test run was performed in this audit.
 - No PR was merged; no production deploy, database/data mutation, secret change, paid-service activation, or real-user message was performed.
+
+
+## Verified daily audit — 2026-12-24
+
+### Owner-scoped inventory
+- Authenticated owner filter: `bekiuz`.
+- Repository listing returned **53** repositories; each returned `archived=false` and default branch `main`.
+- Owner-scoped open-PR search returned **43** results. This is a search result count, not a full review of every PR.
+- All 29 named priority repositories were queried for branch names and most recent commit search results. The commit hashes below are abbreviated; the branch count includes `main`.
+
+| Repository | Branch count | Latest commit (short SHA) |
+|---|---:|---|
+| `bekiuz-ai_agnet` | 12 | `aee9de9` |
+| `bekiuz-ai-workers` | 2 | `fa97560` |
+| `bekiuz-ai` | 3 | `316c49c` |
+| `bekiuz-nexus` | 1 | `62ffc9f` |
+| `nari_ai` | 4 | `c046a03` |
+| `zuxrash_ai` | 2 | `3d41b70` |
+| `zuxrash-android-assistant` | 2 | `7d1a789` |
+| `bekiuz-company` | 18 | `09af46f` |
+| `BEKIUZ_BUILD` | 1 | `cf91e47` |
+| `BEKIUZ-Usta` | 3 | `b62f0d8` |
+| `BEKIUZ-Market-AI` | 2 | `66da827` |
+| `BiznesOS` | 3 | `1d61955` |
+| `MiniIsh-2.0` | 2 | `bb4cfa6` |
+| `odina-chocolate-universe` | 1 | `e0106f0` |
+| `odiy-ai` | 1 | `34293f8` |
+| `aqlli-ustoz` | 3 | `4121b48` |
+| `CodeQuest-UZ` | 3 | `dd6370e` |
+| `BEKIUZ-TRADE-AI` | 2 | `1273fd3` |
+| `ClipForge` | 2 | `0b0f69a` |
+| `OvozAI` | 2 | `5f62163` |
+| `jjk-cursed-arena` | 2 | `c5d035e` |
+| `bekiuz.driving` | 2 | `668fc6d` |
+| `uzb-royale` | 1 | `4ad3339` |
+| `animelab` | 2 | `0cb75fd` |
+| `bekiuz-dublab` | 2 | `aca8ed5` |
+| `bekiuz-music-bot` | 1 | `611152d` |
+| `heiyin-tv-dublaj-studio` | 1 | `fd809c4` |
+| `BEKIUZ-DICTATOR` | 2 | `a76fbe7` |
+| `KunAI` | 3 | `521ef64` |
+
+### Branch inventory snapshot
+- `bekiuz-ai_agnet`: audit/daily-verified-2026-12-19; audit/github-inventory-2026-12-04; audit/verified-inventory-2026-12-21; feat/automatic-telegram-bot-detection; feat/manager-approval-center; feature/telegram-owner-agent; main (+ others)
+- `bekiuz-ai-workers`: main; security/strict-cors-tests-2026-11-27
+- `bekiuz-ai`: huggingface-space; main; zuxrash-ai
+- `bekiuz-nexus`: main
+- `nari_ai`: apk-ready; main; security/firebase-id-token-verification-2026-11-27; verify-nari-apk-build
+- `zuxrash_ai`: main; test/worker-api-contract-2026-11-30
+- `zuxrash-android-assistant`: main; security/read-only-apk-ci-2026-11-28
+- `bekiuz-company`: main; ai-agent-foundation; audit/accessibility-skip-link-2026-12-03; daily/* (15 branches total); sales/new-year-offer-2026-12-23
+- `BEKIUZ_BUILD`: main
+- `BEKIUZ-Usta`: automation/validation-tests-2026-11-29; feature/include-project-name-in-share; main
+- `BEKIUZ-Market-AI`: automation/ai-status-copy-2026-11-29; main
+- `BiznesOS`: automation/inventory-tests-2026-11-29; feature/csv-reports-2026-12-02; main
+- `MiniIsh-2.0`: fix/task-validation-and-safe-render-2026-11-30; main
+- `odina-chocolate-universe`: main
+- `odiy-ai`: main
+- `aqlli-ustoz`: ci/history-limits-2026-12-01; daily/aqlli-ustoz-bounded-chat-memory-20261223; main
+- `CodeQuest-UZ`: feat/progress-storage-validation-2026-12-01; fix/progress-json-backup-2026-12-06; main
+- `BEKIUZ-TRADE-AI`: ci/trade-ai-regression-2026-12-01; main
+- `ClipForge`: automation/ai-status-copy-2026-11-29; main
+- `OvozAI`: automation/long-text-speech-2026-11-29; main
+- `jjk-cursed-arena`: fix/pages-actions-v5-2026-11-26; main
+- `bekiuz.driving`: fix/local-save-validation-2026-12-02; main
+- `uzb-royale`: main
+- `animelab`: animelab-drawing-studio-v2; main
+- `bekiuz-dublab`: fix/cleanup-failed-video-uploads-2026-11-28; main
+- `bekiuz-music-bot`: main
+- `heiyin-tv-dublaj-studio`: main
+- `BEKIUZ-DICTATOR`: automation/strict-command-router-2026-12-01; main
+- `KunAI`: feature/kunai-backup-2026-11-25; fix/kunai-smoke-schema-check-2026-12-13; main
+
+### Current PR and CI checks
+- **AI Manager PR #12** remains open, draft, and mergeable. Its current head is `6ccd64117cea97b3a334cf9937b4267f13e23899`. The exact-head workflow `BEKIUZ AI Manager checks`, run **51236402447**, completed **success**.
+- **Company PR #9** remains open, draft, and mergeable. Current head: `6a2aef9a2d399e73221433907aa7ea4af750851f`. No pull-request workflow run or commit status was returned for this exact head; browser/mobile QA remains outstanding.
+- **Aqlli Ustoz PR #2** remains open, draft, and mergeable. Current head: `5a1efe8c58a2c8e1c01d77703bdee9adc242e85d`. No pull-request workflow run or commit status was returned for this exact head; runtime tests and live Telegram verification remain outstanding.
+- Current owner-scoped open-PR results include Company #9, Aqlli Ustoz #2, AI Manager #12, Company #8, AI Manager #11 and #10, Company #7/#6/#5/#4/#3/#2, BiznesOS #1/#2, KunAI #1/#2, CodeQuest #1/#2, Nari AI #1/#3, AI Workers #1, Android Assistant #1, JJK Arena #1, plus the other results in the owner search.
+
+### Verification boundaries
+- Repository listing and owner-scoped PR search completed. Branch searches completed for all 29 named priority repositories; only branch names were requested, not full branch commit metadata.
+- Latest-commit search completed for each of the 29 named priority repositories; it is a repository-scoped GitHub commit search, not a full commit-history audit.
+- Exact-head workflow/status checks in this run were performed for AI Manager PR #12, Company PR #9 and Aqlli Ustoz PR #2 only.
+- No application-code changes, local regression tests, lint, or build were performed in this run. No local runner or device/browser test environment was available through the GitHub connector.
+- Additional account repositories include the Selecon TV family, `naricham`, `naricham-backend`, `zuxrash_bot`, `open.jarvis`, `BEKIUZ-UZBEKISTAN`, `BEKIUZ-LoveStory`, `bekiuz-penguin-love-museum`, `oqila-love-story`, and `BEKIUZ-AI-Media-Manager`; active-product status for these extras is not established by repository presence alone.
+
+### Safety
+- No PR was merged; no production deployment, database/data mutation, secret change, paid-service activation, or real-user message was performed.
