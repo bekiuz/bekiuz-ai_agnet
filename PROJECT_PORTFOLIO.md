@@ -91,3 +91,206 @@ Feature/status documentation was updated in these repositories without changing 
 ### Verification boundary
 
 The documentation commits are complete. A successful Pages workflow is evidence that the workflow completed, not a full browser QA of every feature. The two blocked Pages workflows and the JJK deployment issue remain open; no production secrets, data or deployment settings were changed during this audit.
+
+
+## Verified daily audit — 2026-12-21
+
+### GitHub inventory
+- Authenticated owner: `bekiuz`.
+- Repositories visible under the owner filter: **53**; all 53 returned `archived=false` and default branch `main`.
+- Open pull requests returned by the owner-scoped GitHub search: **41**. This is a search result count, not a complete code review of every PR.
+- Additional repositories visible beyond the named active-product list include the Selecon TV family, `modern-academy-bot`, `naricham`, `naricham-backend`, `zuxrash_bot`, `open.jarvis`, `BEKIUZ-UZBEKISTAN`, `BEKIUZ-LoveStory`, `bekiuz-penguin-love-museum`, `oqila-love-story`, and `BEKIUZ-AI-Media-Manager`. Their product/maintenance status must be confirmed before treating them as active.
+
+### Verified changes and current review items
+- **BEKIUZ Company**: PR [#9](https://github.com/bekiuz/bekiuz-company/pull/9), branch `daily/company-mobile-contact-polish-20261221`, head `c1bcd32904fab02b7ef7b624188d6ca22dba48d1`. It changes `index.html` with mobile layout refinements, focus/touch improvements, reduced-motion handling, and a truthful Telegram popup-blocked fallback. PR is open, draft, and GitHub reports mergeable. No workflow run was returned for the short SHA query; use the full head SHA for a definitive CI lookup. Browser/device testing remains outstanding.
+- **BEKIUZ Company**: PR [#8](https://github.com/bekiuz/bekiuz-company/pull/8) adds contact-form accessibility/autofill improvements. PR [#9] is a newer mobile/contact polish change; compare overlap before further edits.
+- **BEKIUZ AI Manager**: PR [#11](https://github.com/bekiuz/bekiuz-ai_agnet/pull/11) remains an open portfolio-audit PR. The portfolio file on `main` had audit date 2026-11-25 when fetched on 2026-12-21; this section records the newer verified inventory without changing `main`.
+- **Other open PRs**: 41 results were returned in the owner-scoped search. They include existing work in BiznesOS, KunAI, CodeQuest-UZ, Nari AI, AI Workers, Android Assistant, JJK Cursed Arena, AnimeLab, Usta, Market AI, ClipForge, OvozAI, DubLab, Dictator, and other repositories. Do not assume these PRs are passing or ready to merge without checking each head commit and workflow.
+
+### Audit boundaries
+- The repository inventory and open-PR search were refreshed. Branch lists were fully retrieved for `bekiuz-company` (17 branches including `main`) and `bekiuz-ai_agnet` (12 branches including `main`); the other 51 repositories still require branch-by-branch verification.
+- The latest Company main commit returned by commit search is `a41a9f1419829fd8c3ea79194bc58ce44f184331` (2026-12-20).
+- No production deploy, PR merge, database change, secret change, paid service activation, or user-facing message was performed.
+
+
+## Verified daily audit — 2026-12-22
+
+### Owner-scoped inventory
+- Authenticated GitHub owner: `bekiuz`.
+- Repository list returned **53** repositories; all 53 were non-archived and used default branch `main`.
+- Owner-scoped open-PR search returned **42** results. This is a search result count, not evidence that all 42 PRs were individually reviewed.
+- The current product map has 28 priority rows above; additional repositories listed under maintenance/legacy still need owner confirmation before being treated as active products.
+
+### Verified PR-head CI
+- **BEKIUZ AI Manager PR #12** — head `573e291e770a3f0b5a8d2f1c771802ae1cf6df08`; workflow `BEKIUZ AI Manager checks`, run **50722363584**, completed **success**.
+- **BEKIUZ AI Workers PR #1** — head `6377140128c6b87443d738f9dffa57ffc10b6bbb`; workflow `Developer AI Worker checks`, run **45935945501**, completed **success**.
+- **Nari AI PR #3** — head `f2bc00d1ac518a7228b2adac72c3cb66341093bd`; workflow `Nari AI CI`, run **46103012704**, completed **success**.
+- **Zuxrash Android Assistant PR #1** — head `88148a3d5c47ba2163b91360cbd7e7133ec914de`; workflow `Build Zuxrash AI APK`, run **46102345653**, completed **success**. This confirms the CI APK build, not physical-device QA.
+- **BEKIUZ Company PR #9** — head `c1bcd32904fab02b7ef7b624188d6ca22dba48d1`; no pull-request workflow run was returned for this exact head. Browser/mobile QA remains unverified.
+- **BiznesOS PR #1** — head `7baf607355f6a49084a07c7816315260c3a29fe2`; no pull-request workflow run was returned, and GitHub currently reports the PR as not mergeable. Inspect its base/head conflict before further changes.
+
+### Review coverage and limitations
+- PR metadata and diffs were inspected for AI Manager #12, Company #9, AI Workers #1, Nari AI #3, BiznesOS #1, and Android Assistant #1.
+- Branch inventory is not complete across all 53 repositories. The earlier verified branch snapshots for Company and AI Manager remain the only complete branch enumerations recorded here.
+- No application-code changes were made in this audit run. No local test runner or device/browser test environment was used.
+- Do not treat open PRs as passed or merge-ready based only on their descriptions. Check exact head SHA workflow runs and current mergeability before review.
+
+### Safety
+- No PR was merged; no production deploy, database/data mutation, secret change, paid-service activation, or real-user message was performed.
+
+
+## Verified daily audit — 2026-12-23
+
+### Owner-scoped GitHub inventory
+- Authenticated owner filter: `bekiuz`.
+- Repository list returned **53** repositories; all returned repositories are non-archived and use default branch `main`.
+- Owner-scoped open pull-request search returned **43** results. This is a search result count, not a full review of every PR.
+- Newly visible active work: **Aqlli Ustoz PR #2**, [Bound in-memory chat history to prevent unbounded growth](https://github.com/bekiuz/aqlli-ustoz/pull/2), created 2026-12-23. It introduces a 2,000-history LRU cap and removes empty user histories on `/start` and `/clear`. The PR description says runtime tests and live Telegram verification remain pending; no live bot check was performed.
+- Aqlli Ustoz branches returned: `main`, `ci/history-limits-2026-12-01`, and `daily/aqlli-ustoz-bounded-chat-memory-20261223`.
+
+### Newly verified repository coverage
+- The owner-filtered repository list includes all named priority repositories and additional repositories such as the Selecon TV family, `naricham`, `naricham-backend`, `zuxrash_bot`, `open.jarvis`, `BEKIUZ-UZBEKISTAN`, `BEKIUZ-LoveStory`, `bekiuz-penguin-love-museum`, `oqila-love-story`, and `BEKIUZ-AI-Media-Manager`.
+- The current inventory does not by itself prove that every repository is an active product. Keep maintenance/legacy classification until product status is verified.
+
+### Audit boundaries
+- Complete branch enumeration was performed for `aqlli-ustoz` in this run; the full branch lists for all 53 repositories have not been collected.
+- No new application-code commit, regression test, lint, build, or local test run was performed in this audit.
+- No PR was merged; no production deploy, database/data mutation, secret change, paid-service activation, or real-user message was performed.
+
+
+## Verified daily audit — 2026-12-24
+
+### Owner-scoped inventory
+- Authenticated owner filter: `bekiuz`.
+- Repository listing returned **53** repositories; each returned `archived=false` and default branch `main`.
+- Owner-scoped open-PR search returned **43** results. This is a search result count, not a full review of every PR.
+- All 29 named priority repositories were queried for branch names and most recent commit search results. The commit hashes below are abbreviated; the branch count includes `main`.
+
+| Repository | Branch count | Latest commit (short SHA) |
+|---|---:|---|
+| `bekiuz-ai_agnet` | 12 | `aee9de9` |
+| `bekiuz-ai-workers` | 2 | `fa97560` |
+| `bekiuz-ai` | 3 | `316c49c` |
+| `bekiuz-nexus` | 1 | `62ffc9f` |
+| `nari_ai` | 4 | `c046a03` |
+| `zuxrash_ai` | 2 | `3d41b70` |
+| `zuxrash-android-assistant` | 2 | `7d1a789` |
+| `bekiuz-company` | 18 | `09af46f` |
+| `BEKIUZ_BUILD` | 1 | `cf91e47` |
+| `BEKIUZ-Usta` | 3 | `b62f0d8` |
+| `BEKIUZ-Market-AI` | 2 | `66da827` |
+| `BiznesOS` | 3 | `1d61955` |
+| `MiniIsh-2.0` | 2 | `bb4cfa6` |
+| `odina-chocolate-universe` | 1 | `e0106f0` |
+| `odiy-ai` | 1 | `34293f8` |
+| `aqlli-ustoz` | 3 | `4121b48` |
+| `CodeQuest-UZ` | 3 | `dd6370e` |
+| `BEKIUZ-TRADE-AI` | 2 | `1273fd3` |
+| `ClipForge` | 2 | `0b0f69a` |
+| `OvozAI` | 2 | `5f62163` |
+| `jjk-cursed-arena` | 2 | `c5d035e` |
+| `bekiuz.driving` | 2 | `668fc6d` |
+| `uzb-royale` | 1 | `4ad3339` |
+| `animelab` | 2 | `0cb75fd` |
+| `bekiuz-dublab` | 2 | `aca8ed5` |
+| `bekiuz-music-bot` | 1 | `611152d` |
+| `heiyin-tv-dublaj-studio` | 1 | `fd809c4` |
+| `BEKIUZ-DICTATOR` | 2 | `a76fbe7` |
+| `KunAI` | 3 | `521ef64` |
+
+### Branch inventory snapshot
+- `bekiuz-ai_agnet`: audit/daily-verified-2026-12-19; audit/github-inventory-2026-12-04; audit/verified-inventory-2026-12-21; feat/automatic-telegram-bot-detection; feat/manager-approval-center; feature/telegram-owner-agent; main (+ others)
+- `bekiuz-ai-workers`: main; security/strict-cors-tests-2026-11-27
+- `bekiuz-ai`: huggingface-space; main; zuxrash-ai
+- `bekiuz-nexus`: main
+- `nari_ai`: apk-ready; main; security/firebase-id-token-verification-2026-11-27; verify-nari-apk-build
+- `zuxrash_ai`: main; test/worker-api-contract-2026-11-30
+- `zuxrash-android-assistant`: main; security/read-only-apk-ci-2026-11-28
+- `bekiuz-company`: main; ai-agent-foundation; audit/accessibility-skip-link-2026-12-03; daily/* (15 branches total); sales/new-year-offer-2026-12-23
+- `BEKIUZ_BUILD`: main
+- `BEKIUZ-Usta`: automation/validation-tests-2026-11-29; feature/include-project-name-in-share; main
+- `BEKIUZ-Market-AI`: automation/ai-status-copy-2026-11-29; main
+- `BiznesOS`: automation/inventory-tests-2026-11-29; feature/csv-reports-2026-12-02; main
+- `MiniIsh-2.0`: fix/task-validation-and-safe-render-2026-11-30; main
+- `odina-chocolate-universe`: main
+- `odiy-ai`: main
+- `aqlli-ustoz`: ci/history-limits-2026-12-01; daily/aqlli-ustoz-bounded-chat-memory-20261223; main
+- `CodeQuest-UZ`: feat/progress-storage-validation-2026-12-01; fix/progress-json-backup-2026-12-06; main
+- `BEKIUZ-TRADE-AI`: ci/trade-ai-regression-2026-12-01; main
+- `ClipForge`: automation/ai-status-copy-2026-11-29; main
+- `OvozAI`: automation/long-text-speech-2026-11-29; main
+- `jjk-cursed-arena`: fix/pages-actions-v5-2026-11-26; main
+- `bekiuz.driving`: fix/local-save-validation-2026-12-02; main
+- `uzb-royale`: main
+- `animelab`: animelab-drawing-studio-v2; main
+- `bekiuz-dublab`: fix/cleanup-failed-video-uploads-2026-11-28; main
+- `bekiuz-music-bot`: main
+- `heiyin-tv-dublaj-studio`: main
+- `BEKIUZ-DICTATOR`: automation/strict-command-router-2026-12-01; main
+- `KunAI`: feature/kunai-backup-2026-11-25; fix/kunai-smoke-schema-check-2026-12-13; main
+
+### Current PR and CI checks
+- **AI Manager PR #12** remains open, draft, and mergeable. Its current head is `6ccd64117cea97b3a334cf9937b4267f13e23899`. The exact-head workflow `BEKIUZ AI Manager checks`, run **51236402447**, completed **success**.
+- **Company PR #9** remains open, draft, and mergeable. Current head: `6a2aef9a2d399e73221433907aa7ea4af750851f`. No pull-request workflow run or commit status was returned for this exact head; browser/mobile QA remains outstanding.
+- **Aqlli Ustoz PR #2** remains open, draft, and mergeable. Current head: `5a1efe8c58a2c8e1c01d77703bdee9adc242e85d`. No pull-request workflow run or commit status was returned for this exact head; runtime tests and live Telegram verification remain outstanding.
+- Current owner-scoped open-PR results include Company #9, Aqlli Ustoz #2, AI Manager #12, Company #8, AI Manager #11 and #10, Company #7/#6/#5/#4/#3/#2, BiznesOS #1/#2, KunAI #1/#2, CodeQuest #1/#2, Nari AI #1/#3, AI Workers #1, Android Assistant #1, JJK Arena #1, plus the other results in the owner search.
+
+### Verification boundaries
+- Repository listing and owner-scoped PR search completed. Branch searches completed for all 29 named priority repositories; only branch names were requested, not full branch commit metadata.
+- Latest-commit search completed for each of the 29 named priority repositories; it is a repository-scoped GitHub commit search, not a full commit-history audit.
+- Exact-head workflow/status checks in this run were performed for AI Manager PR #12, Company PR #9 and Aqlli Ustoz PR #2 only.
+- No application-code changes, local regression tests, lint, or build were performed in this run. No local runner or device/browser test environment was available through the GitHub connector.
+- Additional account repositories include the Selecon TV family, `naricham`, `naricham-backend`, `zuxrash_bot`, `open.jarvis`, `BEKIUZ-UZBEKISTAN`, `BEKIUZ-LoveStory`, `bekiuz-penguin-love-museum`, `oqila-love-story`, and `BEKIUZ-AI-Media-Manager`; active-product status for these extras is not established by repository presence alone.
+
+### Safety
+- No PR was merged; no production deployment, database/data mutation, secret change, paid-service activation, or real-user message was performed.
+
+
+## Verified daily audit — 2026-12-25
+
+### Fresh GitHub inventory
+- Authenticated owner filter: `bekiuz`.
+- Repository listing returned **53** repositories, each with `archived=false` and default branch `main`.
+- Owner-scoped open-PR search returned **46** results. This is a search result count; it is not a full review of all PR diffs.
+- Newly surfaced open work since the previous inventory includes:
+  - **BEKIUZ Usta PR #1** — Validate construction estimates and add regression tests.
+  - **BEKIUZ Usta PR #2** — Protect saved-estimate CSV exports from spreadsheet formulas.
+  - **BEKIUZ Company PR #10** — Add scoped starter website offer and sales checklist.
+  - **BEKIUZ Company PR #11** — Improve Company contact reliability and form accessibility.
+- Other current open items include Aqlli Ustoz #2, AI Manager #12, Company #8/#9, BiznesOS #1/#2, AI Workers #1, Nari AI #3, Android Assistant #1, KunAI #1/#2, CodeQuest #1/#2, and the other owner-search results.
+
+### Fresh branch and commit checks
+- **BEKIUZ Usta** branch search returned four branches: `automation/validation-tests-2026-11-29`, `feature/csv-export-safety`, `feature/include-project-name-in-share`, and `main`.
+- **BEKIUZ Usta** latest repository commit returned by commit search: `b62f0d8f3b55344520e702093b4fce1330494c77`, dated 2026-12-23, message: “Add CSV export for saved house estimates”.
+- **BEKIUZ Usta** push workflow for that exact commit: run **51250383391**, “Deploy static site to GitHub Pages”, completed **success**. This is a Pages workflow result, not full browser QA. Combined commit status endpoint returned no status entries.
+- **BEKIUZ Company** branch search returned 21 branches, including `main`, the contact/accessibility branches, `daily/company-contact-ux-reliability-20261225`, and `feature/dec24-starter-offer`.
+- Full branch and latest-commit refresh for the other 27 priority repositories was not completed in this run; do not reuse the 2026-12-24 snapshots as if they were checked today.
+
+### Work completed and boundaries
+- No application-code file was changed in this run.
+- No regression test, lint, or local build was executed. The GitHub connector did not provide a local runtime or browser/device test environment.
+- The current AI Manager PR #12 branch has an audit record through 2026-12-24; this 2026-12-25 entry was prepared for that existing review branch, but no new commit is claimed until GitHub confirms the write.
+- No PR was merged; no production deploy, database/data mutation, secret change, paid-service activation, or real-user message was performed.
+
+
+## Verified daily audit — 2026-12-26
+
+### Owner-scoped GitHub inventory
+- GitHub owner search returned **53 repositories** for `bekiuz`; all returned repositories are non-archived and use default branch `main`.
+- Owner-scoped open-PR search returned **49 results**. This is a search result count, not a complete review of every PR.
+- Additional newly active work surfaced today:
+  - `bekiuz-company` PR [#12](https://github.com/bekiuz/bekiuz-company/pull/12), **Add branded responsive 404 page**, opened 2026-12-26. Draft, open, GitHub reports mergeable. Head `27c0a1a5bbcb70e5da9ec8297a77fdeb0928fd60`. The PR description reports standalone HTML/CSS and relative-link review; no exact-head workflow run was verified.
+  - `BEKIUZ-UZBEKISTAN` PR [#3](https://github.com/bekiuz/BEKIUZ-UZBEKISTAN/pull/3), **Fix Minecraft city-life villager NBT generation**, opened 2026-12-26. Draft, open, mergeable. Head `433accac3edf45faa0216b531394da2d64c2d410`. GitHub Actions runs **51873037418** and **51873027851** both completed successfully on this head.
+  - `BEKIUZ-Usta` PR [#3](https://github.com/bekiuz/BEKIUZ-Usta/pull/3), **protect CSV project names from spreadsheet formulas**, opened 2026-12-25. Draft, open, mergeable. Head `0d495ae78a47d92ad7323b99457e2c7b261d7c62`. The commit-status endpoint returned no statuses; no CI pass is claimed.
+- The owner-scoped open-PR result set also includes prior work across Company, Usta, AI Manager, Aqlli Ustoz, BiznesOS, KunAI, CodeQuest, Nari AI, AI Workers, Android Assistant, JJK Arena, OvozAI, DubLab and other repositories.
+
+### Exact-head workflow verification
+- **BEKIUZ AI Manager PR #12** — head `eb6077cee79988050b27a8aad347d62b270a6061`; workflow run **51720500743** completed **success** on 2026-12-25.
+- **BEKIUZ Company main** — workflow run **51724005880** completed **success** on main commit `bafe71572e875f4c550f32e59fc5062efee0a6cd`. This is not PR #12's head; do not treat it as PR #12 CI.
+- **BEKIUZ-Usta main** — workflow run **51250383391** completed **success** on main commit `b62f0d8f3b55344520e702093b4fce1330494c77`. This does not verify PR #3.
+- **BEKIUZ-UZBEKISTAN PR #3** — workflow runs **51873037418** and **51873027851** completed **success** on its exact head.
+
+### Verification boundaries
+- The repository inventory and open-PR search were refreshed. A complete branch enumeration and latest-commit audit for all 28 named active product repositories was not completed in this run.
+- No application-code changes, local regression tests, lint, or local builds were performed in this run.
+- PR #12 on AI Manager remains open and draft; this audit updates its existing branch only. No PR was merged, no production deploy or database/data mutation occurred, no secrets changed, no paid service was activated, and no real-user message was sent.
