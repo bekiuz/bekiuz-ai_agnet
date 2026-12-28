@@ -327,3 +327,36 @@ The documentation commits are complete. A successful Pages workflow is evidence 
 
 ### Safety
 - No PR was merged; no production deployment, database/data mutation, secret change, paid-service activation, or real-user message was performed.
+
+
+## Verified daily audit — 2026-12-28
+
+### Fresh authenticated GitHub inventory
+- Owner-filtered repository listing returned **53 repositories**; all returned repositories are non-archived and use default branch `main`.
+- Owner-scoped open-PR search returned **53 results**. This is a search-result count, not a complete review of every PR.
+- Newly surfaced open work on 2026-12-28:
+  - **BEKIUZ-Usta PR [#5](https://github.com/bekiuz/BEKIUZ-Usta/pull/5)** — `fix: combine safe CSV export encoding and formula protection`, head `b0c96df6da6db21f879b92c72493050b1ff21790`. It consolidates the overlapping CSV fixes from PRs #3 and #4. Diff inspected: trims leading whitespace for formula detection, prefixes potentially active values with an apostrophe, preserves CSV quoting, uses a UTF-8 BOM and CRLF row separators. PR description reports 8 focused serializer assertions passed; browser download and Excel/LibreOffice import remain unverified.
+  - **Aqlli Ustoz PR [#3](https://github.com/bekiuz/aqlli-ustoz/pull/3)** — `docs: clarify Python bot and Cloudflare Worker runtimes`, head `a40ebbfa5803ac31e69310e14aafd9af7ca74881`. Diff inspected. It documents the distinct Python bot and Cloudflare Worker runtimes, KV key families, Mini App validation boundary, and limitations of the in-memory Python cache. Documentation only; no live Telegram or production test.
+  - **BEKIUZ Company PR [#13](https://github.com/bekiuz/bekiuz-company/pull/13)** — `Improve social sharing previews for Company website`, head `8d0255971569f68566212154e8117a24384b368a`. Diff inspected: adds canonical Open Graph URL and Twitter summary metadata. Browser/social-preview validation remains outstanding.
+- Existing AI Manager PR [#12](https://github.com/bekiuz/bekiuz-ai_agnet/pull/12) remains open, draft and mergeable; current head recorded by PR metadata is `c1cddafb59014737646e8626540c394aae44511f`.
+
+### Branch and commit coverage
+- Branch searches were refreshed for five priority repositories: `BEKIUZ-Usta` (7 names returned), `aqlli-ustoz` (4), `bekiuz-company` (23), `bekiuz-ai_agnet` (13), and `zuxrash-android-assistant` (2).
+- The branch search responses for these repositories included non-null pagination cursors; these are first-page snapshots, not exhaustive branch enumerations.
+- The other 24 named priority repositories were not branch-refreshed in this run. Their previous branch counts/commit SHAs must not be presented as today's verified data.
+
+### Exact-head workflow evidence
+- **AI Manager PR #12** head `c1cddafb59014737646e8626540c394aae44511f`: workflow run **52052651085**, `BEKIUZ AI Manager checks`, completed **success**. This is the exact head currently recorded for PR #12.
+- **BEKIUZ-Usta PR #5** head `b0c96df6da6db21f879b92c72493050b1ff21790`: no pull-request workflow runs returned.
+- **Aqlli Ustoz PR #3** head `a40ebbfa5803ac31e69310e14aafd9af7ca74881`: no pull-request workflow runs returned.
+- **BEKIUZ Company PR #13** head `8d0255971569f68566212154e8117a24384b368a`: no pull-request workflow runs returned.
+- Empty workflow-run results are not CI passes. No local lint, build, browser, device, or live-service tests were run in this session.
+
+### Work completed and boundaries
+- Inspected diffs for Usta #5, Aqlli Ustoz #3, Company #13 and AI Manager #12.
+- Updated this portfolio audit on the existing AI Manager PR branch; no application-code changes are claimed.
+- The 53 repository and 53 open-PR counts are current search/list results only. A full per-PR review and exhaustive branch/latest-commit audit across all 29 priority products remain incomplete.
+- Additional account repositories remain classified as maintenance/legacy until their active-product status is confirmed.
+
+### Safety
+- No PR was merged; no production deploy, database/data mutation, secret/API-key change, paid-service activation, or real-user message was performed.
