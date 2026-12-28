@@ -360,3 +360,44 @@ The documentation commits are complete. A successful Pages workflow is evidence 
 
 ### Safety
 - No PR was merged; no production deploy, database/data mutation, secret/API-key change, paid-service activation, or real-user message was performed.
+
+
+### Expanded 29-project branch and latest-commit snapshot — 2026-12-28
+Branch search returned the following first-page branch names for all 29 named priority repositories. Search responses included non-null cursors, so pagination is not claimed complete. Latest-commit search returned the listed default-branch commit SHA/message; dates were not surfaced in the compact result and are intentionally omitted.
+
+| Repository | Branch names returned (first page) | Latest commit SHA | Latest commit message |
+|---|---|---|---|
+| `bekiuz-ai_agnet` | 13: audit branches, feat branches, feature branch, main | `aee9de9` | Automatically detect and group Telegram bot projects |
+| `bekiuz-ai-workers` | 2: main, security/strict-cors-tests-2026-11-27 | `fa97560` | Fix Developer AI source scan syntax |
+| `bekiuz-ai` | 3: huggingface-space, main, zuxrash-ai | `316c49c` | Fix ODIY prompt syntax |
+| `bekiuz-nexus` | 1: main | `62ffc9f` | Keep prompt labels from bleeding into generated copy |
+| `nari_ai` | 4: apk-ready, main, security/firebase-id-token-verification-2026-11-27, verify-nari-apk-build | `c046a03` | Remove misplaced test file from main |
+| `zuxrash_ai` | 2: main, test/worker-api-contract-2026-11-30 | `3d41b70` | Fix Cloudflare secret expressions in deploy workflow |
+| `zuxrash-android-assistant` | 2: main, security/read-only-apk-ci-2026-11-28 | `7d1a789` | Correct documentation for offline Vosk wake-word recognition |
+| `bekiuz-company` | 23 returned | `bafe715` | docs: refine year-end sprint and scoped offer |
+| `BEKIUZ_BUILD` | 1: main | `cf91e47` | Sync multi-page site cache and refresh animation assets |
+| `BEKIUZ-Usta` | 7 returned | `b62f0d8` | Add CSV export for saved house estimates |
+| `BEKIUZ-Market-AI` | 2: automation/ai-status-copy-2026-11-29, main | `66da827` | Use millisecond timestamps for live tree sync |
+| `BiznesOS` | 5 returned, including expense-category feature branches | `1d61955` | Harden expense backup date and duplicate ID validation |
+| `MiniIsh-2.0` | 3: fix/task-validation-and-safe-render-2026-11-30, main, security/backup-import-validation-2026-12-27 | `bb4cfa6` | Document local backup and restore |
+| `odina-chocolate-universe` | 1: main | `e0106f0` | Initialize Odina Chocolate Universe repository |
+| `odiy-ai` | 1: main | `34293f8` | Document browser-local ODIY AI tutor |
+| `aqlli-ustoz` | 4: ci/history-limits, daily bounded-chat branch, docs runtime architecture branch, main | `4121b48` | Speak complete AI replies instead of truncating at 250 characters |
+| `CodeQuest-UZ` | 3: feat/progress-storage-validation, fix/progress-json-backup, main | `dd6370e` | Add five practical web development quiz questions |
+| `BEKIUZ-TRADE-AI` | 2: ci/trade-ai-regression, main | `1273fd3` | Add web Academy, glossary, demo quiz, journal, and AI tutor UI |
+| `ClipForge` | 2: automation/ai-status-copy, main | `48c0485` | Validate real calendar dates and add CSV export |
+| `OvozAI` | 2: automation/long-text-speech, main | `5f62163` | Add adjustable speech pitch control |
+| `jjk-cursed-arena` | 2: fix/pages-actions-v5, main | `c5d035e` | Document mobile dash control |
+| `bekiuz.driving` | 2: fix/local-save-validation, main | `668fc6d` | Fix pause, mobile input release and ad reward handling |
+| `uzb-royale` | 1: main | `4ad3339` | Document improved shooting and aiming controls |
+| `animelab` | 2: animelab-drawing-studio-v2, main | `0cb75fd` | Initialize AnimeLab project structure |
+| `bekiuz-dublab` | 2: fix/cleanup-failed-video-uploads, main | `aca8ed5` | Clarify Uzbek-only translation in Dubbing Studio |
+| `bekiuz-music-bot` | 1: main | `611152d` | Add YouTube runtime detection and host diagnostics |
+| `heiyin-tv-dublaj-studio` | 1: main | `fd809c4` | Polish poster cards and remove empty hero artwork |
+| `BEKIUZ-DICTATOR` | 2: automation/strict-command-router, main | `a76fbe7` | Add desktop voice assistant prototype |
+| `KunAI` | 3: feature/kunai-backup, fix/kunai-smoke-schema-check, main | `521ef64` | Display recurring schedule on task cards |
+
+### Current run boundary
+- All 29 named priority repositories received a first-page branch search and a latest-commit search in this run. Because branch cursors were non-null, exhaustive branch pagination remains outstanding.
+- Only five repositories have full PR-specific review in this run: AI Manager, Company, Usta, Aqlli Ustoz, and Android Assistant branch inventory. Full per-repo PR diffs and exact-head CI checks across the entire portfolio remain outstanding.
+- AI Manager PR #12 was updated with the 2026-12-28 audit and branch/commit snapshot. Its updated head workflow run **52219145274** was queued at the time of check; do not call it passed until a later exact-head check reports completion.
