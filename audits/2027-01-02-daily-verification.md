@@ -19,8 +19,9 @@ These are sampled repositories only; latest-commit status for the remaining port
 ## Open PRs worth tracking
 
 - Company PR #15: verified BEKIUZ project portfolio section; updated 2027-01-02T00:46:08Z.
-- AI Manager PR #12: portfolio audit; updated 2027-01-01T03:37:06Z before this run.
+- AI Manager PR #12: portfolio audit; updated 2027-01-02T03:15:02Z.
 - BiznesOS PR #1: whole-number stock quantity and invalid-price validation; updated 2027-01-01T03:19:05Z.
+- BiznesOS PR #2: safe CSV exports for stock and sales reports; created 2026-12-02.
 - CodeQuest-UZ PR #3: reject impossible quiz backup progress.
 - Usta PR #5: CSV encoding and formula protection.
 - Aqlli Ustoz PR #4: bounded chat memory and hardened Telegram replies.
@@ -31,24 +32,29 @@ These are sampled repositories only; latest-commit status for the remaining port
 - Android Assistant PR #1: read-only APK workflow permissions.
 - KunAI PR #1: local task backup export/import.
 
-## CI evidence
+## Exact-head CI evidence checked on 2027-01-02
 
-- New AI Manager audit commit: `2803074e4e37769077f81a17f00d827aa175c81a`.
-- Exact-head GitHub Actions run #172 exists and was `in_progress` at the time of this audit.
-- Combined commit status endpoint returned no status entries.
-- Exact-head workflow lookups for BiznesOS commit `7baf607355f6a49084a07c7816315260c3a29fe2`, and sampled CodeQuest/Company short SHAs, returned no runs.
-- No local application tests, lint, or builds were executed.
+- CodeQuest-UZ PR #3 head `445855e25595a6dca6cd5f9cb4fd8f74819cef74`: workflow run [#52671495496](https://github.com/bekiuz/CodeQuest-UZ/actions/runs/52671495496) completed successfully.
+- AI Manager PR #12 head `fff650b521230141f05fe95489d125ac23f8a11f`: workflow run [#53240716359](https://github.com/bekiuz/bekiuz-ai_agnet/actions/runs/53240716359) completed successfully.
+- BiznesOS PR #2 head `bc053a4442c6af15a6a7e6a5d5bcaf89afb35132`: workflow run [#46809926937](https://github.com/bekiuz/BiznesOS/actions/runs/46809926937) completed successfully.
+- BiznesOS PR #1 head `80ad469f920a17de2b72e323cdc3f5f8e07f6d54`: no pull-request workflow run returned for this exact head.
+- Aqlli Ustoz PR #4 head `e31decd66b7a5c04f4f8113b0247a8175706a983`: no pull-request workflow run returned for this exact head.
+- Usta PR #5 head `34c89bce48f8e760bde0eaccb39c028ff1a68098`: no pull-request workflow run returned for this exact head.
+- PR metadata reports CodeQuest #3, AI Manager #12, Aqlli Ustoz #4 and Usta #5 as mergeable; BiznesOS #1 and #2 as not mergeable. All six are drafts.
+- No workflow result is inferred from a PR description or a run on another commit.
 
 ## Scope and limitations
 
-- Full branch, commit, PR-diff, and CI coverage across all 29 named portfolio projects remains incomplete.
-- No application source code was changed; this is a documentation-only audit.
-- No PR merge, production deployment, production data change, secret/API-key change, paid service activation, or real-user message was performed.
+- Full branch, commit, PR-diff, and CI coverage across all 53 repositories remains incomplete.
+- This follow-up records authenticated repository, PR and exact-head workflow evidence; it does not claim that every repository received code changes.
+- No local application tests, lint, build, browser QA, Android device test, or live Telegram integration test was executed in this run.
+- BiznesOS PR #1 and #2 both touch overlapping application code; review their combined behavior and mergeability before considering either for merge.
+- No PR merge, production deployment, production data change, secret/API-key change, paid-service activation, or real-user message was performed.
 
 ## Next priorities
 
-1. Wait for and inspect AI Manager run #172.
-2. Inspect exact current head SHAs and CI runs for BiznesOS PR #1, CodeQuest-UZ PR #3, and Company PR #15.
-3. Run project-local regression tests and lint/build in a reproducible environment.
-4. Review security-sensitive PRs in Nari AI and AI Workers.
-5. Continue repository-scoped branch and latest-commit checks for the remaining portfolio projects in small batches.
+1. Inspect the merge conflicts or branch divergence blocking BiznesOS PR #1 and #2; do not merge either until reconciled.
+2. Run and verify the latest tests for BiznesOS #1, Aqlli Ustoz #4 and Usta #5 in a reproducible environment.
+3. Test CodeQuest backup restore and OvozAI speech queue in real browsers.
+4. Review Firebase authentication and CORS changes in Nari AI and AI Workers.
+5. Continue repository-scoped branch, latest-commit, PR-diff and CI checks for the remaining portfolio projects in batches.
